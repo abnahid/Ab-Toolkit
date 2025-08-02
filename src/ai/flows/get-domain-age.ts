@@ -63,9 +63,14 @@ const getWhoisData = ai.defineTool(
                 }
             } catch (e) {
                 // If parsing as JSON fails, use the raw text body
-                errorText = `API request failed with status ${response.status}: ${await response.text()}`;
+                try {
+                    errorText = `API request failed with status ${response.status}: ${await response.text()}`;
+                } catch (textError) {
+                    // Fallback if reading text also fails
+                    errorText = `API request failed with status ${response.status}: ${response.statusText}`;
+                }
             }
-            return JSON.stringify({ error: errorText });
+            return JSON.stringify({ error: errorText, status: response.status });
         }
 
         const result = await response.json();
@@ -121,6 +126,12 @@ const getDomainAgeFlow = ai.defineFlow(
     // Check for tool-level errors before passing to the prompt
     try {
         const parsedData = JSON.parse(whoisData);
+        if (parsedData.status === 502) {
+             return {
+                domain,
+                error: "The domain age service (API-Ninjas) is temporarily unavailable (502 Bad Gateway). This is an external issue. Please try again in a few minutes.",
+            };
+        }
         if (parsedData.error) {
              return {
                 domain,
