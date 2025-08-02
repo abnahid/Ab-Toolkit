@@ -52,8 +52,20 @@ const getWhoisData = ai.defineTool(
         });
 
         if (!response.ok) {
-            const errorData = await response.json();
-            return JSON.stringify({ error: `API request failed with status ${response.status}: ${errorData.message || 'Unknown error'}`});
+            let errorText = `API request failed with status ${response.status}: ${response.statusText}`;
+            try {
+                // Try to parse the error response as JSON
+                const errorData = await response.json();
+                if (errorData.message) {
+                    errorText = `API request failed with status ${response.status}: ${errorData.message}`;
+                } else if (errorData.error) {
+                     errorText = `API request failed with status ${response.status}: ${errorData.error}`;
+                }
+            } catch (e) {
+                // If parsing as JSON fails, use the raw text body
+                errorText = `API request failed with status ${response.status}: ${await response.text()}`;
+            }
+            return JSON.stringify({ error: errorText });
         }
 
         const result = await response.json();
@@ -115,8 +127,19 @@ const getDomainAgeFlow = ai.defineFlow(
                 error: parsedData.error,
             };
         }
+         // The API returns an array of results. If it's empty, there's no data.
+        if (Array.isArray(parsedData) && parsedData.length === 0) {
+            return {
+                domain,
+                error: `No WHOIS data could be found for the domain '${domain}'. It may be a newly registered or invalid domain.`,
+            }
+        }
     } catch(e) {
-        // Ignore parsing error here, let the prompt handle it if it's not valid JSON
+        // If it's not valid JSON, it's likely an error message string from the tool.
+        return {
+            domain,
+            error: whoisData,
+        }
     }
     
     // 2. Pass the data to the LLM to parse and calculate the age
