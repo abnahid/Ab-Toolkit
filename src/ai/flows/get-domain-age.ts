@@ -1,7 +1,7 @@
 'use server';
 
 /**
- * @fileOverview A flow to determine the age of a domain.
+ * @fileOverview A flow to determine the age of a-domain.
  *
  * This flow takes a domain name, uses a tool to perform a WHOIS lookup,
  * and then uses an AI prompt to calculate the domain's age from the
@@ -26,8 +26,8 @@ export type GetDomainAgeInput = z.infer<typeof GetDomainAgeInputSchema>;
 
 const GetDomainAgeOutputSchema = z.object({
   domain: z.string().describe('The domain that was checked.'),
-  creationDate: z.string().describe("The creation date of the domain (e.g., '2022-07-26T18:00:00.000Z')."),
-  age: z.string().describe("The calculated age of the domain in a human-readable format (e.g., '2 years, 3 months, 15 days')."),
+  creationDate: z.string().optional().describe("The creation date of the domain (e.g., '2022-07-26T18:00:00.000Z')."),
+  age: z.string().optional().describe("The calculated age of the domain in a human-readable format (e.g., '2 years, 3 months, 15 days')."),
   error: z.string().optional().describe('Any error message if the lookup failed.'),
 });
 export type GetDomainAgeOutput = z.infer<typeof GetDomainAgeOutputSchema>;
@@ -97,8 +97,6 @@ const getDomainAgeFlow = ai.defineFlow(
     if (whoisData.startsWith('Error:')) {
       return {
         domain,
-        creationDate: "N/A",
-        age: "N/A",
         error: whoisData,
       };
     }
@@ -109,8 +107,6 @@ const getDomainAgeFlow = ai.defineFlow(
     if (!output) {
       return {
         domain,
-        creationDate: "N/A",
-        age: "N/A",
         error: "Failed to parse WHOIS data.",
       }
     }

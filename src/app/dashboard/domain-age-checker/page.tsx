@@ -33,6 +33,13 @@ export default function DomainAgeCheckerPage() {
             try {
                 const response = await getDomainAge({ domain });
                 setResult(response);
+                if (response.error) {
+                    toast({
+                        variant: 'destructive',
+                        title: 'Error Checking Domain',
+                        description: response.error,
+                    });
+                }
             } catch (error: any) {
                 console.error(error);
                 toast({
@@ -99,7 +106,7 @@ export default function DomainAgeCheckerPage() {
 
                     {result && (
                         <div className="space-y-6 animate-in fade-in-50">
-                            {result.error ? (
+                            {result.error && !result.creationDate ? (
                                 <Alert variant="destructive">
                                     <ServerCrash className="h-4 w-4" />
                                     <AlertTitle>Error</AlertTitle>
@@ -113,20 +120,33 @@ export default function DomainAgeCheckerPage() {
                                         <CardTitle>Results for <span className="text-primary">{result.domain}</span></CardTitle>
                                     </CardHeader>
                                     <CardContent className="space-y-4 text-lg">
-                                        <div className="flex items-center gap-4">
-                                            <CalendarDays className="h-8 w-8 text-muted-foreground" />
-                                            <div>
-                                                <p className="font-bold">Creation Date</p>
-                                                <p className="text-muted-foreground">{new Date(result.creationDate).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+                                        {result.creationDate && (
+                                            <div className="flex items-center gap-4">
+                                                <CalendarDays className="h-8 w-8 text-muted-foreground" />
+                                                <div>
+                                                    <p className="font-bold">Creation Date</p>
+                                                    <p className="text-muted-foreground">{new Date(result.creationDate).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+                                                </div>
                                             </div>
-                                        </div>
-                                         <div className="flex items-center gap-4">
-                                            <History className="h-8 w-8 text-muted-foreground" />
-                                            <div>
-                                                <p className="font-bold">Domain Age</p>
-                                                <p className="text-muted-foreground">{result.age}</p>
+                                        )}
+                                         {result.age && (
+                                            <div className="flex items-center gap-4">
+                                                <History className="h-8 w-8 text-muted-foreground" />
+                                                <div>
+                                                    <p className="font-bold">Domain Age</p>
+                                                    <p className="text-muted-foreground">{result.age}</p>
+                                                </div>
                                             </div>
-                                        </div>
+                                        )}
+                                        {result.error && (
+                                             <Alert variant="destructive">
+                                                <ServerCrash className="h-4 w-4" />
+                                                <AlertTitle>Note</AlertTitle>
+                                                <AlertDescription>
+                                                    {result.error}
+                                                </AlertDescription>
+                                            </Alert>
+                                        )}
                                     </CardContent>
                                 </Card>
                             )}
