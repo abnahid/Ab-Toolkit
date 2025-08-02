@@ -146,8 +146,8 @@ const tools = [
         icon: <FileJson className="w-8 h-8 text-primary" />,
         title: 'JSON Formatter & Validator', 
         description: 'Beautify and validate any JSON input.',
-        href: '#',
-        wip: true,
+        href: '/dashboard/json-formatter',
+        wip: false,
     },
     { 
         icon: <Binary className="w-8 h-8 text-primary" />,
