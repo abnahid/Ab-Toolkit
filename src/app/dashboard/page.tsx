@@ -87,8 +87,8 @@ const tools = [
         icon: <Milestone className="w-8 h-8 text-primary" />,
         title: 'Open Graph & Twitter Card Generator', 
         description: 'Generates proper OG tags for social sharing.',
-        href: '#',
-        wip: true,
+        href: '/dashboard/open-graph-generator',
+        wip: false,
     },
      { 
         icon: <Repeat className="w-8 h-8 text-primary" />,
@@ -263,5 +263,3 @@ export default function DashboardPage() {
     </div>
   );
 }
-
-    
