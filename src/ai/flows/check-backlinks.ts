@@ -44,6 +44,11 @@ const getBacklinks = ai.defineTool(
             
             const response = await axios.request(options);
             
+            // The API sometimes returns a string error instead of a JSON array.
+            if (typeof response.data === 'string') {
+                 return { domain, backlinks: [], error: `API returned a message: ${response.data}` };
+            }
+
             if (response.data && Array.isArray(response.data)) {
                  const backlinks = response.data.map((link: any) => ({
                     sourceUrl: link['Source URL'],
