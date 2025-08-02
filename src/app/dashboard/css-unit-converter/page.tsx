@@ -6,8 +6,10 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter }
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
-type ConverterType = 'px-rem' | 'px-em' | 'rem-em';
+type ConverterType = 'px-rem' | 'px-em' | 'rem-em' | 'vw-px';
+type ViewportUnit = 'vw' | 'vh';
 
 export default function CssUnitConverterPage() {
     const [selectedConverter, setSelectedConverter] = useState<ConverterType>('px-rem');
@@ -25,6 +27,11 @@ export default function CssUnitConverterPage() {
     const [emValueRE, setEmValueRE] = useState<number | string>(1);
     const [baseFontSizeRE, setBaseFontSizeRE] = useState<number | string>(16);
     const [parentFontSizeRE, setParentFontSizeRE] = useState<number | string>(16);
+
+    // State for VW/VH <> PX Converter
+    const [pxValueVw, setPxValueVw] = useState<number | string>(192);
+    const [viewportValue, setViewportValue] = useState<number | string>(1920);
+    const [activeViewportUnit, setActiveViewportUnit] = useState<ViewportUnit>('vw');
 
 
     // PX <> REM Calculations
@@ -133,6 +140,37 @@ export default function CssUnitConverterPage() {
         }
         setRemValueRE(((Number(em) * parent) / base).toFixed(4));
     };
+    
+    // VW/VH <> PX Calculations
+    const viewportUnitValue = useMemo(() => {
+        const px = Number(pxValueVw);
+        const viewport = Number(viewportValue);
+        if (isNaN(px) || isNaN(viewport) || viewport === 0) {
+            return '';
+        }
+        return ((px / viewport) * 100).toFixed(4);
+    }, [pxValueVw, viewportValue]);
+
+    const handlePxChangeVw = (e: React.ChangeEvent<HTMLInputElement>) => {
+        setPxValueVw(e.target.value === '' ? '' : Number(e.target.value));
+    };
+    
+    const handleViewportChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        setViewportValue(e.target.value === '' ? '' : Number(e.target.value));
+    };
+    
+    const handleVwVhChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const vwvh = e.target.value;
+        const viewport = Number(viewportValue);
+        if (vwvh === '') {
+            setPxValueVw('');
+            return;
+        }
+        if (isNaN(Number(vwvh)) || isNaN(viewport)) {
+            return;
+        }
+        setPxValueVw((Number(vwvh) / 100) * viewport);
+    };
 
 
     return (
@@ -154,6 +192,7 @@ export default function CssUnitConverterPage() {
                                 <SelectItem value="px-rem">PX to REM Converter</SelectItem>
                                 <SelectItem value="px-em">PX to EM Converter</SelectItem>
                                 <SelectItem value="rem-em">REM to EM Converter</SelectItem>
+                                <SelectItem value="vw-px">VW/VH to PX Converter</SelectItem>
                             </SelectContent>
                         </Select>
                     </CardContent>
@@ -254,6 +293,46 @@ export default function CssUnitConverterPage() {
                          <CardFooter>
                             <p className="text-sm text-muted-foreground">
                                 <strong>Formula:</strong> em = (rem * base font size) / parent font size
+                            </p>
+                        </CardFooter>
+                    </Card>
+                )}
+
+                {selectedConverter === 'vw-px' && (
+                    <Card className="shadow-lg animate-in fade-in-50">
+                        <CardHeader>
+                            <CardTitle>VW/VH to PX Converter</CardTitle>
+                            <CardDescription>Convert pixels to viewport width (vw) or height (vh) units.</CardDescription>
+                        </CardHeader>
+                        <CardContent className="space-y-6">
+                            <Tabs value={activeViewportUnit} onValueChange={(v) => setActiveViewportUnit(v as ViewportUnit)} className="w-full">
+                                <TabsList className="grid w-full grid-cols-2">
+                                    <TabsTrigger value="vw">Viewport Width (vw)</TabsTrigger>
+                                    <TabsTrigger value="vh">Viewport Height (vh)</TabsTrigger>
+                                </TabsList>
+                            </Tabs>
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-end">
+                                <div className="space-y-4">
+                                    <div className="grid grid-cols-2 gap-4">
+                                        <div className="space-y-2">
+                                            <Label htmlFor="px-input-vw">Pixels (px)</Label>
+                                            <Input id="px-input-vw" type="number" value={pxValueVw} onChange={handlePxChangeVw} placeholder="192"/>
+                                        </div>
+                                        <div className="space-y-2">
+                                            <Label htmlFor="viewport-size">{activeViewportUnit === 'vw' ? 'Viewport Width (px)' : 'Viewport Height (px)'}</Label>
+                                            <Input id="viewport-size" type="number" value={viewportValue} onChange={handleViewportChange} placeholder="1920"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div className="space-y-2">
+                                    <Label htmlFor="vwvh-output" className="uppercase">{activeViewportUnit}</Label>
+                                    <Input id="vwvh-output" type="number" value={viewportUnitValue} onChange={handleVwVhChange} className="bg-secondary/50 font-bold text-lg" placeholder="10"/>
+                                </div>
+                            </div>
+                        </CardContent>
+                        <CardFooter>
+                            <p className="text-sm text-muted-foreground">
+                                <strong>Formula:</strong> {activeViewportUnit} = (pixels / viewport {activeViewportUnit === 'vw' ? 'width' : 'height'}) * 100
                             </p>
                         </CardFooter>
                     </Card>
