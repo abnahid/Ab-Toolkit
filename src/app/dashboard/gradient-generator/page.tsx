@@ -29,6 +29,11 @@ export default function GradientGeneratorPage() {
         const colorString = sortedStops.map(stop => `${stop.color} ${stop.position}%`).join(', ');
         return `linear-gradient(${direction}deg, ${colorString})`;
     }, [direction, colorStops]);
+    
+    const tailwindCss = useMemo(() => {
+        // Tailwind arbitrary values don't allow spaces, so we replace them with underscores.
+        return `bg-[${gradientCss.replace(/ /g, '_')}]`;
+    }, [gradientCss]);
 
     const addColorStop = () => {
         const newPosition = colorStops.length > 0 ? 100 : 50;
@@ -52,11 +57,11 @@ export default function GradientGeneratorPage() {
         setColorStops(colorStops.map(stop => stop.id === id ? { ...stop, [field]: value } : stop));
     };
 
-    const handleCopyCss = () => {
-        navigator.clipboard.writeText(`background: ${gradientCss};`);
+    const handleCopy = (text: string, title: string) => {
+        navigator.clipboard.writeText(text);
         toast({
-            title: 'CSS Copied!',
-            description: 'The gradient CSS has been copied to your clipboard.',
+            title: `${title} Copied!`,
+            description: 'The value has been copied to your clipboard.',
         });
     };
     
@@ -158,7 +163,7 @@ export default function GradientGeneratorPage() {
                     <Card className="shadow-lg">
                         <CardHeader className="flex flex-row items-center justify-between">
                             <CardTitle>Generated CSS</CardTitle>
-                             <Button variant="ghost" size="icon" onClick={handleCopyCss}>
+                             <Button variant="ghost" size="icon" onClick={() => handleCopy(`background: ${gradientCss};`, 'CSS')}>
                                 <Copy />
                             </Button>
                         </CardHeader>
@@ -170,9 +175,23 @@ export default function GradientGeneratorPage() {
                            </pre>
                         </CardContent>
                     </Card>
+                     <Card className="shadow-lg">
+                        <CardHeader className="flex flex-row items-center justify-between">
+                            <CardTitle>Generated Tailwind Class</CardTitle>
+                             <Button variant="ghost" size="icon" onClick={() => handleCopy(tailwindCss, 'Tailwind Class')}>
+                                <Copy />
+                            </Button>
+                        </CardHeader>
+                         <CardContent>
+                           <pre className="bg-secondary p-4 rounded-md text-secondary-foreground overflow-x-auto text-sm">
+                                <code>
+                                    {tailwindCss}
+                                </code>
+                           </pre>
+                        </CardContent>
+                    </Card>
                 </div>
             </div>
         </div>
     );
 }
-
