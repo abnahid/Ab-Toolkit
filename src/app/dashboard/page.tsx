@@ -1,6 +1,6 @@
 'use client';
 import { useRouter } from 'next/navigation';
-import { Bot, FileCode, FileText, BarChart2, CheckSquare, Globe, Clock, Lightbulb, SearchCheck, Puzzle, Milestone, Link2, Repeat, ShieldCheck, DraftingCompass, Code, Image, Server, Rss, HelpCircle, Palette, Monitor, Json, Binary, Minimize, Regex, Bell, Shield, BookUser } from 'lucide-react';
+import { Bot, FileCode, FileText, BarChart2, CheckSquare, Globe, Clock, Lightbulb, SearchCheck, Puzzle, Milestone, Link2, Repeat, ShieldCheck, DraftingCompass, Code, Image, Server, Rss, HelpCircle, Palette, Monitor, FileJson, Binary, Minimize, Regex, Bell, Shield, BookUser } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 
 
@@ -140,7 +140,7 @@ const tools = [
         wip: true,
     },
     { 
-        icon: <Json className="w-8 h-8 text-primary" />,
+        icon: <FileJson className="w-8 h-8 text-primary" />,
         title: 'JSON Formatter & Validator', 
         description: 'Beautify and validate any JSON input.',
         href: '#',
@@ -209,6 +209,20 @@ const tools = [
         href: '#',
         wip: true,
     },
+    {
+        icon: <Code className="w-8 h-8 text-primary" />,
+        title: 'AI Code Snippet Generator',
+        description: 'Generate HTML + JS/React code from a description.',
+        href: '#',
+        wip: true,
+    },
+    {
+        icon: <CheckSquare className="w-8 h-8 text-primary" />,
+        title: 'Accessibility Checker',
+        description: 'Scan and report ARIA label issues, alt text, contrast issues.',
+        href: '#',
+        wip: true,
+    }
 ]
 
 
