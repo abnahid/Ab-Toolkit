@@ -38,20 +38,24 @@ export async function generateRobotsTxt(input: GenerateRobotsTxtInput): Promise<
 
 const prompt = ai.definePrompt({
   name: 'generateRobotsTxtPrompt',
-  input: {schema: GenerateRobotsTxtInputSchema},
+  input: {schema: z.object({
+    rules: z.string().describe('The stringified JSON of the rules to apply.'),
+    sitemapUrl: z.string().optional().describe('The full URL of the sitemap.'),
+  })},
   output: {schema: GenerateRobotsTxtOutputSchema},
   prompt: `You are a technical SEO expert. Your task is to generate a valid robots.txt file based on the provided rules.
 
   **Instructions:**
 
-  1.  For each rule provided, create a User-agent entry.
-  2.  For each path in the 'disallow' array for a rule, add a 'Disallow:' line.
-  3.  For each path in the 'allow' array for a rule, add an 'Allow:' line.
-  4.  If a sitemap URL is provided and it's not empty, add it at the end of the file in the format 'Sitemap: <url>'.
-  5.  Ensure the generated content follows the robots.txt standard. Do not add any extra commentary.
+  1.  Parse the JSON string of rules.
+  2.  For each rule object in the parsed JSON, create a User-agent entry.
+  3.  For each path in the 'disallow' array for a rule, add a 'Disallow:' line.
+  4.  For each path in the 'allow' array for a rule, add an 'Allow:' line.
+  5.  If a sitemap URL is provided and it's not empty, add it at the end of the file in the format 'Sitemap: <url>'.
+  6.  Ensure the generated content follows the robots.txt standard. Do not add any extra commentary or markdown formatting. Only output the raw text for the robots.txt file.
 
   **Inputs:**
-  *   **Rules:** {{{jsonStringify rules}}}
+  *   **Rules (JSON String):** {{{rules}}}
   *   **Sitemap URL:** {{{sitemapUrl}}}
 
   Generate the robots.txt file content now.
@@ -66,7 +70,10 @@ const generateRobotsTxtFlow = ai.defineFlow(
     outputSchema: GenerateRobotsTxtOutputSchema,
   },
   async input => {
-    const {output} = await prompt(input);
+    const {output} = await prompt({
+        rules: JSON.stringify(input.rules),
+        sitemapUrl: input.sitemapUrl,
+    });
     return output!;
   }
 );
