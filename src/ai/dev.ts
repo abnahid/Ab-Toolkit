@@ -17,5 +17,6 @@ import '@/ai/flows/generate-color-palette';
 import '@/ai/flows/generate-blog-topics';
 import '@/ai/flows/generate-faq';
 import '@/ai/flows/check-https-redirect';
+import '@/ai/flows/generate-code-snippet';
 
 

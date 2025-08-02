@@ -216,8 +216,8 @@ const tools = [
         icon: <Code className="w-8 h-8 text-primary" />,
         title: 'AI Code Snippet Generator',
         description: 'Generate HTML + JS/React code from a description.',
-        href: '#',
-        wip: true,
+        href: '/dashboard/code-snippet-generator',
+        wip: false,
     },
     {
         icon: <CheckSquare className="w-8 h-8 text-primary" />,
