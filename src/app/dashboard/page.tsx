@@ -2,229 +2,241 @@
 'use client';
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Bot, FileCode, FileText, BarChart2, CheckSquare, Globe, Clock, Lightbulb, SearchCheck, Puzzle, Milestone, Link2, Repeat, ShieldCheck, DraftingCompass, Code, Image, Server, Rss, HelpCircle, Palette, Monitor, FileJson, Binary, Minimize, Regex, Bell, Shield, BookUser, Search } from 'lucide-react';
+import { Bot, FileCode, FileText, BarChart2, CheckSquare, Globe, Clock, Lightbulb, SearchCheck, Puzzle, Milestone, Link2, Repeat, ShieldCheck, DraftingCompass, Code, Image, Server, Rss, HelpCircle, Palette, Monitor, FileJson, Binary, Minimize, Regex, Bell, Shield, BookUser, Search, Brick } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 
 
-const tools = [
-    { 
-        icon: <FileCode className="w-8 h-8 text-primary" />,
-        title: 'XML Sitemap Generator', 
-        description: 'Generate an XML sitemap for your website.',
-        href: '/dashboard/sitemap-generator',
-        wip: false,
-    },
-    { 
-        icon: <FileText className="w-8 h-8 text-primary" />,
-        title: 'Robots.txt Generator', 
-        description: 'Create a robots.txt file to guide search engine crawlers.',
-        href: '/dashboard/robots-txt-generator',
-        wip: false,
-    },
-    { 
-        icon: <Bot className="w-8 h-8 text-accent" />,
-        title: 'Blog Generator', 
-        description: 'Use AI to generate high-quality, SEO-optimized blog posts.',
-        href: '/dashboard/blog-generator',
-        wip: false,
-        highlight: true,
-    },
-    { 
-        icon: <CheckSquare className="w-8 h-8 text-primary" />,
-        title: 'Pixel Checker', 
-        description: 'Check pixel length of titles and meta descriptions.',
-        href: '/dashboard/pixel-checker',
-        wip: false,
-    },
-     { 
-        icon: <Clock className="w-8 h-8 text-primary" />,
-        title: 'Domain Age', 
-        description: 'Find out the age of any domain.',
-        href: '/dashboard/domain-age-checker',
-        wip: false,
-    },
-    { 
-        icon: <BarChart2 className="w-8 h-8 text-primary" />,
-        title: 'Keyword Research', 
-        description: 'Find keyword volume, difficulty, and suggestions.',
-        href: '/dashboard/keyword-research',
-        wip: false,
-    },
-    { 
-        icon: <Globe className="w-8 h-8 text-primary" />,
-        title: 'DA/PA Checker', 
-        description: 'Check the Domain and Page Authority of a website.',
-        href: '/dashboard/da-pa-checker',
-        wip: false,
-    },
-    { 
-        icon: <Lightbulb className="w-8 h-8 text-primary" />,
-        title: 'Keyword Suggestions', 
-        description: 'Get AI-powered keyword suggestions for your topic.',
-        href: '/dashboard/keyword-suggestions',
-        wip: false,
-    },
-    { 
-        icon: <Code className="w-8 h-8 text-primary" />,
-        title: 'Meta Tag Generator', 
-        description: 'Generate SEO-friendly title, meta description, and keywords.',
-        href: '/dashboard/meta-tag-generator',
-        wip: false,
-    },
-     { 
-        icon: <SearchCheck className="w-8 h-8 text-primary" />,
-        title: 'Bulk Keyword Position Checker', 
-        description: 'Check SERP position for multiple keywords.',
-        href: '#',
-        wip: true,
-    },
-     { 
-        icon: <Puzzle className="w-8 h-8 text-primary" />,
-        title: 'LSI Keyword Generator',
-        description: 'Suggest Latent Semantic Indexing keywords.',
-        href: '/dashboard/lsi-keyword-generator',
-        wip: false,
-    },
-    { 
-        icon: <Milestone className="w-8 h-8 text-primary" />,
-        title: 'Open Graph & Twitter Card Generator', 
-        description: 'Generates proper OG tags for social sharing.',
-        href: '/dashboard/open-graph-generator',
-        wip: false,
-    },
-     { 
-        icon: <Repeat className="w-8 h-8 text-primary" />,
-        title: 'Content Paraphraser', 
-        description: 'Rewrites paragraphs in various tones.',
-        href: '#',
-        wip: true,
-    },
-    { 
-        icon: <Link2 className="w-8 h-8 text-primary" />,
-        title: 'Broken Link Checker', 
-        description: 'Find all 404 errors or broken links on your site.',
-        href: '/dashboard/broken-link-checker',
-        wip: false,
-    },
-     { 
-        icon: <ShieldCheck className="w-8 h-8 text-primary" />,
-        title: 'Plagiarism Checker', 
-        description: 'Checks if your blog or content is unique.',
-        href: '#',
-        wip: true,
-    },
-     { 
-        icon: <DraftingCompass className="w-8 h-8 text-primary" />,
-        title: 'Google Rich Snippet Schema Generator', 
-        description: 'Generates structured data (JSON-LD) for articles, products, and more.',
-        href: '/dashboard/rich-snippet-generator',
-        wip: false,
-    },
-     { 
-        icon: <Server className="w-8 h-8 text-primary" />,
-        title: 'SEO Audit Tool (Mini)', 
-        description: 'Get a basic SEO audit for any page.',
-        href: '/dashboard/seo-audit',
-        wip: false,
-    },
-     { 
-        icon: <Rss className="w-8 h-8 text-primary" />,
-        title: 'Backlink Checker', 
-        description: 'Check the backlink profile of a website.',
-        href: '/dashboard/backlink-checker',
-        wip: false,
-    },
-    { 
-        icon: <Monitor className="w-8 h-8 text-primary" />,
-        title: 'Responsive Checker', 
-        description: 'Simulate how your website looks on different screens.',
-        href: '/dashboard/responsive-checker',
-        wip: false,
-    },
-    { 
-        icon: <FileJson className="w-8 h-8 text-primary" />,
-        title: 'JSON Formatter & Validator', 
-        description: 'Beautify and validate any JSON input.',
-        href: '/dashboard/json-formatter',
-        wip: false,
-    },
-    { 
-        icon: <Binary className="w-8 h-8 text-primary" />,
-        title: 'Base64 Encoder / Decoder', 
-        description: 'Encode or decode strings, images, or URLs.',
-        href: '/dashboard/base64-encoder-decoder',
-        wip: false,
-    },
-    { 
-        icon: <Minimize className="w-8 h-8 text-primary" />,
-        title: 'Minify & Beautify Tool', 
-        description: 'Minify or beautify your HTML, CSS, and JS code.',
-        href: '#',
-        wip: true,
-    },
-    { 
-        icon: <Regex className="w-8 h-8 text-primary" />,
-        title: 'Regex Tester', 
-        description: 'Test and debug regular expressions.',
-        href: '/dashboard/regex-tester',
-        wip: false,
-    },
-     { 
-        icon: <Palette className="w-8 h-8 text-primary" />,
-        title: 'Color Palette Generator', 
-        description: 'Generate and preview color schemes for websites.',
-        href: '/dashboard/color-palette-generator',
-        wip: false,
-    },
-     { 
-        icon: <Image className="w-8 h-8 text-primary" />,
-        title: 'Favicon Generator', 
-        description: 'Generate all favicon sizes from a single image.',
-        href: '#',
-        wip: true,
-    },
-    { 
-        icon: <HelpCircle className="w-8 h-8 text-primary" />,
-        title: 'AI Blog Topic Generator', 
-        description: 'Generate engaging blog post ideas based on a keyword.',
-        href: '/dashboard/blog-topic-generator',
-        wip: false,
-    },
-    { 
-        icon: <BookUser className="w-8 h-8 text-primary" />,
-        title: 'AI FAQ Generator', 
-        description: 'Generate suggested FAQ questions and answers for your product or service.',
-        href: '/dashboard/faq-generator',
-        wip: false,
-    },
-    { 
-        icon: <Bell className="w-8 h-8 text-primary" />,
-        title: 'Uptime Monitoring', 
-        description: 'Monitor your website\'s downtime.',
-        href: '#',
-        wip: true,
-    },
-    { 
-        icon: <Shield className="w-8 h-8 text-primary" />,
-        title: 'HTTPS Redirect Checker', 
-        description: 'Check if a domain properly redirects to HTTPS.',
-        href: '/dashboard/https-redirect-checker',
-        wip: false,
+const toolCategories = [
+    {
+        name: 'AI SEO & Content Tools',
+        icon: <Bot className="w-8 h-8 text-primary" />,
+        tools: [
+            { 
+                icon: <Bot className="w-8 h-8 text-accent" />,
+                title: 'Blog Generator', 
+                description: 'Use AI to generate high-quality, SEO-optimized blog posts.',
+                href: '/dashboard/blog-generator',
+                wip: false,
+                highlight: true,
+            },
+            { 
+                icon: <FileCode className="w-8 h-8 text-primary" />,
+                title: 'XML Sitemap Generator', 
+                description: 'Generate an XML sitemap for your website.',
+                href: '/dashboard/sitemap-generator',
+                wip: false,
+            },
+            { 
+                icon: <FileText className="w-8 h-8 text-primary" />,
+                title: 'Robots.txt Generator', 
+                description: 'Create a robots.txt file to guide search engine crawlers.',
+                href: '/dashboard/robots-txt-generator',
+                wip: false,
+            },
+            { 
+                icon: <Clock className="w-8 h-8 text-primary" />,
+                title: 'Domain Age', 
+                description: 'Find out the age of any domain.',
+                href: '/dashboard/domain-age-checker',
+                wip: false,
+            },
+            { 
+                icon: <BarChart2 className="w-8 h-8 text-primary" />,
+                title: 'Keyword Research', 
+                description: 'Find keyword volume, difficulty, and suggestions.',
+                href: '/dashboard/keyword-research',
+                wip: false,
+            },
+            { 
+                icon: <Globe className="w-8 h-8 text-primary" />,
+                title: 'DA/PA Checker', 
+                description: 'Check the Domain and Page Authority of a website.',
+                href: '/dashboard/da-pa-checker',
+                wip: false,
+            },
+            { 
+                icon: <Lightbulb className="w-8 h-8 text-primary" />,
+                title: 'Keyword Suggestions', 
+                description: 'Get AI-powered keyword suggestions for your topic.',
+                href: '/dashboard/keyword-suggestions',
+                wip: false,
+            },
+            { 
+                icon: <SearchCheck className="w-8 h-8 text-primary" />,
+                title: 'Bulk Keyword Position Checker', 
+                description: 'Check SERP position for multiple keywords.',
+                href: '#',
+                wip: true,
+            },
+             { 
+                icon: <Puzzle className="w-8 h-8 text-primary" />,
+                title: 'LSI Keyword Generator',
+                description: 'Suggest Latent Semantic Indexing keywords.',
+                href: '/dashboard/lsi-keyword-generator',
+                wip: false,
+            },
+             { 
+                icon: <Repeat className="w-8 h-8 text-primary" />,
+                title: 'Content Paraphraser', 
+                description: 'Rewrites paragraphs in various tones.',
+                href: '#',
+                wip: true,
+            },
+            { 
+                icon: <Link2 className="w-8 h-8 text-primary" />,
+                title: 'Broken Link Checker', 
+                description: 'Find all 404 errors or broken links on your site.',
+                href: '/dashboard/broken-link-checker',
+                wip: false,
+            },
+             { 
+                icon: <ShieldCheck className="w-8 h-8 text-primary" />,
+                title: 'Plagiarism Checker', 
+                description: 'Checks if your blog or content is unique.',
+                href: '#',
+                wip: true,
+            },
+             { 
+                icon: <Server className="w-8 h-8 text-primary" />,
+                title: 'SEO Audit Tool (Mini)', 
+                description: 'Get a basic SEO audit for any page.',
+                href: '/dashboard/seo-audit',
+                wip: false,
+            },
+             { 
+                icon: <Rss className="w-8 h-8 text-primary" />,
+                title: 'Backlink Checker', 
+                description: 'Check the backlink profile of a website.',
+                href: '/dashboard/backlink-checker',
+                wip: false,
+            },
+            { 
+                icon: <HelpCircle className="w-8 h-8 text-primary" />,
+                title: 'AI Blog Topic Generator', 
+                description: 'Generate engaging blog post ideas based on a keyword.',
+                href: '/dashboard/blog-topic-generator',
+                wip: false,
+            },
+            { 
+                icon: <BookUser className="w-8 h-8 text-primary" />,
+                title: 'AI FAQ Generator', 
+                description: 'Generate suggested FAQ questions and answers for your product or service.',
+                href: '/dashboard/faq-generator',
+                wip: false,
+            },
+            { 
+                icon: <Bell className="w-8 h-8 text-primary" />,
+                title: 'Uptime Monitoring', 
+                description: 'Monitor your website\'s downtime.',
+                href: '#',
+                wip: true,
+            },
+        ]
     },
     {
-        icon: <Code className="w-8 h-8 text-primary" />,
-        title: 'AI Code Snippet Generator',
-        description: 'Generate HTML + JS/React code from a description.',
-        href: '/dashboard/code-snippet-generator',
-        wip: false,
-    },
-    {
-        icon: <ShieldCheck className="w-8 h-8 text-primary" />,
-        title: 'Accessibility Checker',
-        description: 'Scan and report ARIA label issues, alt text, contrast issues.',
-        href: '/dashboard/accessibility-checker',
-        wip: false,
+        name: 'Developer Toolkit',
+        icon: <Brick className="w-8 h-8 text-primary" />,
+        tools: [
+            { 
+                icon: <Code className="w-8 h-8 text-primary" />,
+                title: 'Meta Tag Generator', 
+                description: 'Generate SEO-friendly title, meta description, and keywords.',
+                href: '/dashboard/meta-tag-generator',
+                wip: false,
+            },
+            { 
+                icon: <Milestone className="w-8 h-8 text-primary" />,
+                title: 'Open Graph & Twitter Card Generator', 
+                description: 'Generates proper OG tags for social sharing.',
+                href: '/dashboard/open-graph-generator',
+                wip: false,
+            },
+            { 
+                icon: <DraftingCompass className="w-8 h-8 text-primary" />,
+                title: 'Google Rich Snippet Schema Generator', 
+                description: 'Generates structured data (JSON-LD) for articles, products, and more.',
+                href: '/dashboard/rich-snippet-generator',
+                wip: false,
+            },
+            {
+                icon: <Code className="w-8 h-8 text-primary" />,
+                title: 'AI Code Snippet Generator',
+                description: 'Generate HTML + JS/React code from a description.',
+                href: '/dashboard/code-snippet-generator',
+                wip: false,
+            },
+            {
+                icon: <Shield className="w-8 h-8 text-primary" />,
+                title: 'Accessibility Checker',
+                description: 'Scan and report ARIA label issues, alt text, contrast issues.',
+                href: '/dashboard/accessibility-checker',
+                wip: false,
+            },
+            { 
+                icon: <Monitor className="w-8 h-8 text-primary" />,
+                title: 'Responsive Checker', 
+                description: 'Simulate how your website looks on different screens.',
+                href: '/dashboard/responsive-checker',
+                wip: false,
+            },
+            { 
+                icon: <CheckSquare className="w-8 h-8 text-primary" />,
+                title: 'Pixel Checker', 
+                description: 'Check pixel length of titles and meta descriptions.',
+                href: '/dashboard/pixel-checker',
+                wip: false,
+            },
+            { 
+                icon: <FileJson className="w-8 h-8 text-primary" />,
+                title: 'JSON Formatter & Validator', 
+                description: 'Beautify and validate any JSON input.',
+                href: '/dashboard/json-formatter',
+                wip: false,
+            },
+            { 
+                icon: <Binary className="w-8 h-8 text-primary" />,
+                title: 'Base64 Encoder / Decoder', 
+                description: 'Encode or decode strings, images, or URLs.',
+                href: '/dashboard/base64-encoder-decoder',
+                wip: false,
+            },
+            { 
+                icon: <Minimize className="w-8 h-8 text-primary" />,
+                title: 'Minify & Beautify Tool', 
+                description: 'Minify or beautify your HTML, CSS, and JS code.',
+                href: '#',
+                wip: true,
+            },
+            { 
+                icon: <Regex className="w-8 h-8 text-primary" />,
+                title: 'Regex Tester', 
+                description: 'Test and debug regular expressions.',
+                href: '/dashboard/regex-tester',
+                wip: false,
+            },
+             { 
+                icon: <Palette className="w-8 h-8 text-primary" />,
+                title: 'Color Palette Generator', 
+                description: 'Generate and preview color schemes for websites.',
+                href: '/dashboard/color-palette-generator',
+                wip: false,
+            },
+             { 
+                icon: <Image className="w-8 h-8 text-primary" />,
+                title: 'Favicon Generator', 
+                description: 'Generate all favicon sizes from a single image.',
+                href: '#',
+                wip: true,
+            },
+            { 
+                icon: <Shield className="w-8 h-8 text-primary" />,
+                title: 'HTTPS Redirect Checker', 
+                description: 'Check if a domain properly redirects to HTTPS.',
+                href: '/dashboard/https-redirect-checker',
+                wip: false,
+            },
+        ]
     }
 ]
 
@@ -239,10 +251,15 @@ export default function DashboardPage() {
       }
   }
 
-  const filteredTools = tools.filter(tool => 
-      tool.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      tool.description.toLowerCase().includes(searchQuery.toLowerCase())
-  );
+  const filteredCategories = toolCategories.map(category => {
+    const filteredTools = category.tools.filter(tool => 
+        tool.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        tool.description.toLowerCase().includes(searchQuery.toLowerCase())
+    );
+    return { ...category, tools: filteredTools };
+  }).filter(category => category.tools.length > 0);
+
+  const totalTools = toolCategories.reduce((acc, cat) => acc + cat.tools.length, 0);
 
   return (
     <div>
@@ -255,30 +272,41 @@ export default function DashboardPage() {
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                 <Input
                     type="search"
-                    placeholder="Search for a tool by name or description..."
+                    placeholder={`Search over ${totalTools} tools...`}
                     className="w-full pl-10 pr-4 py-2 rounded-lg border bg-secondary h-12 text-base"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                 />
             </div>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-            {filteredTools.length > 0 ? filteredTools.map((tool) => (
-                 <Card 
-                    key={tool.title} 
-                    className={`shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-col ${tool.wip ? 'cursor-not-allowed opacity-60' : 'cursor-pointer'}`}
-                    onClick={() => handleCardClick(tool.href, !!tool.wip)}
-                >
-                    <CardHeader className="flex flex-row items-center gap-4 space-y-0 pb-2">
-                        {tool.icon}
-                        <CardTitle>{tool.title}</CardTitle>
-                    </CardHeader>
-                    <CardContent className="flex-1">
-                        <p className="text-sm text-muted-foreground">{tool.description}</p>
-                         {tool.highlight && <p className="text-xs text-accent mt-2">✨ Highlighted as the most interesting tool! ✨</p>}
-                         {tool.wip && <p className="text-xs font-semibold text-destructive mt-2">Coming Soon!</p>}
-                    </CardContent>
-                </Card>
+        
+        <div className="space-y-12">
+            {filteredCategories.length > 0 ? filteredCategories.map((category) => (
+                <div key={category.name}>
+                    <div className="flex items-center gap-3 mb-6">
+                        {category.icon}
+                        <h2 className="text-2xl font-bold tracking-tight">{category.name}</h2>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                        {category.tools.map(tool => (
+                             <Card 
+                                key={tool.title} 
+                                className={`shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-col ${tool.wip ? 'cursor-not-allowed opacity-60' : 'cursor-pointer'}`}
+                                onClick={() => handleCardClick(tool.href, !!tool.wip)}
+                            >
+                                <CardHeader className="flex flex-row items-center gap-4 space-y-0 pb-2">
+                                    {tool.icon}
+                                    <CardTitle>{tool.title}</CardTitle>
+                                </CardHeader>
+                                <CardContent className="flex-1">
+                                    <p className="text-sm text-muted-foreground">{tool.description}</p>
+                                     {tool.highlight && <p className="text-xs text-accent mt-2">✨ Highlighted as the most interesting tool! ✨</p>}
+                                     {tool.wip && <p className="text-xs font-semibold text-destructive mt-2">Coming Soon!</p>}
+                                </CardContent>
+                            </Card>
+                        ))}
+                    </div>
+                </div>
             )) : (
                  <div className="text-center col-span-full py-16">
                     <p className="text-lg text-muted-foreground">No tools found for "{searchQuery}"</p>
