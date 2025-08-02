@@ -50,12 +50,16 @@ export default function CanonicalUrlSuggestionPage() {
 
     // Validate URLs
     for (const url of validUrls) {
-      try {
-        new URL(url);
-      } catch (e) {
-        toast({ variant: "destructive", title: "Invalid URL", description: `The URL "${url}" is not valid. Please correct it.` });
-        return;
-      }
+        try {
+            if (!url.startsWith('http://') && !url.startsWith('https://')) {
+                new URL(`https://${url}`);
+            } else {
+                new URL(url);
+            }
+        } catch (e) {
+            toast({ variant: "destructive", title: "Invalid URL", description: `The URL "${url}" is not valid. Please correct it.` });
+            return;
+        }
     }
 
     startGenerating(async () => {
