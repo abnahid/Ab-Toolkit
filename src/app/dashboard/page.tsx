@@ -209,8 +209,8 @@ const tools = [
         icon: <Shield className="w-8 h-8 text-primary" />,
         title: 'HTTPS Redirect Checker', 
         description: 'Check if a domain properly redirects to HTTPS.',
-        href: '#',
-        wip: true,
+        href: '/dashboard/https-redirect-checker',
+        wip: false,
     },
     {
         icon: <Code className="w-8 h-8 text-primary" />,
