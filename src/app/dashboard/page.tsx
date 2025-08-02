@@ -1,3 +1,4 @@
+
 'use client';
 import { useRouter } from 'next/navigation';
 import { Bot, FileCode, FileText, BarChart2, CheckSquare, Globe, Clock, Lightbulb, SearchCheck, Puzzle, Milestone, Link2, Repeat, ShieldCheck, DraftingCompass, Code, Image, Server, Rss, HelpCircle, Palette, Monitor, FileJson, Binary, Minimize, Regex, Bell, Shield, BookUser } from 'lucide-react';
@@ -78,7 +79,7 @@ const tools = [
     },
      { 
         icon: <Puzzle className="w-8 h-8 text-primary" />,
-        title: 'LSI Keyword Generator', 
+        title: 'LSI Keyword Generator', d
         description: 'Suggest Latent Semantic Indexing keywords.',
         href: '/dashboard/lsi-keyword-generator',
         wip: false,
@@ -101,8 +102,8 @@ const tools = [
         icon: <Link2 className="w-8 h-8 text-primary" />,
         title: 'Broken Link Checker', 
         description: 'Find all 404 errors or broken links on your site.',
-        href: '#',
-        wip: true,
+        href: '/dashboard/broken-link-checker',
+        wip: false,
     },
      { 
         icon: <ShieldCheck className="w-8 h-8 text-primary" />,
