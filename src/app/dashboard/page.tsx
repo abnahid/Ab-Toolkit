@@ -55,8 +55,8 @@ const tools = [
         icon: <Globe className="w-8 h-8 text-primary" />,
         title: 'DA/PA Checker', 
         description: 'Check the Domain and Page Authority of a website.',
-        href: '#',
-        wip: true,
+        href: '/dashboard/da-pa-checker',
+        wip: false,
     },
     { 
         icon: <Lightbulb className="w-8 h-8 text-primary" />,
