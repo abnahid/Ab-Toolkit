@@ -7,38 +7,11 @@
  * relevant data to construct a valid JSON-LD script tag.
  *
  * - generateRichSnippet - The main function to generate the schema.
- * - GenerateRichSnippetInput - The input type for the flow.
- * - GenerateRichSnippetOutput - The return type for the flow.
  */
 
-import {ai} from '@/ai/genkit';
+import {ai}from '@/ai/genkit';
 import {z} from 'genkit';
-
-const ArticleSchemaData = z.object({
-  headline: z.string().describe('The headline of the article.'),
-  authorName: z.string().describe('The name of the article\'s author.'),
-  datePublished: z.string().describe('The publication date of the article (YYYY-MM-DD format).'),
-  imageUrl: z.string().url().optional().describe('The URL of a representative image for the article.'),
-});
-
-const FaqSchemaData = z.object({
-  faqs: z.array(z.object({
-    questionName: z.string().describe('The question.'),
-    answerText: z.string().describe('The answer to the question.'),
-  })).describe('A list of question and answer pairs.'),
-});
-
-export const GenerateRichSnippetInputSchema = z.union([
-    z.object({ type: z.literal('Article'), data: ArticleSchemaData }),
-    z.object({ type: z.literal('FAQ'), data: FaqSchemaData }),
-]);
-export type GenerateRichSnippetInput = z.infer<typeof GenerateRichSnippetInputSchema>;
-
-
-export const GenerateRichSnippetOutputSchema = z.object({
-  jsonLdScript: z.string().describe('The generated JSON-LD script tag as a string of HTML.'),
-});
-export type GenerateRichSnippetOutput = z.infer<typeof GenerateRichSnippetOutputSchema>;
+import { GenerateRichSnippetInputSchema, GenerateRichSnippetOutputSchema, type GenerateRichSnippetInput, type GenerateRichSnippetOutput } from '@/ai/schemas/generate-rich-snippet-schemas';
 
 
 export async function generateRichSnippet(input: GenerateRichSnippetInput): Promise<GenerateRichSnippetOutput> {

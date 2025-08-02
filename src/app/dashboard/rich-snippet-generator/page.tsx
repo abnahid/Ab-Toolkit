@@ -3,7 +3,7 @@
 
 import React, { useState, useTransition } from "react";
 import { generateRichSnippet } from "@/ai/flows/generate-rich-snippet";
-import type { GenerateRichSnippetInput, GenerateRichSnippetOutput } from "@/ai/flows/generate-rich-snippet";
+import type { GenerateRichSnippetInput, GenerateRichSnippetOutput } from "@/ai/schemas/generate-rich-snippet-schemas";
 import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
