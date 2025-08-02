@@ -28,10 +28,27 @@ export default function DomainAgeCheckerPage() {
             return;
         }
 
+        // Clean the domain before sending it to the backend
+        let domainToCheck = domain.trim();
+        try {
+          // If the user enters a full URL, extract the hostname
+          if (domainToCheck.includes('://')) {
+            domainToCheck = new URL(domainToCheck).hostname;
+          }
+          // Remove "www." if it exists
+          if (domainToCheck.startsWith('www.')) {
+            domainToCheck = domainToCheck.slice(4);
+          }
+        } catch (e) {
+            // Let's just continue with the input, it might be a valid domain name already
+            console.error("Could not parse URL, attempting with raw value.");
+        }
+
+
         startChecking(async () => {
             setResult(null);
             try {
-                const response = await getDomainAge({ domain });
+                const response = await getDomainAge({ domain: domainToCheck });
                 setResult(response);
                 if (response.error) {
                     toast({
@@ -72,6 +89,11 @@ export default function DomainAgeCheckerPage() {
                                 onChange={(e) => setDomain(e.target.value)}
                                 disabled={isChecking}
                                 type="text"
+                                onKeyDown={(e) => {
+                                  if (e.key === 'Enter') {
+                                    handleCheckDomain();
+                                  }
+                                }}
                             />
                         </div>
                     </CardContent>
