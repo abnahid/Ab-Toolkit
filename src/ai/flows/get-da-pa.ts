@@ -15,7 +15,7 @@
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
 import axios from 'axios';
-import cheerio from 'cheerio';
+import * as cheerio from 'cheerio';
 
 const GetDaPaInputSchema = z.object({
   url: z.string().url().describe('The URL to check the DA/PA for.'),
