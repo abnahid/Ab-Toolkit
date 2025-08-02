@@ -15,3 +15,5 @@ import '@/ai/flows/check-links-on-page';
 import '@/ai/flows/generate-rich-snippet';
 import '@/ai/flows/generate-color-palette';
 import '@/ai/flows/generate-blog-topics';
+import '@/ai/flows/generate-faq';
+

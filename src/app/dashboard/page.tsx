@@ -195,8 +195,8 @@ const tools = [
         icon: <BookUser className="w-8 h-8 text-primary" />,
         title: 'AI FAQ Generator', 
         description: 'Generate suggested FAQ questions and answers for your product or service.',
-        href: '#',
-        wip: true,
+        href: '/dashboard/faq-generator',
+        wip: false,
     },
     { 
         icon: <Bell className="w-8 h-8 text-primary" />,
