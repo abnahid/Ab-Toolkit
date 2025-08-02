@@ -139,8 +139,8 @@ const tools = [
         icon: <Monitor className="w-8 h-8 text-primary" />,
         title: 'Responsive Checker', 
         description: 'Simulate how your website looks on different screens.',
-        href: '#',
-        wip: true,
+        href: '/dashboard/responsive-checker',
+        wip: false,
     },
     { 
         icon: <FileJson className="w-8 h-8 text-primary" />,
