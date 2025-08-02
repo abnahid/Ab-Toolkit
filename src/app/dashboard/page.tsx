@@ -2,7 +2,7 @@
 'use client';
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Bot, FileCode, FileText, BarChart2, CheckSquare, Globe, Clock, Lightbulb, SearchCheck, Puzzle, Milestone, Link2, Repeat, ShieldCheck, DraftingCompass, Code, Image, Server, Rss, HelpCircle, Palette, Monitor, FileJson, Binary, Minimize, Regex, Bell, Shield, BookUser, Search, ToyBrick, Ratio, Paintbrush, ShoppingBag } from 'lucide-react';
+import { Bot, FileCode, FileText, BarChart2, CheckSquare, Globe, Clock, Lightbulb, SearchCheck, Puzzle, Milestone, Link2, Repeat, ShieldCheck, DraftingCompass, Code, Image, Server, Rss, HelpCircle, Palette, Monitor, FileJson, Binary, Minimize, Regex, Bell, Shield, BookUser, Search, ToyBrick, Ratio, Paintbrush, ShoppingBag, Group } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 
@@ -74,6 +74,13 @@ const toolCategories = [
                 title: 'LSI Keyword Generator',
                 description: 'Suggest Latent Semantic Indexing keywords.',
                 href: '/dashboard/lsi-keyword-generator',
+                wip: false,
+            },
+             { 
+                icon: <Group className="w-8 h-8 text-primary" />,
+                title: 'AI Keyword Cluster Generator',
+                description: 'Group a list of keywords into thematic clusters.',
+                href: '/dashboard/keyword-cluster-generator',
                 wip: false,
             },
              { 
