@@ -10,7 +10,7 @@ export default function AboutPage() {
           <Bot className="h-6 w-6 text-primary" />
           <span className="ml-2 text-lg font-bold">SEO Toolkit</span>
         </Link>
-        <nav className="ml-auto flex gap-4 sm:gap-6">
+        <nav className="ml-auto flex items-center gap-4 sm:gap-6">
           <Link href="/about" className="text-sm font-medium hover:underline underline-offset-4" prefetch={false}>
             About Us
           </Link>

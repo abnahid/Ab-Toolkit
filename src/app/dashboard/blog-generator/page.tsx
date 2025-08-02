@@ -9,7 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
-import { LoaderCircle, FileText, Wand2, Copy } from "lucide-react";
+import { LoaderCircle, FileText, Wand2, Copy, Download } from "lucide-react";
 import type { GenerateSeoBlogOutput } from "@/ai/flows/generate-seo-blog";
 
 
@@ -62,6 +62,18 @@ export default function BlogGeneratorPage() {
         description: `Could not copy ${fieldName}.`
       })
     })
+  }
+
+  const handleDownload = () => {
+    if (!generatedContent) return;
+    const blob = new Blob([generatedContent.blogContent], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `${title.replace(/ /g, "_")}.txt`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
   }
 
   return (
@@ -155,8 +167,11 @@ export default function BlogGeneratorPage() {
             {generatedContent && (
                 <div className="space-y-6 animate-in fade-in-50">
                     <Card>
-                        <CardHeader>
+                        <CardHeader className="flex flex-row items-center justify-between">
                             <CardTitle>SEO Meta Information</CardTitle>
+                             <Button variant="ghost" size="icon" onClick={handleDownload}>
+                                <Download />
+                            </Button>
                         </CardHeader>
                         <CardContent className="space-y-4">
                              <div className="space-y-2">

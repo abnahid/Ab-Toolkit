@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
-import { LoaderCircle, FileText, Wand2, Copy, PlusCircle, Trash2 } from "lucide-react";
+import { LoaderCircle, FileText, Wand2, Copy, PlusCircle, Trash2, Download } from "lucide-react";
 
 type Rule = {
   userAgent: string;
@@ -94,6 +94,18 @@ export default function RobotsTxtGeneratorPage() {
       })
     })
   }
+  
+  const handleDownload = () => {
+    if (!generatedContent) return;
+    const blob = new Blob([generatedContent], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'robots.txt';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
 
   return (
     <div className="p-4 md:p-8">
@@ -209,9 +221,14 @@ export default function RobotsTxtGeneratorPage() {
                     <Card>
                         <CardHeader className="flex flex-row items-center justify-between">
                             <CardTitle>Generated robots.txt</CardTitle>
-                             <Button variant="ghost" size="icon" onClick={() => handleCopy(generatedContent)}>
-                                <Copy/>
-                            </Button>
+                            <div className="flex items-center gap-2">
+                                <Button variant="ghost" size="icon" onClick={() => handleCopy(generatedContent)}>
+                                    <Copy/>
+                                </Button>
+                                <Button variant="ghost" size="icon" onClick={handleDownload}>
+                                    <Download/>
+                                </Button>
+                            </div>
                         </CardHeader>
                         <CardContent>
                             <Textarea readOnly value={generatedContent} className="h-96 font-mono text-xs" />

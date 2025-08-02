@@ -47,8 +47,8 @@ const prompt = ai.definePrompt({
   1.  For each rule provided, create a User-agent entry.
   2.  For each path in the 'disallow' array for a rule, add a 'Disallow:' line.
   3.  For each path in the 'allow' array for a rule, add an 'Allow:' line.
-  4.  If a sitemap URL is provided, add it at the end of the file in the format 'Sitemap: <url>'.
-  5.  Ensure the generated content follows the robots.txt standard.
+  4.  If a sitemap URL is provided and it's not empty, add it at the end of the file in the format 'Sitemap: <url>'.
+  5.  Ensure the generated content follows the robots.txt standard. Do not add any extra commentary.
 
   **Inputs:**
   *   **Rules:** {{{jsonStringify rules}}}
