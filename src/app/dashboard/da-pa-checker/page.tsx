@@ -10,7 +10,6 @@ import { Input } from '@/components/ui/input';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { LoaderCircle, Wand2, ServerCrash, BarChartBig, File, ShieldAlert } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Badge } from '@/components/ui/badge';
 
 export default function DaPaCheckerPage() {
     const [url, setUrl] = useState('');
@@ -128,7 +127,7 @@ export default function DaPaCheckerPage() {
 
                 {result && (
                      <div className="animate-in fade-in-50">
-                        {result.error && (
+                        {result.error ? (
                              <Alert variant="destructive">
                                 <ServerCrash className="h-4 w-4" />
                                 <AlertTitle>Error Checking Authority</AlertTitle>
@@ -136,8 +135,7 @@ export default function DaPaCheckerPage() {
                                     {result.error}
                                 </AlertDescription>
                             </Alert>
-                        )}
-                        {!result.error && (
+                        ) : (
                             <div className="space-y-4">
                                 <Card>
                                     <CardHeader>
