@@ -8,3 +8,4 @@ import '@/ai/flows/get-domain-age';
 import '@/ai/flows/generate-keyword-suggestions';
 import '@/ai/flows/generate-keyword-research';
 import '@/ai/flows/generate-meta-tags';
+import '@/ai/flows/generate-lsi-keywords';

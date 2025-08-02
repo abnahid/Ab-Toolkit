@@ -80,8 +80,8 @@ const tools = [
         icon: <Puzzle className="w-8 h-8 text-primary" />,
         title: 'LSI Keyword Generator', 
         description: 'Suggest Latent Semantic Indexing keywords.',
-        href: '#',
-        wip: true,
+        href: '/dashboard/lsi-keyword-generator',
+        wip: false,
     },
     { 
         icon: <Milestone className="w-8 h-8 text-primary" />,
