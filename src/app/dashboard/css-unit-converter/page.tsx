@@ -8,7 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
-type ConverterType = 'px-rem' | 'px-em' | 'rem-em' | 'vw-px' | 'px-pt';
+type ConverterType = 'px-rem' | 'px-em' | 'rem-em' | 'vw-px' | 'px-pt' | 'px-cmm';
 type ViewportUnit = 'vw' | 'vh';
 
 export default function CssUnitConverterPage() {
@@ -36,6 +36,13 @@ export default function CssUnitConverterPage() {
     // State for PX <> PT converter
     const [pxValuePt, setPxValuePt] = useState<number | string>(16);
     const [ptValue, setPtValue] = useState<number | string>(12);
+
+    // State for PX <> CM/MM Converter
+    const [pxValueCmm, setPxValueCmm] = useState<number | string>(37.8);
+    const [cmValue, setCmValue] = useState<number | string>(1);
+    const [mmValue, setMmValue] = useState<number | string>(10);
+
+    const PX_PER_CM = 37.7952755906;
 
 
     // PX <> REM Calculations
@@ -197,6 +204,45 @@ export default function CssUnitConverterPage() {
         setPxValuePt(parseFloat((Number(pt) * (4/3)).toFixed(4)));
     };
 
+    // PX <> CM/MM Calculations
+    const handlePxChangeCmm = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const px = e.target.value;
+        setPxValueCmm(px);
+         if(px === '' || isNaN(Number(px))) {
+            setCmValue('');
+            setMmValue('');
+            return;
+        }
+        const cm = Number(px) / PX_PER_CM;
+        setCmValue(parseFloat(cm.toFixed(4)));
+        setMmValue(parseFloat((cm * 10).toFixed(4)));
+    };
+
+    const handleCmChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const cm = e.target.value;
+        setCmValue(cm);
+        if(cm === '' || isNaN(Number(cm))) {
+            setPxValueCmm('');
+            setMmValue('');
+            return;
+        }
+        setPxValueCmm(parseFloat((Number(cm) * PX_PER_CM).toFixed(4)));
+        setMmValue(parseFloat((Number(cm) * 10).toFixed(4)));
+    }
+
+     const handleMmChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const mm = e.target.value;
+        setMmValue(mm);
+        if(mm === '' || isNaN(Number(mm))) {
+            setPxValueCmm('');
+            setCmValue('');
+            return;
+        }
+        const cm = Number(mm) / 10;
+        setCmValue(parseFloat(cm.toFixed(4)));
+        setPxValueCmm(parseFloat((cm * PX_PER_CM).toFixed(4)));
+    }
+
 
     return (
         <div className="p-4 md:p-8">
@@ -219,6 +265,7 @@ export default function CssUnitConverterPage() {
                                 <SelectItem value="rem-em">REM to EM Converter</SelectItem>
                                 <SelectItem value="vw-px">VW/VH to PX Converter</SelectItem>
                                 <SelectItem value="px-pt">PX to PT Converter</SelectItem>
+                                <SelectItem value="px-cmm">PX to CM/MM Converter</SelectItem>
                             </SelectContent>
                         </Select>
                     </CardContent>
@@ -383,6 +430,36 @@ export default function CssUnitConverterPage() {
                         <CardFooter>
                             <p className="text-sm text-muted-foreground">
                                 <strong>Formulas:</strong> pt = px * 0.75 | px = pt * (4/3)
+                            </p>
+                        </CardFooter>
+                    </Card>
+                )}
+
+                {selectedConverter === 'px-cmm' && (
+                    <Card className="shadow-lg animate-in fade-in-50">
+                        <CardHeader>
+                            <CardTitle>PX to CM/MM Converter</CardTitle>
+                            <CardDescription>Convert between pixels (px), centimeters (cm), and millimeters (mm).</CardDescription>
+                        </CardHeader>
+                        <CardContent className="grid grid-cols-1 gap-6 items-end">
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <div className="space-y-2">
+                                    <Label htmlFor="px-input-cmm">Pixels (px)</Label>
+                                    <Input id="px-input-cmm" type="number" value={pxValueCmm} onChange={handlePxChangeCmm} placeholder="37.8"/>
+                                </div>
+                                <div className="space-y-2">
+                                    <Label htmlFor="cm-input">Centimeters (cm)</Label>
+                                    <Input id="cm-input" type="number" value={cmValue} onChange={handleCmChange} placeholder="1"/>
+                                </div>
+                                <div className="space-y-2">
+                                    <Label htmlFor="mm-input">Millimeters (mm)</Label>
+                                    <Input id="mm-input" type="number" value={mmValue} onChange={handleMmChange} placeholder="10"/>
+                                </div>
+                            </div>
+                        </CardContent>
+                        <CardFooter>
+                            <p className="text-sm text-muted-foreground">
+                                <strong>Note:</strong> Conversions are based on a standard screen resolution of 96 DPI.
                             </p>
                         </CardFooter>
                     </Card>
