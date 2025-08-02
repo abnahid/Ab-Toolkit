@@ -32,11 +32,11 @@ export type GetDomainAgeOutput = z.infer<typeof GetDomainAgeOutputSchema>;
 const getWhoisData = ai.defineTool(
     {
       name: 'getWhoisData',
-      description: 'Performs a WHOIS lookup for a given domain using the API-Ninjas service to find its registration data, including the creation date.',
+      description: 'Performs a lookup for a given domain using the API-Ninjas service to find its registration data, including the creation date.',
       inputSchema: z.object({
-        domain: z.string().describe('The domain name to perform the WHOIS lookup on.'),
+        domain: z.string().describe('The domain name to perform the lookup on.'),
       }),
-      outputSchema: z.string().describe("The JSON string output from the API-Ninjas WHOIS lookup."),
+      outputSchema: z.string().describe("The JSON string output from the API-Ninjas domain lookup."),
     },
     async ({ domain }) => {
       try {
@@ -45,7 +45,7 @@ const getWhoisData = ai.defineTool(
             return JSON.stringify({ error: "API key for API-Ninjas is not configured. Please set API_NINJAS_KEY in your environment." });
         }
 
-        const response = await fetch(`https://api.api-ninjas.com/v1/whois?domain=${domain}`, {
+        const response = await fetch(`https://api.api-ninjas.com/v1/domain?domain=${domain}`, {
             headers: {
                 'X-Api-Key': apiKey,
             }
@@ -61,8 +61,8 @@ const getWhoisData = ai.defineTool(
         return JSON.stringify(result);
 
       } catch (e: any) {
-        console.error("API-Ninjas WHOIS lookup failed:", e);
-        return JSON.stringify({ error: `An unexpected error occurred during the WHOIS lookup for domain '${domain}'.` });
+        console.error("API-Ninjas domain lookup failed:", e);
+        return JSON.stringify({ error: `An unexpected error occurred during the domain lookup for domain '${domain}'.` });
       }
     }
 );
@@ -73,15 +73,15 @@ const prompt = ai.definePrompt({
     input: { schema: z.object({ whoisData: z.string(), domain: z.string() }) },
     output: { schema: GetDomainAgeOutputSchema },
     tools: [getWhoisData],
-    prompt: `You are a domain information specialist. Your task is to analyze the provided WHOIS JSON data for the domain '{{{domain}}}' and determine its age.
+    prompt: `You are a domain information specialist. Your task is to analyze the provided domain lookup JSON data for the domain '{{{domain}}}' and determine its age.
 
-    **WHOIS JSON Data:**
+    **Domain Lookup JSON Data:**
     \`\`\`json
     {{{whoisData}}}
     \`\`\`
 
     **Instructions:**
-    1.  Carefully parse the WHOIS JSON data to find the domain's creation date. Look for the "creation_date" or "Creation Date" key. The date might be a timestamp or a string.
+    1.  Carefully parse the JSON data to find the domain's creation date. Look for the "creation_date" or "Creation Date" key. The date might be a timestamp or a string.
     2.  Extract the creation date.
     3.  Calculate the age of the domain from the creation date to today's date.
     4.  Format the age into a human-readable string (e.g., "X years, Y months, Z days").
