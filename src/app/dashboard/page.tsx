@@ -31,8 +31,8 @@ const tools = [
         icon: <CheckSquare className="w-8 h-8 text-primary" />,
         title: 'Pixel Checker', 
         description: 'Check pixel length of titles and meta descriptions.',
-        href: '#',
-        wip: true,
+        href: '/dashboard/pixel-checker',
+        wip: false,
     },
     { 
         icon: <BarChart2 className="w-8 h-8 text-primary" />,
