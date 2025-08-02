@@ -8,7 +8,7 @@ import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
-import { LoaderCircle, Wand2, ServerCrash, BarChartBig, File, ShieldAlert, BadgePercent } from 'lucide-react';
+import { LoaderCircle, Wand2, ServerCrash, BarChartBig, File, BadgePercent } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 export default function DaPaCheckerPage() {
@@ -82,7 +82,7 @@ export default function DaPaCheckerPage() {
                     <CardHeader>
                         <CardTitle>Domain & Page Authority Checker</CardTitle>
                         <CardDescription>
-                            Enter a URL to check its Domain Authority (DA) and Page Authority (PA).
+                            Enter a URL to check its Domain Authority (DA), Page Authority (PA), and Spam Score.
                         </CardDescription>
                     </CardHeader>
                     <CardContent>

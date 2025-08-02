@@ -30,7 +30,7 @@ export type GetDaPaOutput = z.infer<typeof GetDaPaOutputSchema>;
 const getRapidApiMetrics = ai.defineTool(
     {
         name: 'getRapidApiMetrics',
-        description: 'Fetches Domain Authority and Page Authority from the domain-da-pa-check2 RapidAPI.',
+        description: 'Fetches Domain Authority and Page Authority from the moz-da-pa1 RapidAPI.',
         inputSchema: GetDaPaInputSchema,
         outputSchema: GetDaPaOutputSchema,
     },
@@ -44,26 +44,27 @@ const getRapidApiMetrics = ai.defineTool(
             const domain = new URL(url).hostname;
 
             const options = {
-              method: 'GET',
-              url: 'https://domain-da-pa-check2.p.rapidapi.com/check',
-              params: { domain: domain },
+              method: 'POST',
+              url: 'https://moz-da-pa1.p.rapidapi.com/v1/getDaPa',
               headers: {
                 'x-rapidapi-key': apiKey,
-                'x-rapidapi-host': 'domain-da-pa-check2.p.rapidapi.com'
-              }
+                'x-rapidapi-host': 'moz-da-pa1.p.rapidapi.com',
+                'Content-Type': 'application/json'
+              },
+              data: { q: domain }
             };
             
             const response = await axios.request(options);
             
-            if (response.data && response.data.success) {
+            if (response.data && response.data.da !== undefined) {
                 return {
                     url,
-                    domainAuthority: response.data.domain_authority,
-                    pageAuthority: response.data.page_authority,
+                    domainAuthority: response.data.da,
+                    pageAuthority: response.data.pa,
                     spamScore: response.data.spam_score,
                 };
             } else {
-                 return { url, error: response.data.message || 'Failed to get data from RapidAPI.' };
+                 return { url, error: response.data.message || 'Failed to get data from RapidAPI. The API may have returned an unexpected response.' };
             }
 
         } catch (e: any) {
