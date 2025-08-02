@@ -59,12 +59,6 @@ export default function DaPaCheckerPage() {
     };
     
     const renderScoreCard = (title: string, score: string | undefined, icon: React.ReactNode) => {
-        const scoreNum = parseInt(score || "0", 10);
-        let badgeVariant: "default" | "destructive" = "default";
-        if (title === 'Spam Score' && scoreNum > 10) {
-            badgeVariant = "destructive";
-        }
-
         return (
             <Card className="flex-1">
                 <CardHeader className="pb-2">
@@ -77,7 +71,6 @@ export default function DaPaCheckerPage() {
                     <div className="text-5xl font-bold">
                         {score || <span className="text-muted-foreground text-2xl">N/A</span>}
                     </div>
-                     {title === 'Spam Score' && <Badge variant={badgeVariant} className="mt-2">{score}%</Badge>}
                 </CardContent>
             </Card>
         )
@@ -88,11 +81,9 @@ export default function DaPaCheckerPage() {
             <div className="max-w-4xl mx-auto grid gap-8">
                 <Card className="shadow-lg">
                     <CardHeader>
-                        <CardTitle>Domain & Page Authority Checker</CardTitle>
+                        <CardTitle>Domain Trust & Page Rank Checker</CardTitle>
                         <CardDescription>
-                            Enter a URL to check its Domain Authority (DA), Page Authority (PA), and Spam Score.
-                            <br />
-                            <strong className="text-destructive/80 text-xs">Note: This tool uses web scraping for educational purposes and may be unreliable.</strong>
+                            Enter a URL to check its Serpstat Trust Rank and Page Rank.
                         </CardDescription>
                     </CardHeader>
                     <CardContent>
@@ -120,7 +111,7 @@ export default function DaPaCheckerPage() {
                     <Card className="shadow-lg h-64">
                         <CardContent className="flex flex-col justify-center items-center h-full gap-4 p-8">
                             <LoaderCircle className="h-12 w-12 animate-spin text-primary" />
-                            <p className="text-lg text-muted-foreground font-medium">Scraping authority scores...</p>
+                            <p className="text-lg text-muted-foreground font-medium">Fetching authority scores...</p>
                         </CardContent>
                     </Card>
                 )}
@@ -153,9 +144,8 @@ export default function DaPaCheckerPage() {
                                         <CardTitle>Results for <span className="text-primary break-all">{result.url}</span></CardTitle>
                                     </CardHeader>
                                     <CardContent className="flex flex-col md:flex-row gap-4">
-                                        {renderScoreCard("Domain Authority", result.domainAuthority, <BarChartBig/>)}
-                                        {renderScoreCard("Page Authority", result.pageAuthority, <File/>)}
-                                        {renderScoreCard("Spam Score", result.spamScore, <ShieldAlert/>)}
+                                        {renderScoreCard("Trust Rank", result.trustRank, <BarChartBig/>)}
+                                        {renderScoreCard("Page Rank", result.pageRank, <File/>)}
                                     </CardContent>
                                 </Card>
                             </div>

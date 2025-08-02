@@ -1,11 +1,7 @@
 
 'use server';
 /**
- * @fileOverview A flow to get the Domain Authority (DA) and Page Authority (PA) of a URL.
- *
- * This flow uses a tool to scrape a third-party website (SmallSEOTools) to retrieve
- * SEO metrics for a given URL. This method is for educational purposes and may be
- * unreliable if the source website changes its layout.
+ * @fileOverview A flow to get the Domain Trust Rank and Page Trust Rank of a URL using the Serpstat API.
  *
  * - getDaPa - The main function to run the check.
  * - GetDaPaInput - The input type for the flow.
@@ -14,64 +10,64 @@
 
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
-import axios from 'axios';
-import * as cheerio from 'cheerio';
 
 const GetDaPaInputSchema = z.object({
-  url: z.string().url().describe('The URL to check the DA/PA for.'),
+  url: z.string().url().describe('The URL to check the metrics for.'),
 });
 export type GetDaPaInput = z.infer<typeof GetDaPaInputSchema>;
 
 const GetDaPaOutputSchema = z.object({
   url: z.string().url(),
-  domainAuthority: z.string().optional(),
-  pageAuthority: z.string().optional(),
-  spamScore: z.string().optional(),
+  trustRank: z.string().optional(),
+  pageRank: z.string().optional(),
   error: z.string().optional(),
 });
 export type GetDaPaOutput = z.infer<typeof GetDaPaOutputSchema>;
 
-const scrapeDaPa = ai.defineTool(
+
+const getSerpstatMetrics = ai.defineTool(
     {
-        name: 'scrapeDaPa',
-        description: 'Scrapes SmallSEOTools to get DA, PA, and Spam Score for a given URL.',
+        name: 'getSerpstatMetrics',
+        description: 'Fetches domain and page trust ranks from the Serpstat API.',
         inputSchema: GetDaPaInputSchema,
         outputSchema: GetDaPaOutputSchema,
     },
     async ({ url }) => {
+        const apiKey = process.env.SERPSTAT_API_KEY;
+        if (!apiKey) {
+            return { url, error: 'Serpstat API key is not configured in the environment.' };
+        }
+
         try {
-            // The tool now submits a form, so we use a POST request.
-            const response = await axios.post('https://smallseotools.com/domain-authority-checker/', `url=${encodeURIComponent(url)}`, {
-                headers: {
-                    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36',
-                    'Content-Type': 'application/x-www-form-urlencoded',
-                    'Referer': 'https://smallseotools.com/domain-authority-checker/'
-                }
-            });
-
-            const $ = cheerio.load(response.data);
+            const domain = new URL(url).hostname;
+            const apiUrl = `https://api.serpstat.com/v4/domains/info?query=${domain}&token=${apiKey}`;
             
-            // Updated selectors based on a likely new structure.
-            const da = $('table.table-bordered tr:nth-child(1) td:nth-child(2)').text().trim();
-            const pa = $('table.table-bordered tr:nth-child(2) td:nth-child(2)').text().trim();
-            const spamScore = $('table.table-bordered tr:nth-child(4) td:nth-child(2)').text().trim();
+            const response = await fetch(apiUrl);
+            if (!response.ok) {
+                const errorData = await response.json();
+                return { url, error: `Serpstat API error: ${errorData.message || response.statusText}` };
+            }
 
-            if (!da && !pa) {
-                 return { url, error: 'Could not find DA/PA scores. The scraper may need to be updated as the source website has likely changed.' };
+            const data = await response.json();
+            
+            if (data.status_code !== 200) {
+                 return { url, error: `Serpstat API returned an error: ${data.status_msg}` };
+            }
+
+            const result = data.result?.data?.[0];
+
+            if (!result) {
+                 return { url, error: 'No data returned from Serpstat for this domain.' };
             }
 
             return {
                 url,
-                domainAuthority: da || 'N/A',
-                pageAuthority: pa || 'N/A',
-                spamScore: spamScore || 'N/A',
+                trustRank: result.trust_rank?.toString() ?? 'N/A',
+                pageRank: result.page_rank?.toString() ?? 'N/A',
             };
         } catch (e: any) {
-            console.error('Scraping failed:', e);
-            if (e.response) {
-                return { url, error: `Failed to fetch the checker page. Status: ${e.response.status}` };
-            }
-            return { url, error: `An error occurred while trying to scrape the results: ${e.message}` };
+            console.error('Serpstat API call failed:', e);
+            return { url, error: `An unexpected error occurred: ${e.message}` };
         }
     }
 );
@@ -87,8 +83,6 @@ const getDaPaFlow = ai.defineFlow(
     outputSchema: GetDaPaOutputSchema,
   },
   async ({ url }) => {
-    // This flow directly calls the scraping tool.
-    // An AI prompt is not necessary as the tool handles all the logic.
-    return await scrapeDaPa({ url });
+    return await getSerpstatMetrics({ url });
   }
 );
