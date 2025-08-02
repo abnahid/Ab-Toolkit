@@ -8,7 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
-type ConverterType = 'px-rem' | 'px-em' | 'rem-em' | 'vw-px';
+type ConverterType = 'px-rem' | 'px-em' | 'rem-em' | 'vw-px' | 'px-pt';
 type ViewportUnit = 'vw' | 'vh';
 
 export default function CssUnitConverterPage() {
@@ -32,6 +32,10 @@ export default function CssUnitConverterPage() {
     const [pxValueVw, setPxValueVw] = useState<number | string>(192);
     const [viewportValue, setViewportValue] = useState<number | string>(1920);
     const [activeViewportUnit, setActiveViewportUnit] = useState<ViewportUnit>('vw');
+
+    // State for PX <> PT converter
+    const [pxValuePt, setPxValuePt] = useState<number | string>(16);
+    const [ptValue, setPtValue] = useState<number | string>(12);
 
 
     // PX <> REM Calculations
@@ -172,6 +176,27 @@ export default function CssUnitConverterPage() {
         setPxValueVw((Number(vwvh) / 100) * viewport);
     };
 
+    // PX <> PT Calculations
+    const handlePxChangePt = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const px = e.target.value;
+        setPxValuePt(px);
+        if(px === '' || isNaN(Number(px))) {
+            setPtValue('');
+            return;
+        }
+        setPtValue(parseFloat((Number(px) * 0.75).toFixed(4)));
+    };
+    
+    const handlePtChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const pt = e.target.value;
+        setPtValue(pt);
+        if(pt === '' || isNaN(Number(pt))) {
+            setPxValuePt('');
+            return;
+        }
+        setPxValuePt(parseFloat((Number(pt) * (4/3)).toFixed(4)));
+    };
+
 
     return (
         <div className="p-4 md:p-8">
@@ -193,6 +218,7 @@ export default function CssUnitConverterPage() {
                                 <SelectItem value="px-em">PX to EM Converter</SelectItem>
                                 <SelectItem value="rem-em">REM to EM Converter</SelectItem>
                                 <SelectItem value="vw-px">VW/VH to PX Converter</SelectItem>
+                                <SelectItem value="px-pt">PX to PT Converter</SelectItem>
                             </SelectContent>
                         </Select>
                     </CardContent>
@@ -333,6 +359,30 @@ export default function CssUnitConverterPage() {
                         <CardFooter>
                             <p className="text-sm text-muted-foreground">
                                 <strong>Formula:</strong> {activeViewportUnit} = (pixels / viewport {activeViewportUnit === 'vw' ? 'width' : 'height'}) * 100
+                            </p>
+                        </CardFooter>
+                    </Card>
+                )}
+
+                 {selectedConverter === 'px-pt' && (
+                    <Card className="shadow-lg animate-in fade-in-50">
+                        <CardHeader>
+                            <CardTitle>PX to PT Converter</CardTitle>
+                            <CardDescription>Convert pixels (px) to points (pt), commonly used for print styles.</CardDescription>
+                        </CardHeader>
+                        <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-6 items-end">
+                            <div className="space-y-2">
+                                <Label htmlFor="px-input-pt">Pixels (px)</Label>
+                                <Input id="px-input-pt" type="number" value={pxValuePt} onChange={handlePxChangePt} placeholder="16"/>
+                            </div>
+                            <div className="space-y-2">
+                                <Label htmlFor="pt-output">Points (pt)</Label>
+                                <Input id="pt-output" type="number" value={ptValue} onChange={handlePtChange} className="bg-secondary/50 font-bold text-lg" placeholder="12"/>
+                            </div>
+                        </CardContent>
+                        <CardFooter>
+                            <p className="text-sm text-muted-foreground">
+                                <strong>Formulas:</strong> pt = px * 0.75 | px = pt * (4/3)
                             </p>
                         </CardFooter>
                     </Card>
