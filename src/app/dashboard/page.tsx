@@ -66,8 +66,8 @@ const tools = [
         icon: <Code className="w-8 h-8 text-primary" />,
         title: 'Meta Tag Generator', 
         description: 'Generate SEO-friendly title, meta description, and keywords.',
-        href: '#',
-        wip: true,
+        href: '/dashboard/meta-tag-generator',
+        wip: false,
     },
      { 
         icon: <SearchCheck className="w-8 h-8 text-primary" />,
