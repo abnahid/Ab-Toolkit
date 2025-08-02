@@ -8,7 +8,7 @@ import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
-import { LoaderCircle, Wand2, ServerCrash, BarChartBig, File, ShieldAlert } from 'lucide-react';
+import { LoaderCircle, Wand2, ServerCrash, BarChartBig, File, ShieldAlert, BadgePercent } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 export default function DaPaCheckerPage() {
@@ -57,7 +57,7 @@ export default function DaPaCheckerPage() {
         });
     };
     
-    const renderScoreCard = (title: string, score: string | undefined, icon: React.ReactNode) => {
+    const renderScoreCard = (title: string, score: number | undefined, icon: React.ReactNode) => {
         return (
             <Card className="flex-1">
                 <CardHeader className="pb-2">
@@ -68,7 +68,7 @@ export default function DaPaCheckerPage() {
                 </CardHeader>
                 <CardContent>
                     <div className="text-5xl font-bold">
-                        {score || <span className="text-muted-foreground text-2xl">N/A</span>}
+                        {score !== undefined ? score : <span className="text-muted-foreground text-2xl">N/A</span>}
                     </div>
                 </CardContent>
             </Card>
@@ -80,9 +80,9 @@ export default function DaPaCheckerPage() {
             <div className="max-w-4xl mx-auto grid gap-8">
                 <Card className="shadow-lg">
                     <CardHeader>
-                        <CardTitle>Domain Trust & Page Rank Checker</CardTitle>
+                        <CardTitle>Domain & Page Authority Checker</CardTitle>
                         <CardDescription>
-                            Enter a URL to check its Serpstat Trust Rank and Page Rank.
+                            Enter a URL to check its Domain Authority (DA) and Page Authority (PA).
                         </CardDescription>
                     </CardHeader>
                     <CardContent>
@@ -142,8 +142,9 @@ export default function DaPaCheckerPage() {
                                         <CardTitle>Results for <span className="text-primary break-all">{result.url}</span></CardTitle>
                                     </CardHeader>
                                     <CardContent className="flex flex-col md:flex-row gap-4">
-                                        {renderScoreCard("Trust Rank", result.trustRank, <BarChartBig/>)}
-                                        {renderScoreCard("Page Rank", result.pageRank, <File/>)}
+                                        {renderScoreCard("Domain Authority", result.domainAuthority, <BarChartBig/>)}
+                                        {renderScoreCard("Page Authority", result.pageAuthority, <File/>)}
+                                        {renderScoreCard("Spam Score", result.spamScore, <BadgePercent/>)}
                                     </CardContent>
                                 </Card>
                             </div>
