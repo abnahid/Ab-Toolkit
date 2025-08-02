@@ -40,21 +40,36 @@ const getSerpstatMetrics = ai.defineTool(
 
         try {
             const domain = new URL(url).hostname;
-            const apiUrl = `https://api.serpstat.com/v4/domains/info?query=${domain}&token=${apiKey}`;
+            const apiUrl = `https://api.serpstat.com/v4/domain_info`;
             
-            const response = await fetch(apiUrl);
+            const response = await fetch(apiUrl, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    jsonrpc: '2.0',
+                    method: 'SerpstatDomainInfo.getDomainInfo',
+                    params: {
+                        domain,
+                        api_token: apiKey,
+                    },
+                }),
+            });
+            
             if (!response.ok) {
                 const errorData = await response.json();
-                return { url, error: `Serpstat API error: ${errorData.message || response.statusText}` };
+                const errorMessage = errorData?.error?.message || response.statusText;
+                return { url, error: `Serpstat API error: ${errorMessage}` };
             }
 
             const data = await response.json();
             
-            if (data.status_code !== 200) {
-                 return { url, error: `Serpstat API returned an error: ${data.status_msg}` };
+            if (data.error) {
+                 return { url, error: `Serpstat API returned an error: ${data.error.message}` };
             }
 
-            const result = data.result?.data?.[0];
+            const result = data.result?.result;
 
             if (!result) {
                  return { url, error: 'No data returned from Serpstat for this domain.' };
