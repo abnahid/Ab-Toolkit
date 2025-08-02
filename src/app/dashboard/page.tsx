@@ -16,8 +16,8 @@ const tools = [
         icon: <FileText className="w-8 h-8 text-primary" />,
         title: 'Robots.txt Generator', 
         description: 'Create a robots.txt file to guide search engine crawlers.',
-        href: '/dashboard/robots-txt-generator',
-        wip: false,
+        href: '#',
+        wip: true,
     },
     { 
         icon: <Bot className="w-8 h-8 text-accent" />,
@@ -31,8 +31,8 @@ const tools = [
         icon: <CheckSquare className="w-8 h-8 text-primary" />,
         title: 'Pixel Checker', 
         description: 'Check pixel length of titles and meta descriptions.',
-        href: '/dashboard/pixel-checker',
-        wip: false,
+        href: '#',
+        wip: true,
     },
      { 
         icon: <Clock className="w-8 h-8 text-primary" />,
