@@ -3,7 +3,7 @@
 
 import React, { useState, useTransition } from 'react';
 import { checkAccessibility } from '@/ai/flows/check-accessibility';
-import type { CheckAccessibilityOutput, AccessibilityIssue } from '@/ai/flows/check-accessibility';
+import type { CheckAccessibilityOutput, AccessibilityIssue } from '@/ai/schemas/check-accessibility-schemas';
 import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
