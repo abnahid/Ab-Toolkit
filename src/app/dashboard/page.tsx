@@ -165,8 +165,8 @@ const tools = [
         icon: <Regex className="w-8 h-8 text-primary" />,
         title: 'Regex Tester', 
         description: 'Test and debug regular expressions.',
-        href: '#',
-        wip: true,
+        href: '/dashboard/regex-tester',
+        wip: false,
     },
      { 
         icon: <Palette className="w-8 h-8 text-primary" />,
