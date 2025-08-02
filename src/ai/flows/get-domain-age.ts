@@ -14,10 +14,6 @@
 
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
-import whois from 'whois';
-import { promisify } from 'util';
-
-const whoisLookup = promisify(whois.lookup);
 
 const GetDomainAgeInputSchema = z.object({
   domain: z.string().describe('The domain name to check (e.g., example.com).'),
@@ -36,20 +32,37 @@ export type GetDomainAgeOutput = z.infer<typeof GetDomainAgeOutputSchema>;
 const getWhoisData = ai.defineTool(
     {
       name: 'getWhoisData',
-      description: 'Performs a WHOIS lookup for a given domain to find its registration data, including the creation date.',
+      description: 'Performs a WHOIS lookup for a given domain using the API-Ninjas service to find its registration data, including the creation date.',
       inputSchema: z.object({
         domain: z.string().describe('The domain name to perform the WHOIS lookup on.'),
       }),
-      outputSchema: z.string().describe("The raw text output from the WHOIS lookup."),
+      outputSchema: z.string().describe("The JSON string output from the API-Ninjas WHOIS lookup."),
     },
     async ({ domain }) => {
       try {
-        const result = await whoisLookup(domain);
-        return result;
+        const apiKey = process.env.API_NINJAS_KEY;
+        if (!apiKey) {
+            return JSON.stringify({ error: "API key for API-Ninjas is not configured. Please set API_NINJAS_KEY in your environment." });
+        }
+
+        const response = await fetch(`https://api.api-ninjas.com/v1/whois?domain=${domain}`, {
+            headers: {
+                'X-Api-Key': apiKey,
+            }
+        });
+
+        if (!response.ok) {
+            const errorData = await response.json();
+            return JSON.stringify({ error: `API request failed with status ${response.status}: ${errorData.message || 'Unknown error'}`});
+        }
+
+        const result = await response.json();
+        // The API returns an array, we'll take the first result if it exists.
+        return JSON.stringify(result);
+
       } catch (e: any) {
-        console.error("WHOIS lookup failed:", e);
-        // Return a string that indicates an error. The LLM can then interpret this.
-        return `Error: WHOIS lookup failed for domain '${domain}'. It may not be a valid or registered domain.`;
+        console.error("API-Ninjas WHOIS lookup failed:", e);
+        return JSON.stringify({ error: `An unexpected error occurred during the WHOIS lookup for domain '${domain}'.` });
       }
     }
 );
@@ -60,19 +73,19 @@ const prompt = ai.definePrompt({
     input: { schema: z.object({ whoisData: z.string(), domain: z.string() }) },
     output: { schema: GetDomainAgeOutputSchema },
     tools: [getWhoisData],
-    prompt: `You are a domain information specialist. Your task is to analyze the provided WHOIS data for the domain '{{{domain}}}' and determine its age.
+    prompt: `You are a domain information specialist. Your task is to analyze the provided WHOIS JSON data for the domain '{{{domain}}}' and determine its age.
 
-    **WHOIS Data:**
-    \`\`\`
+    **WHOIS JSON Data:**
+    \`\`\`json
     {{{whoisData}}}
     \`\`\`
 
     **Instructions:**
-    1.  Carefully parse the WHOIS data to find the domain's creation date. Look for keywords like "Creation Date", "Registered on", "Created On", or similar.
+    1.  Carefully parse the WHOIS JSON data to find the domain's creation date. Look for the "creation_date" or "Creation Date" key. The date might be a timestamp or a string.
     2.  Extract the creation date.
     3.  Calculate the age of the domain from the creation date to today's date.
     4.  Format the age into a human-readable string (e.g., "X years, Y months, Z days").
-    5.  If the WHOIS data indicates an error or you cannot find a creation date, set an appropriate error message in the output.
+    5.  If the JSON data contains an error message, or you cannot find a creation date, set an appropriate error message in the output.
     6.  Return the domain name, the found creation date, the calculated age, and any error if applicable.
     `,
 });
@@ -92,24 +105,21 @@ const getDomainAgeFlow = ai.defineFlow(
   async ({ domain }) => {
     // 1. Use the tool to get the raw WHOIS data
     const whoisData = await getWhoisData({ domain });
-
-    // 2. If the tool returned an error string, handle it immediately
-    if (whoisData.startsWith('Error:')) {
-      return {
-        domain,
-        error: whoisData,
-      };
+    
+    // Check for tool-level errors before passing to the prompt
+    try {
+        const parsedData = JSON.parse(whoisData);
+        if (parsedData.error) {
+             return {
+                domain,
+                error: parsedData.error,
+            };
+        }
+    } catch(e) {
+        // Ignore parsing error here, let the prompt handle it if it's not valid JSON
     }
     
-    // 3. Pass the data to the LLM to parse and calculate the age
+    // 2. Pass the data to the LLM to parse and calculate the age
     const { output } = await prompt({ whoisData, domain });
 
-    if (!output) {
-      return {
-        domain,
-        error: "Failed to parse WHOIS data.",
-      }
-    }
-    return output;
-  }
-);
+    if (
