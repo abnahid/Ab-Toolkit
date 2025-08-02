@@ -2,7 +2,6 @@
 import { useRouter } from 'next/navigation';
 import { Bot, FileCode, FileText, BarChart2, CheckSquare, Globe, Clock, Lightbulb } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
-import Link from 'next/link';
 
 
 const tools = [
@@ -17,8 +16,8 @@ const tools = [
         icon: <FileText className="w-8 h-8 text-primary" />,
         title: 'Robots.txt Generator', 
         description: 'Create a robots.txt file to guide search engine crawlers.',
-        href: '#',
-        wip: true,
+        href: '/dashboard/robots-txt-generator',
+        wip: false,
     },
     { 
         icon: <Bot className="w-8 h-8 text-accent" />,
@@ -93,7 +92,7 @@ export default function DashboardPage() {
                  <Card 
                     key={tool.title} 
                     className={`shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-col ${tool.wip ? 'cursor-not-allowed opacity-60' : 'cursor-pointer'}`}
-                    onClick={() => handleCardClick(tool.href, tool.wip)}
+                    onClick={() => handleCardClick(tool.href, !!tool.wip)}
                 >
                     <CardHeader className="flex flex-row items-center gap-4 space-y-0 pb-2">
                         {tool.icon}
