@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
-import Header from "@/components/Header";
 
 export const metadata: Metadata = {
-  title: "Fridge Feast",
-  description: "Generate delicious recipes from ingredients you already have.",
+  title: "AI SEO Toolkit",
+  description: "A collection of AI-powered tools to boost your SEO.",
 };
 
 export default function RootLayout({
@@ -15,7 +14,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="h-full">
-      <head>
+       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
@@ -24,7 +23,6 @@ export default function RootLayout({
         />
       </head>
       <body className="font-body antialiased h-full flex flex-col">
-        <Header />
         <main className="flex-1">
           {children}
         </main>
