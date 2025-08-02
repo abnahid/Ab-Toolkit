@@ -122,4 +122,12 @@ const getDomainAgeFlow = ai.defineFlow(
     // 2. Pass the data to the LLM to parse and calculate the age
     const { output } = await prompt({ whoisData, domain });
 
-    if (
+    if (!output) {
+      return {
+        domain,
+        error: 'The AI model did not return a valid output. Please try again.',
+      };
+    }
+    return output;
+  }
+);
