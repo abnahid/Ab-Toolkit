@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useTransition } from "react";
@@ -64,7 +63,7 @@ export default function CanonicalUrlSuggestionPage() {
       try {
         const result = await generateCanonicalUrlSuggestion({ urls: validUrls });
         setGeneratedResult(result);
-         if (result.error) {
+        if (result.error) {
             toast({ variant: "destructive", title: "Suggestion Error", description: result.error });
         }
       } catch (error: any) {
