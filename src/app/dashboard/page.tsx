@@ -45,8 +45,8 @@ const tools = [
         icon: <BarChart2 className="w-8 h-8 text-primary" />,
         title: 'Keyword Research', 
         description: 'Find keyword volume, difficulty, and suggestions.',
-        href: '#',
-        wip: true,
+        href: '/dashboard/keyword-research',
+        wip: false,
     },
     { 
         icon: <Globe className="w-8 h-8 text-primary" />,

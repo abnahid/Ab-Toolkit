@@ -6,3 +6,4 @@ import '@/ai/flows/generate-robots-txt';
 import '@/ai/flows/generate-sitemap';
 import '@/ai/flows/get-domain-age';
 import '@/ai/flows/generate-keyword-suggestions';
+import '@/ai/flows/generate-keyword-research';
