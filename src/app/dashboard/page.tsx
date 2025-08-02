@@ -151,8 +151,8 @@ const tools = [
         icon: <Binary className="w-8 h-8 text-primary" />,
         title: 'Base64 Encoder / Decoder', 
         description: 'Encode or decode strings, images, or URLs.',
-        href: '#',
-        wip: true,
+        href: '/dashboard/base64-encoder-decoder',
+        wip: false,
     },
     { 
         icon: <Minimize className="w-8 h-8 text-primary" />,
