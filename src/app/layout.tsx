@@ -3,7 +3,7 @@ import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: "AI SEO Toolkit",
+  title: "AB Nahid AI SEO Toolkit",
   description: "A collection of AI-powered tools to boost your SEO.",
 };
 

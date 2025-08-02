@@ -12,7 +12,7 @@ export default function DashboardLayout({
        <header className="px-4 lg:px-6 h-14 flex items-center bg-background sticky top-0 z-50 border-b">
         <Link href="/" className="flex items-center justify-center" prefetch={false}>
           <Bot className="h-6 w-6 text-primary" />
-          <span className="ml-2 text-lg font-bold">SEO Toolkit</span>
+          <span className="ml-2 text-lg font-bold">AB Nahid</span>
         </Link>
         <nav className="ml-auto flex items-center gap-4 sm:gap-6">
             <div className="relative w-full max-w-md">

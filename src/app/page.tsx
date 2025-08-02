@@ -9,7 +9,7 @@ export default function HomePage() {
        <header className="px-4 lg:px-6 h-14 flex items-center bg-background sticky top-0 z-50 border-b">
         <Link href="/" className="flex items-center justify-center" prefetch={false}>
           <Bot className="h-6 w-6 text-primary" />
-          <span className="ml-2 text-lg font-bold">SEO Toolkit</span>
+          <span className="ml-2 text-lg font-bold">AB Nahid</span>
         </Link>
         <nav className="ml-auto flex items-center gap-4 sm:gap-6">
           <Link href="/about" className="text-sm font-medium hover:underline underline-offset-4" prefetch={false}>
@@ -33,7 +33,7 @@ export default function HomePage() {
               <div className="flex flex-col justify-center space-y-4">
                 <div className="space-y-2">
                   <h1 className="text-3xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none text-primary font-headline">
-                    Supercharge Your SEO with Our AI-Powered Toolkit
+                    Supercharge Your SEO with the AB Nahid AI Toolkit
                   </h1>
                   <p className="max-w-[600px] text-muted-foreground md:text-xl">
                     From XML sitemaps to high-ranking blog content, our dashboard provides everything you need to dominate the search results.
@@ -102,7 +102,7 @@ export default function HomePage() {
         </section>
       </main>
       <footer className="flex flex-col gap-2 sm:flex-row py-6 w-full shrink-0 items-center px-4 md:px-6 border-t">
-        <p className="text-xs text-muted-foreground">&copy; 2024 ab nahid agency. All rights reserved.</p>
+        <p className="text-xs text-muted-foreground">&copy; 2024 AB Nahid. All rights reserved.</p>
         <nav className="sm:ml-auto flex gap-4 sm:gap-6">
           <Link href="#" className="text-xs hover:underline underline-offset-4" prefetch={false}>
             Terms of Service
