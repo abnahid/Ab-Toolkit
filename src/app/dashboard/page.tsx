@@ -2,7 +2,7 @@
 'use client';
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Bot, FileCode, FileText, BarChart2, CheckSquare, Globe, Clock, Lightbulb, SearchCheck, Puzzle, Milestone, Link2, Repeat, ShieldCheck, DraftingCompass, Code, Image, Server, Rss, HelpCircle, Palette, Monitor, FileJson, Binary, Minimize, Regex, Bell, Shield, BookUser, Search, ToyBrick, Ratio } from 'lucide-react';
+import { Bot, FileCode, FileText, BarChart2, CheckSquare, Globe, Clock, Lightbulb, SearchCheck, Puzzle, Milestone, Link2, Repeat, ShieldCheck, DraftingCompass, Code, Image, Server, Rss, HelpCircle, Palette, Monitor, FileJson, Binary, Minimize, Regex, Bell, Shield, BookUser, Search, ToyBrick, Ratio, Paintbrush } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 
@@ -138,6 +138,13 @@ const toolCategories = [
         name: 'Developer Toolkit',
         icon: <ToyBrick className="w-8 h-8 text-primary" />,
         tools: [
+             { 
+                icon: <Paintbrush className="w-8 h-8 text-primary" />,
+                title: 'Gradient Generator', 
+                description: 'Create and preview beautiful CSS gradients.',
+                href: '/dashboard/gradient-generator',
+                wip: false,
+            },
             { 
                 icon: <Code className="w-8 h-8 text-primary" />,
                 title: 'Meta Tag Generator', 
