@@ -1,8 +1,10 @@
 
 'use client';
+import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Bot, FileCode, FileText, BarChart2, CheckSquare, Globe, Clock, Lightbulb, SearchCheck, Puzzle, Milestone, Link2, Repeat, ShieldCheck, DraftingCompass, Code, Image, Server, Rss, HelpCircle, Palette, Monitor, FileJson, Binary, Minimize, Regex, Bell, Shield, BookUser } from 'lucide-react';
+import { Bot, FileCode, FileText, BarChart2, CheckSquare, Globe, Clock, Lightbulb, SearchCheck, Puzzle, Milestone, Link2, Repeat, ShieldCheck, DraftingCompass, Code, Image, Server, Rss, HelpCircle, Palette, Monitor, FileJson, Binary, Minimize, Regex, Bell, Shield, BookUser, Search } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
 
 
 const tools = [
@@ -229,6 +231,7 @@ const tools = [
 
 export default function DashboardPage() {
   const router = useRouter();
+  const [searchQuery, setSearchQuery] = useState('');
 
   const handleCardClick = (href: string, wip: boolean) => {
       if (!wip) {
@@ -236,14 +239,31 @@ export default function DashboardPage() {
       }
   }
 
+  const filteredTools = tools.filter(tool => 
+      tool.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      tool.description.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
   return (
     <div>
-        <div className="text-center mb-12">
+        <div className="text-center mb-8">
             <h1 className="text-4xl font-bold tracking-tight">AB ToolKit Dashboard</h1>
             <p className="text-lg text-muted-foreground mt-2">All your favorite SEO tools in one place.</p>
         </div>
+        <div className="mb-12 max-w-lg mx-auto">
+             <div className="relative">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                <Input
+                    type="search"
+                    placeholder="Search for a tool by name or description..."
+                    className="w-full pl-10 pr-4 py-2 rounded-lg border bg-secondary h-12 text-base"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                />
+            </div>
+        </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-            {tools.map((tool) => (
+            {filteredTools.length > 0 ? filteredTools.map((tool) => (
                  <Card 
                     key={tool.title} 
                     className={`shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-col ${tool.wip ? 'cursor-not-allowed opacity-60' : 'cursor-pointer'}`}
@@ -259,7 +279,11 @@ export default function DashboardPage() {
                          {tool.wip && <p className="text-xs font-semibold text-destructive mt-2">Coming Soon!</p>}
                     </CardContent>
                 </Card>
-            ))}
+            )) : (
+                 <div className="text-center col-span-full py-16">
+                    <p className="text-lg text-muted-foreground">No tools found for "{searchQuery}"</p>
+                </div>
+            )}
         </div>
     </div>
   );
