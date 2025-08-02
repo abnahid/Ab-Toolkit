@@ -8,7 +8,7 @@ export default function AboutPage() {
       <header className="px-4 lg:px-6 h-14 flex items-center bg-background sticky top-0 z-50 border-b">
         <Link href="/" className="flex items-center justify-center" prefetch={false}>
           <Bot className="h-6 w-6 text-primary" />
-          <span className="ml-2 text-lg font-bold">AB Nahid</span>
+          <span className="ml-2 text-lg font-bold">AB ToolKit</span>
         </Link>
         <nav className="ml-auto flex items-center gap-4 sm:gap-6">
           <Link href="/about" className="text-sm font-medium hover:underline underline-offset-4" prefetch={false}>
@@ -28,7 +28,7 @@ export default function AboutPage() {
       <main className="flex-1">
         <div className="container px-4 md:px-6 py-12 md:py-24 lg:py-32">
           <div className="max-w-3xl mx-auto">
-            <h1 className="text-4xl font-bold tracking-tight text-center mb-4">About AB Nahid</h1>
+            <h1 className="text-4xl font-bold tracking-tight text-center mb-4">About AB ToolKit</h1>
             <p className="text-lg text-muted-foreground text-center mb-8">
               We are dedicated to providing the best AI-powered tools to help you succeed in your SEO efforts.
             </p>
@@ -52,7 +52,7 @@ export default function AboutPage() {
         </div>
       </main>
       <footer className="flex flex-col gap-2 sm:flex-row py-6 w-full shrink-0 items-center px-4 md:px-6 border-t">
-        <p className="text-xs text-muted-foreground">&copy; 2024 AB Nahid. All rights reserved.</p>
+        <p className="text-xs text-muted-foreground">&copy; 2024 AB ToolKit. All rights reserved.</p>
         <nav className="sm:ml-auto flex gap-4 sm:gap-6">
           <Link href="#" className="text-xs hover:underline underline-offset-4" prefetch={false}>
             Terms of Service
@@ -65,3 +65,5 @@ export default function AboutPage() {
     </div>
   );
 }
+
+    
