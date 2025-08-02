@@ -9,8 +9,8 @@ const tools = [
         icon: <FileCode className="w-8 h-8 text-primary" />,
         title: 'XML Sitemap Generator', 
         description: 'Generate an XML sitemap for your website.',
-        href: '#',
-        wip: true,
+        href: '/dashboard/sitemap-generator',
+        wip: false,
     },
     { 
         icon: <FileText className="w-8 h-8 text-primary" />,

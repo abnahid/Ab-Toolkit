@@ -3,3 +3,4 @@ config();
 
 import '@/ai/flows/generate-seo-blog';
 import '@/ai/flows/generate-robots-txt';
+import '@/ai/flows/generate-sitemap';
