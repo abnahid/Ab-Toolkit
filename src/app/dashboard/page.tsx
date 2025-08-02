@@ -132,8 +132,8 @@ const tools = [
         icon: <Rss className="w-8 h-8 text-primary" />,
         title: 'Backlink Checker', 
         description: 'Check the backlink profile of a website.',
-        href: '#',
-        wip: true,
+        href: '/dashboard/backlink-checker',
+        wip: false,
     },
     { 
         icon: <Monitor className="w-8 h-8 text-primary" />,
