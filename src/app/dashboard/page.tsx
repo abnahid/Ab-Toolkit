@@ -116,8 +116,8 @@ const tools = [
         icon: <DraftingCompass className="w-8 h-8 text-primary" />,
         title: 'Google Rich Snippet Schema Generator', 
         description: 'Generates structured data (JSON-LD) for articles, products, and more.',
-        href: '#',
-        wip: true,
+        href: '/dashboard/rich-snippet-generator',
+        wip: false,
     },
      { 
         icon: <Server className="w-8 h-8 text-primary" />,

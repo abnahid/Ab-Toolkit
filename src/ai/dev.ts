@@ -1,3 +1,4 @@
+
 import { config } from 'dotenv';
 config();
 
@@ -11,3 +12,4 @@ import '@/ai/flows/generate-meta-tags';
 import '@/ai/flows/generate-lsi-keywords';
 import '@/ai/flows/generate-og-tags';
 import '@/ai/flows/check-links-on-page';
+import '@/ai/flows/generate-rich-snippet';
