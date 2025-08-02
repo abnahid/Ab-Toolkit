@@ -40,21 +40,24 @@ const scrapeDaPa = ai.defineTool(
     },
     async ({ url }) => {
         try {
-            const encodedUrl = encodeURIComponent(url);
-            const response = await axios.get(`https://smallseotools.com/domain-authority-checker/?url=${encodedUrl}`, {
+            // The tool now submits a form, so we use a POST request.
+            const response = await axios.post('https://smallseotools.com/domain-authority-checker/', `url=${encodeURIComponent(url)}`, {
                 headers: {
                     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36',
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                    'Referer': 'https://smallseotools.com/domain-authority-checker/'
                 }
             });
 
             const $ = cheerio.load(response.data);
             
-            const da = $('#da_score').text().trim();
-            const pa = $('#pa_score').text().trim();
-            const spamScore = $('#spam_score').text().trim();
+            // Updated selectors based on a likely new structure.
+            const da = $('table.table-bordered tr:nth-child(1) td:nth-child(2)').text().trim();
+            const pa = $('table.table-bordered tr:nth-child(2) td:nth-child(2)').text().trim();
+            const spamScore = $('table.table-bordered tr:nth-child(4) td:nth-child(2)').text().trim();
 
             if (!da && !pa) {
-                 return { url, error: 'Could not find DA/PA scores on the page. The website layout may have changed.' };
+                 return { url, error: 'Could not find DA/PA scores. The scraper may need to be updated as the source website has likely changed.' };
             }
 
             return {
