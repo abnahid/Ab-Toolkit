@@ -1,11 +1,31 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { CheckCircle, Zap, Bot } from 'lucide-react';
+import { CheckCircle, Zap, Bot, BarChart2, FileCode } from 'lucide-react';
 import Link from 'next/link';
 
 export default function HomePage() {
   return (
     <div className="flex flex-col min-h-screen">
+       <header className="px-4 lg:px-6 h-14 flex items-center bg-background sticky top-0 z-50 border-b">
+        <Link href="/" className="flex items-center justify-center" prefetch={false}>
+          <Bot className="h-6 w-6 text-primary" />
+          <span className="ml-2 text-lg font-bold">SEO Toolkit</span>
+        </Link>
+        <nav className="ml-auto flex gap-4 sm:gap-6">
+          <Link href="/about" className="text-sm font-medium hover:underline underline-offset-4" prefetch={false}>
+            About Us
+          </Link>
+           <Link href="/contact" className="text-sm font-medium hover:underline underline-offset-4" prefetch={false}>
+            Contact Us
+          </Link>
+          <Link href="/blog" className="text-sm font-medium hover:underline underline-offset-4" prefetch={false}>
+            Blog
+          </Link>
+          <Button asChild>
+            <Link href="/dashboard">Go to Dashboard</Link>
+          </Button>
+        </nav>
+      </header>
       <main className="flex-1">
         <section className="w-full py-12 md:py-24 lg:py-32 xl:py-48 bg-background">
           <div className="container px-4 md:px-6">
@@ -22,7 +42,7 @@ export default function HomePage() {
                 <div className="flex flex-col gap-2 min-[400px]:flex-row">
                   <Button asChild size="lg">
                     <Link href="/dashboard">
-                      Go to Dashboard
+                      Get Started
                     </Link>
                   </Button>
                 </div>
@@ -52,7 +72,7 @@ export default function HomePage() {
             <div className="mx-auto grid max-w-5xl items-start gap-8 sm:grid-cols-2 md:gap-12 lg:grid-cols-3 lg:gap-16 mt-12">
               <div className="grid gap-1">
                 <div className="flex items-center gap-2">
-                    <CheckCircle className="w-6 h-6 text-primary" />
+                    <Bot className="w-6 h-6 text-primary" />
                     <h3 className="text-lg font-bold">Content Generation</h3>
                 </div>
                 <p className="text-sm text-muted-foreground">
@@ -64,13 +84,13 @@ export default function HomePage() {
                     <Zap className="w-6 h-6 text-primary" />
                     <h3 className="text-lg font-bold">Technical SEO</h3>
                 </div>
-                <p className="text-sm text-muted-foreground">
-                  Automatically generate sitemaps and robots.txt files to improve site crawlability.
+                 <p className="text-sm text-muted-foreground">
+                  Generate sitemaps, robots.txt files, and perform other technical checks.
                 </p>
               </div>
               <div className="grid gap-1">
-                <div className="flex items-center gap-2">
-                    <Bot className="w-6 h-6 text-primary" />
+                 <div className="flex items-center gap-2">
+                    <BarChart2 className="w-6 h-6 text-primary" />
                     <h3 className="text-lg font-bold">AI Keyword Research</h3>
                 </div>
                 <p className="text-sm text-muted-foreground">
