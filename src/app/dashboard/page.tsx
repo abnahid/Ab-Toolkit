@@ -2,7 +2,7 @@
 'use client';
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Bot, FileCode, FileText, BarChart2, CheckSquare, Globe, Clock, Lightbulb, SearchCheck, Puzzle, Milestone, Link2, Repeat, ShieldCheck, DraftingCompass, Code, Image, Server, Rss, HelpCircle, Palette, Monitor, FileJson, Binary, Minimize, Regex, Bell, Shield, BookUser, Search, Brick } from 'lucide-react';
+import { Bot, FileCode, FileText, BarChart2, CheckSquare, Globe, Clock, Lightbulb, SearchCheck, Puzzle, Milestone, Link2, Repeat, ShieldCheck, DraftingCompass, Code, Image, Server, Rss, HelpCircle, Palette, Monitor, FileJson, Binary, Minimize, Regex, Bell, Shield, BookUser, Search, ToyBrick } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 
@@ -136,7 +136,7 @@ const toolCategories = [
     },
     {
         name: 'Developer Toolkit',
-        icon: <Brick className="w-8 h-8 text-primary" />,
+        icon: <ToyBrick className="w-8 h-8 text-primary" />,
         tools: [
             { 
                 icon: <Code className="w-8 h-8 text-primary" />,
