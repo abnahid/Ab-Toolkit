@@ -34,6 +34,13 @@ const tools = [
         href: '/dashboard/pixel-checker',
         wip: false,
     },
+     { 
+        icon: <Clock className="w-8 h-8 text-primary" />,
+        title: 'Domain Age', 
+        description: 'Find out the age of any domain.',
+        href: '/dashboard/domain-age-checker',
+        wip: false,
+    },
     { 
         icon: <BarChart2 className="w-8 h-8 text-primary" />,
         title: 'Keyword Research', 
@@ -45,13 +52,6 @@ const tools = [
         icon: <Globe className="w-8 h-8 text-primary" />,
         title: 'DA/PA Checker', 
         description: 'Check the Domain and Page Authority of a website.',
-        href: '#',
-        wip: true,
-    },
-    { 
-        icon: <Clock className="w-8 h-8 text-primary" />,
-        title: 'Domain Age', 
-        description: 'Find out the age of any domain.',
         href: '#',
         wip: true,
     },
