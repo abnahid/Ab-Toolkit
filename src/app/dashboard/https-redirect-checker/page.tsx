@@ -3,7 +3,7 @@
 
 import React, { useState, useTransition } from 'react';
 import { checkHttpsRedirect } from '@/ai/flows/check-https-redirect';
-import type { CheckHttpsRedirectOutput } from '@/ai/flows/check-https-redirect';
+import type { CheckHttpsRedirectOutput } from '@/ai/schemas/check-https-redirect-schemas';
 import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -60,12 +60,12 @@ export default function HttpsRedirectCheckerPage() {
     const ResultDisplay = () => {
         if (!result) return null;
         
-        let variant: "default" | "destructive" = "default";
+        let variant: "default" | "destructive" | "success" = "default";
         let icon = <AlertTriangle className="h-4 w-4" />;
         let title = "Result";
 
         if (result.status === 'success') {
-            variant = "default";
+            variant = "success";
             icon = <CheckCircle className="h-4 w-4 text-green-500" />;
             title = "Success!";
         } else if (result.status === 'failure') {
