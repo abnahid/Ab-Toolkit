@@ -220,11 +220,11 @@ const tools = [
         wip: false,
     },
     {
-        icon: <CheckSquare className="w-8 h-8 text-primary" />,
+        icon: <ShieldCheck className="w-8 h-8 text-primary" />,
         title: 'Accessibility Checker',
         description: 'Scan and report ARIA label issues, alt text, contrast issues.',
-        href: '#',
-        wip: true,
+        href: '/dashboard/accessibility-checker',
+        wip: false,
     }
 ]
 
@@ -288,5 +288,3 @@ export default function DashboardPage() {
     </div>
   );
 }
-
-    
