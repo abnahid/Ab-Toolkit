@@ -259,6 +259,13 @@ const toolCategories = [
             },
              { 
                 icon: <Image className="w-8 h-8 text-primary" />,
+                title: 'Image Optimizer', 
+                description: 'Compress and convert images to modern formats like WebP.',
+                href: '/dashboard/image-optimizer',
+                wip: false,
+            },
+             { 
+                icon: <Image className="w-8 h-8 text-primary" />,
                 title: 'Favicon Generator', 
                 description: 'Generate all favicon sizes from a single image.',
                 href: '#',
