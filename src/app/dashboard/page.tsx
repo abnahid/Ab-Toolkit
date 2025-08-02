@@ -2,7 +2,7 @@
 'use client';
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Bot, FileCode, FileText, BarChart2, CheckSquare, Globe, Clock, Lightbulb, SearchCheck, Puzzle, Milestone, Link2, Repeat, ShieldCheck, DraftingCompass, Code, Image, Server, Rss, HelpCircle, Palette, Monitor, FileJson, Binary, Minimize, Regex, Bell, Shield, BookUser, Search, ToyBrick, Ratio, Paintbrush, ShoppingBag, Group } from 'lucide-react';
+import { Bot, FileCode, FileText, BarChart2, CheckSquare, Globe, Clock, Lightbulb, SearchCheck, Puzzle, Milestone, Link2, Repeat, ShieldCheck, DraftingCompass, Code, Image, Server, Rss, HelpCircle, Palette, Monitor, FileJson, Binary, Minimize, Regex, Bell, Shield, BookUser, Search, ToyBrick, Ratio, Paintbrush, ShoppingBag, Group, Link as LinkIcon } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 
@@ -178,6 +178,13 @@ const toolCategories = [
                 title: 'Google Rich Snippet Schema Generator', 
                 description: 'Generates structured data (JSON-LD) for articles, products, and more.',
                 href: '/dashboard/rich-snippet-generator',
+                wip: false,
+            },
+             { 
+                icon: <LinkIcon className="w-8 h-8 text-primary" />,
+                title: 'AI Canonical URL Suggestion Tool', 
+                description: 'Suggest the best canonical URL from a list of similar pages.',
+                href: '/dashboard/canonical-url-suggestion',
                 wip: false,
             },
             {

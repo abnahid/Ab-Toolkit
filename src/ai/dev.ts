@@ -24,10 +24,4 @@ import '@/ai/flows/get-da-pa';
 import '@/ai/flows/check-backlinks';
 import '@/ai/flows/generate-product-description';
 import '@/ai/flows/generate-keyword-clusters';
-
-
-
-
-
-
-
+import '@/ai/flows/generate-canonical-url-suggestion';
