@@ -66,7 +66,7 @@ export default function LsiKeywordGeneratorPage() {
           <CardHeader>
             <CardTitle>LSI Keyword Generator</CardTitle>
             <CardDescription>
-              Enter a topic to find semantically related keywords (LSI) to enrich your content.
+              LSI (Latent Semantic Indexing) keywords are terms semantically related to your main topic. Using them helps search engines better understand your content's context, leading to improved rankings. Enter a topic to get started.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
