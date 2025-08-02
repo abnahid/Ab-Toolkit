@@ -2,7 +2,7 @@
 'use client';
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Bot, FileCode, FileText, BarChart2, CheckSquare, Globe, Clock, Lightbulb, SearchCheck, Puzzle, Milestone, Link2, Repeat, ShieldCheck, DraftingCompass, Code, Image, Server, Rss, HelpCircle, Palette, Monitor, FileJson, Binary, Minimize, Regex, Bell, Shield, BookUser, Search, ToyBrick, Ratio, Paintbrush } from 'lucide-react';
+import { Bot, FileCode, FileText, BarChart2, CheckSquare, Globe, Clock, Lightbulb, SearchCheck, Puzzle, Milestone, Link2, Repeat, ShieldCheck, DraftingCompass, Code, Image, Server, Rss, HelpCircle, Palette, Monitor, FileJson, Binary, Minimize, Regex, Bell, Shield, BookUser, Search, ToyBrick, Ratio, Paintbrush, ShoppingBag } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 
@@ -116,6 +116,13 @@ const toolCategories = [
                 title: 'AI Blog Topic Generator', 
                 description: 'Generate engaging blog post ideas based on a keyword.',
                 href: '/dashboard/blog-topic-generator',
+                wip: false,
+            },
+             { 
+                icon: <ShoppingBag className="w-8 h-8 text-primary" />,
+                title: 'AI Product Description Generator', 
+                description: 'Craft compelling product descriptions with AI.',
+                href: '/dashboard/product-description-generator',
                 wip: false,
             },
             { 

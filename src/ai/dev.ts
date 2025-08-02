@@ -22,6 +22,8 @@ import '@/ai/flows/check-accessibility';
 import '@/ai/flows/generate-seo-audit';
 import '@/ai/flows/get-da-pa';
 import '@/ai/flows/check-backlinks';
+import '@/ai/flows/generate-product-description';
+
 
 
 
