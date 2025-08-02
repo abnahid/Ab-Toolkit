@@ -188,8 +188,8 @@ const tools = [
         icon: <HelpCircle className="w-8 h-8 text-primary" />,
         title: 'AI Blog Topic Generator', 
         description: 'Generate engaging blog post ideas based on a keyword.',
-        href: '#',
-        wip: true,
+        href: '/dashboard/blog-topic-generator',
+        wip: false,
     },
     { 
         icon: <BookUser className="w-8 h-8 text-primary" />,
