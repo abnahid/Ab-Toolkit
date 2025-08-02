@@ -180,13 +180,6 @@ const toolCategories = [
                 href: '/dashboard/rich-snippet-generator',
                 wip: false,
             },
-             { 
-                icon: <LinkIcon className="w-8 h-8 text-primary" />,
-                title: 'AI Canonical URL Suggestion Tool', 
-                description: 'Suggest the best canonical URL from a list of similar pages.',
-                href: '/dashboard/canonical-url-suggestion',
-                wip: false,
-            },
             {
                 icon: <Code className="w-8 h-8 text-primary" />,
                 title: 'AI Code Snippet Generator',
