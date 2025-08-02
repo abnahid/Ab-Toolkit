@@ -72,7 +72,7 @@ export default function BacklinkCheckerPage() {
                     <CardHeader>
                         <CardTitle>Backlink Checker</CardTitle>
                         <CardDescription>
-                            Enter a domain to find its most valuable backlinks, powered by openlinkprofiler.org.
+                            Enter a domain to find its backlinks using a high-quality API.
                         </CardDescription>
                     </CardHeader>
                     <CardContent>
@@ -134,9 +134,8 @@ export default function BacklinkCheckerPage() {
                                 <Table>
                                     <TableHeader>
                                         <TableRow>
-                                            <TableHead>Source URL & Anchor Text</TableHead>
-                                            <TableHead className="text-center w-[120px]">LIS</TableHead>
-                                            <TableHead className="w-[150px]">Date Found</TableHead>
+                                            <TableHead>Source URL</TableHead>
+                                            <TableHead>Anchor Text</TableHead>
                                         </TableRow>
                                     </TableHeader>
                                     <TableBody>
@@ -147,10 +146,8 @@ export default function BacklinkCheckerPage() {
                                                         {link.sourceUrl}
                                                         <Link className="h-4 w-4" />
                                                     </a>
-                                                    <p className="text-muted-foreground truncate italic">"{link.anchorText}"</p>
                                                 </TableCell>
-                                                <TableCell className="text-center font-medium">{link.linkInfluenceScore}</TableCell>
-                                                <TableCell>{link.dateFound}</TableCell>
+                                                <TableCell className="text-muted-foreground truncate italic">"{link.anchorText}"</TableCell>
                                             </TableRow>
                                         ))}
                                     </TableBody>

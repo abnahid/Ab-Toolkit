@@ -1,7 +1,7 @@
 
 'use server';
 /**
- * @fileOverview A flow to check for backlinks of a domain by scraping openlinkprofiler.org.
+ * @fileOverview A flow to check for backlinks of a domain using the best-backlink-checker-api.
  *
  * - checkBacklinks - The main function to run the backlink check.
  * - CheckBacklinksInput - The input type for the flow.
@@ -11,7 +11,6 @@
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
 import axios from 'axios';
-import * as cheerio from 'cheerio';
 import {
     CheckBacklinksInputSchema,
     CheckBacklinksOutputSchema,
@@ -19,64 +18,54 @@ import {
     type CheckBacklinksOutput,
 } from '@/ai/schemas/check-backlinks-schemas';
 
-const scrapeBacklinks = ai.defineTool(
+const getBacklinks = ai.defineTool(
     {
-        name: 'scrapeBacklinks',
-        description: 'Scrapes openlinkprofiler.org for backlinks of a given domain.',
+        name: 'getBacklinks',
+        description: 'Fetches backlinks for a given domain using the best-backlink-checker-api on RapidAPI.',
         inputSchema: CheckBacklinksInputSchema,
         outputSchema: CheckBacklinksOutputSchema,
     },
     async ({ domain }) => {
-        const url = `https://openlinkprofiler.org/r/${domain}`;
+        const apiKey = process.env.RAPIDAPI_KEY;
+        if (!apiKey) {
+            return { domain, backlinks: [], error: 'RapidAPI key is not configured.' };
+        }
+
         try {
-            const response = await axios.get(url, {
-                 headers: {
-                    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36',
-                    'Referer': 'https://openlinkprofiler.org/',
-                }
-            });
-            const $ = cheerio.load(response.data);
-
-            const links: any[] = [];
-            
-            // Look for the table with the backlinks
-            const rows = $('#links_table tbody tr');
-
-            if (rows.length === 0) {
-                 return {
-                    domain,
-                    backlinks: [],
-                    error: "No backlinks found or the table structure has changed. Please try another domain.",
-                };
-            }
-            
-            rows.each((i, el) => {
-                const sourceUrl = $(el).find('td').eq(0).find('a').attr('href');
-                const anchorText = $(el).find('td').eq(0).find('a').text();
-                const linkInfluenceScore = $(el).find('td').eq(1).text().trim();
-                const dateFound = $(el).find('td').eq(4).text().trim();
-
-                if(sourceUrl && anchorText) {
-                    links.push({
-                        sourceUrl,
-                        anchorText,
-                        linkInfluenceScore,
-                        dateFound,
-                    });
-                }
-            });
-
-            return {
-                domain,
-                backlinks: links,
+            const options = {
+              method: 'GET',
+              url: 'https://best-backlink-checker-api.p.rapidapi.com/excatbacklinks_noneng.php',
+              params: { domain },
+              headers: {
+                'x-rapidapi-key': apiKey,
+                'x-rapidapi-host': 'best-backlink-checker-api.p.rapidapi.com'
+              }
             };
+            
+            const response = await axios.request(options);
+            
+            if (response.data && Array.isArray(response.data)) {
+                 const backlinks = response.data.map((link: any) => ({
+                    sourceUrl: link['Source URL'],
+                    anchorText: link['Anchor Text'],
+                    linkInfluenceScore: 'N/A', // This API does not provide LIS
+                    dateFound: 'N/A', // This API does not provide date
+                }));
 
-        } catch (error: any) {
-            console.error('Failed to scrape backlinks:', error);
-             if (error.response) {
-                return { domain, backlinks: [], error: `Failed to fetch the checker page. Status: ${error.response.status}` };
+                return {
+                    domain,
+                    backlinks,
+                };
+            } else {
+                 return { domain, backlinks: [], error: 'No backlinks found or API returned an unexpected format.' };
             }
-            return { domain, backlinks: [], error: `An unexpected error occurred: ${error.message}` };
+
+        } catch (e: any) {
+            console.error('RapidAPI call failed:', e);
+            if (e.response) {
+                return { domain, backlinks: [], error: `RapidAPI error: ${e.response.data?.message || e.response.statusText}` };
+            }
+            return { domain, backlinks: [], error: `An unexpected error occurred: ${e.message}` };
         }
     }
 );
@@ -94,6 +83,6 @@ const checkBacklinksFlow = ai.defineFlow(
     outputSchema: CheckBacklinksOutputSchema,
   },
   async ( input ) => {
-    return await scrapeBacklinks(input);
+    return await getBacklinks(input);
   }
 );
