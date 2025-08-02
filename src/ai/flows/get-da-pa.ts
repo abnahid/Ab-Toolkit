@@ -41,7 +41,11 @@ const getRapidApiMetrics = ai.defineTool(
         }
 
         try {
-            const domain = new URL(url).hostname;
+            let domain = new URL(url).hostname;
+             // The API expects a root domain, not a subdomain like 'www'
+            if (domain.startsWith('www.')) {
+                domain = domain.slice(4);
+            }
 
             const options = {
               method: 'POST',
