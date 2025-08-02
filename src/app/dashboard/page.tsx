@@ -125,8 +125,8 @@ const tools = [
         icon: <Server className="w-8 h-8 text-primary" />,
         title: 'SEO Audit Tool (Mini)', 
         description: 'Get a basic SEO audit for any page.',
-        href: '#',
-        wip: true,
+        href: '/dashboard/seo-audit',
+        wip: false,
     },
      { 
         icon: <Rss className="w-8 h-8 text-primary" />,
