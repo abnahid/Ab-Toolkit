@@ -59,8 +59,8 @@ const tools = [
         icon: <Lightbulb className="w-8 h-8 text-primary" />,
         title: 'Keyword Suggestions', 
         description: 'Get AI-powered keyword suggestions for your topic.',
-        href: '#',
-        wip: true,
+        href: '/dashboard/keyword-suggestions',
+        wip: false,
     },
     { 
         icon: <FileCode className="w-8 h-8 text-primary" />,
