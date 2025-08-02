@@ -1,6 +1,6 @@
 'use client';
 import { useRouter } from 'next/navigation';
-import { Bot, FileCode, FileText, BarChart2, CheckSquare, Globe, Clock, Lightbulb } from 'lucide-react';
+import { Bot, FileCode, FileText, BarChart2, CheckSquare, Globe, Clock, Lightbulb, SearchCheck, Puzzle, Milestone, Link2, Repeat, ShieldCheck, DraftingCompass, Code, Image, Server, Rss, HelpCircle, Palette, Monitor, Json, Binary, Minimize, Regex, Bell, Shield, BookUser } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 
 
@@ -63,9 +63,149 @@ const tools = [
         wip: false,
     },
     { 
-        icon: <FileCode className="w-8 h-8 text-primary" />,
-        title: 'Sitemap Generator', 
-        description: 'Automatically generate a proper sitemap for any website.',
+        icon: <Code className="w-8 h-8 text-primary" />,
+        title: 'Meta Tag Generator', 
+        description: 'Generate SEO-friendly title, meta description, and keywords.',
+        href: '#',
+        wip: true,
+    },
+     { 
+        icon: <SearchCheck className="w-8 h-8 text-primary" />,
+        title: 'Bulk Keyword Position Checker', 
+        description: 'Check SERP position for multiple keywords.',
+        href: '#',
+        wip: true,
+    },
+     { 
+        icon: <Puzzle className="w-8 h-8 text-primary" />,
+        title: 'LSI Keyword Generator', 
+        description: 'Suggest Latent Semantic Indexing keywords.',
+        href: '#',
+        wip: true,
+    },
+    { 
+        icon: <Milestone className="w-8 h-8 text-primary" />,
+        title: 'Open Graph & Twitter Card Generator', 
+        description: 'Generates proper OG tags for social sharing.',
+        href: '#',
+        wip: true,
+    },
+     { 
+        icon: <Repeat className="w-8 h-8 text-primary" />,
+        title: 'Content Paraphraser', 
+        description: 'Rewrites paragraphs in various tones.',
+        href: '#',
+        wip: true,
+    },
+    { 
+        icon: <Link2 className="w-8 h-8 text-primary" />,
+        title: 'Broken Link Checker', 
+        description: 'Find all 404 errors or broken links on your site.',
+        href: '#',
+        wip: true,
+    },
+     { 
+        icon: <ShieldCheck className="w-8 h-8 text-primary" />,
+        title: 'Plagiarism Checker', 
+        description: 'Checks if your blog or content is unique.',
+        href: '#',
+        wip: true,
+    },
+     { 
+        icon: <DraftingCompass className="w-8 h-8 text-primary" />,
+        title: 'Google Rich Snippet Schema Generator', 
+        description: 'Generates structured data (JSON-LD) for articles, products, and more.',
+        href: '#',
+        wip: true,
+    },
+     { 
+        icon: <Server className="w-8 h-8 text-primary" />,
+        title: 'SEO Audit Tool (Mini)', 
+        description: 'Get a basic SEO audit for any page.',
+        href: '#',
+        wip: true,
+    },
+     { 
+        icon: <Rss className="w-8 h-8 text-primary" />,
+        title: 'Backlink Checker', 
+        description: 'Check the backlink profile of a website.',
+        href: '#',
+        wip: true,
+    },
+    { 
+        icon: <Monitor className="w-8 h-8 text-primary" />,
+        title: 'Responsive Checker', 
+        description: 'Simulate how your website looks on different screens.',
+        href: '#',
+        wip: true,
+    },
+    { 
+        icon: <Json className="w-8 h-8 text-primary" />,
+        title: 'JSON Formatter & Validator', 
+        description: 'Beautify and validate any JSON input.',
+        href: '#',
+        wip: true,
+    },
+    { 
+        icon: <Binary className="w-8 h-8 text-primary" />,
+        title: 'Base64 Encoder / Decoder', 
+        description: 'Encode or decode strings, images, or URLs.',
+        href: '#',
+        wip: true,
+    },
+    { 
+        icon: <Minimize className="w-8 h-8 text-primary" />,
+        title: 'Minify & Beautify Tool', 
+        description: 'Minify or beautify your HTML, CSS, and JS code.',
+        href: '#',
+        wip: true,
+    },
+    { 
+        icon: <Regex className="w-8 h-8 text-primary" />,
+        title: 'Regex Tester', 
+        description: 'Test and debug regular expressions.',
+        href: '#',
+        wip: true,
+    },
+     { 
+        icon: <Palette className="w-8 h-8 text-primary" />,
+        title: 'Color Palette Generator', 
+        description: 'Generate and preview color schemes for websites.',
+        href: '#',
+        wip: true,
+    },
+     { 
+        icon: <Image className="w-8 h-8 text-primary" />,
+        title: 'Favicon Generator', 
+        description: 'Generate all favicon sizes from a single image.',
+        href: '#',
+        wip: true,
+    },
+    { 
+        icon: <HelpCircle className="w-8 h-8 text-primary" />,
+        title: 'AI Blog Topic Generator', 
+        description: 'Generate engaging blog post ideas based on a keyword.',
+        href: '#',
+        wip: true,
+    },
+    { 
+        icon: <BookUser className="w-8 h-8 text-primary" />,
+        title: 'AI FAQ Generator', 
+        description: 'Generate suggested FAQ questions and answers for your product or service.',
+        href: '#',
+        wip: true,
+    },
+    { 
+        icon: <Bell className="w-8 h-8 text-primary" />,
+        title: 'Uptime Monitoring', 
+        description: 'Monitor your website\'s downtime.',
+        href: '#',
+        wip: true,
+    },
+    { 
+        icon: <Shield className="w-8 h-8 text-primary" />,
+        title: 'HTTPS Redirect Checker', 
+        description: 'Check if a domain properly redirects to HTTPS.',
         href: '#',
         wip: true,
     },
@@ -87,7 +227,7 @@ export default function DashboardPage() {
             <h1 className="text-4xl font-bold tracking-tight">SEO Toolkit Dashboard</h1>
             <p className="text-lg text-muted-foreground mt-2">All your favorite SEO tools in one place.</p>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
             {tools.map((tool) => (
                  <Card 
                     key={tool.title} 
