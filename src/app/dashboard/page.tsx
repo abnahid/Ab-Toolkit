@@ -172,8 +172,8 @@ const tools = [
         icon: <Palette className="w-8 h-8 text-primary" />,
         title: 'Color Palette Generator', 
         description: 'Generate and preview color schemes for websites.',
-        href: '#',
-        wip: true,
+        href: '/dashboard/color-palette-generator',
+        wip: false,
     },
      { 
         icon: <Image className="w-8 h-8 text-primary" />,

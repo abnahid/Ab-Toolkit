@@ -13,3 +13,4 @@ import '@/ai/flows/generate-lsi-keywords';
 import '@/ai/flows/generate-og-tags';
 import '@/ai/flows/check-links-on-page';
 import '@/ai/flows/generate-rich-snippet';
+import '@/ai/flows/generate-color-palette';
