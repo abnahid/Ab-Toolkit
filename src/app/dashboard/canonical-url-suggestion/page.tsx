@@ -51,11 +51,11 @@ export default function CanonicalUrlSuggestionPage() {
     // Validate URLs
     for (const url of validUrls) {
         try {
-            if (!url.startsWith('http://') && !url.startsWith('https://')) {
-                new URL(`https://${url}`);
-            } else {
-                new URL(url);
+            let urlToTest = url;
+            if (!urlToTest.startsWith('http://') && !urlToTest.startsWith('https://')) {
+                urlToTest = `https://${urlToTest}`;
             }
+            new URL(urlToTest);
         } catch (e) {
             toast({ variant: "destructive", title: "Invalid URL", description: `The URL "${url}" is not valid. Please correct it.` });
             return;
