@@ -8,33 +8,12 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import Footer from '@/components/layout/footer';
 import Testimonial from '@/components/landing/testimonial';
+import Header from '@/components/layout/header';
 
 export default function HomePage() {
   return (
     <div className="flex flex-col min-h-screen">
-       <header className="px-4 lg:px-6 h-14 flex items-center bg-background sticky top-0 z-50 border-b">
-        <Link href="/" className="flex items-center justify-center" prefetch={false}>
-          <Bot className="h-6 w-6 text-primary" />
-          <span className="ml-2 text-lg font-bold">AB ToolKit</span>
-        </Link>
-        <nav className="ml-auto flex items-center gap-4 sm:gap-6">
-          <Link href="/about" className="text-sm font-medium hover:underline underline-offset-4" prefetch={false}>
-            About Us
-          </Link>
-           <Link href="/contact" className="text-sm font-medium hover:underline underline-offset-4" prefetch={false}>
-            Contact Us
-          </Link>
-          <Link href="/blog" className="text-sm font-medium hover:underline underline-offset-4" prefetch={false}>
-            Blog
-          </Link>
-          <Link href="/pricing" className="text-sm font-medium hover:underline underline-offset-4" prefetch={false}>
-            Pricing
-          </Link>
-          <Button asChild>
-            <Link href="/dashboard">Go to Dashboard</Link>
-          </Button>
-        </nav>
-      </header>
+      <Header />
       <main className="flex-1">
         <section className="w-full py-12 md:py-24 lg:py-32 xl:py-48 bg-background">
           <div className="container px-4 md:px-6">
