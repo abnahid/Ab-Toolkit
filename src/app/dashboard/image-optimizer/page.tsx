@@ -6,9 +6,10 @@ import { optimizeImage } from '@/ai/flows/optimize-image';
 import type { OptimizeImageOutput } from '@/ai/flows/optimize-image';
 import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
-import { LoaderCircle, Wand2, Upload, Download, FileImage, Image as ImageIcon } from 'lucide-react';
+import { LoaderCircle, Wand2, Download, FileImage } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Slider } from '@/components/ui/slider';
 
