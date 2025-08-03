@@ -12,6 +12,7 @@ export default function Header() {
   const { theme, setTheme } = useTheme();
 
   const navLinks = [
+    { href: "/", label: "Home" },
     { href: "/about", label: "About Us" },
     { href: "/contact", label: "Contact Us" },
     { href: "/blog", label: "Blog" },
