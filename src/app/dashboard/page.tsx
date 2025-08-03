@@ -56,6 +56,7 @@ const toolCategories = [
                 description: 'Find keyword volume, difficulty, and suggestions.',
                 href: '/dashboard/keyword-research',
                 wip: false,
+                recommended: true,
             },
             { 
                 icon: <Globe className="w-8 h-8 text-primary" />,
@@ -84,6 +85,7 @@ const toolCategories = [
                 description: 'Suggest Latent Semantic Indexing keywords.',
                 href: '/dashboard/lsi-keyword-generator',
                 wip: false,
+                recommended: true,
             },
              { 
                 icon: <Group className="w-8 h-8 text-primary" />,
@@ -91,6 +93,7 @@ const toolCategories = [
                 description: 'Group a list of keywords into thematic clusters.',
                 href: '/dashboard/keyword-cluster-generator',
                 wip: false,
+                recommended: true,
             },
              { 
                 icon: <Repeat className="w-8 h-8 text-primary" />,
@@ -352,6 +355,7 @@ export default function DashboardPage() {
                                 <CardContent className="flex-1">
                                     <p className="text-sm text-muted-foreground">{tool.description}</p>
                                      {tool.highlight && <p className="text-xs text-accent mt-2">✨ Highlighted as the most interesting tool! ✨</p>}
+                                     {tool.recommended && <p className="mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 [text-shadow:0_0_8px_theme(colors.purple.300)]">✨ Highly Recommended! ✨</p>}
                                      {tool.wip && <p className="text-xs font-semibold text-destructive mt-2">Coming Soon!</p>}
                                 </CardContent>
                             </Card>
