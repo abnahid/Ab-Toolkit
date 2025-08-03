@@ -1,22 +1,23 @@
 
 'use server';
+
 /**
- * @fileOverview A flow to get the Domain Authority and Page Authority of a URL using the RapidAPI service.
- *
- * - getDaPa - The main function to run the check.
- * - GetDaPaInput - The input type for the flow.
- * - GetDaPaOutput - The return type for the flow.
+ * @fileOverview Get Domain Authority (DA), Page Authority (PA), and Spam Score via Moz API on RapidAPI.
  */
 
-import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
 import axios from 'axios';
+import dotenv from 'dotenv';
 
+dotenv.config(); // Load .env variables
+
+// Define the input schema
 const GetDaPaInputSchema = z.object({
-  url: z.string().url().describe('The URL to check the metrics for.'),
+  url: z.string().url().describe('The URL to check metrics for.'),
 });
 export type GetDaPaInput = z.infer<typeof GetDaPaInputSchema>;
 
+// Define the output schema
 const GetDaPaOutputSchema = z.object({
   url: z.string().url(),
   domainAuthority: z.number().optional(),
@@ -26,72 +27,61 @@ const GetDaPaOutputSchema = z.object({
 });
 export type GetDaPaOutput = z.infer<typeof GetDaPaOutputSchema>;
 
-
-const getRapidApiMetrics = ai.defineTool(
-    {
-        name: 'getRapidApiMetrics',
-        description: 'Fetches Domain Authority and Page Authority from the moz-da-pa1 RapidAPI.',
-        inputSchema: GetDaPaInputSchema,
-        outputSchema: GetDaPaOutputSchema,
-    },
-    async ({ url }) => {
-        const apiKey = process.env.RAPIDAPI_KEY;
-        if (!apiKey) {
-            return { url, error: 'RapidAPI key is not configured in the environment.' };
-        }
-
-        try {
-            let domain = new URL(url).hostname;
-             // The API expects a root domain, not a subdomain like 'www'
-            if (domain.startsWith('www.')) {
-                domain = domain.slice(4);
-            }
-
-            const options = {
-              method: 'POST',
-              url: 'https://moz-da-pa1.p.rapidapi.com/v1/getDaPa',
-              headers: {
-                'x-rapidapi-key': apiKey,
-                'x-rapidapi-host': 'moz-da-pa1.p.rapidapi.com',
-                'Content-Type': 'application/json'
-              },
-              data: { q: domain }
-            };
-            
-            const response = await axios.request(options);
-            
-            if (response.data && response.data.da !== undefined) {
-                return {
-                    url,
-                    domainAuthority: response.data.da,
-                    pageAuthority: response.data.pa,
-                    spamScore: response.data.spam_score,
-                };
-            } else {
-                 return { url, error: response.data.message || 'Failed to get data from RapidAPI. The API may have returned an unexpected response.' };
-            }
-
-        } catch (e: any) {
-            console.error('RapidAPI call failed:', e);
-            if (e.response) {
-                return { url, error: `RapidAPI error: ${e.response.data?.message || e.response.statusText}` };
-            }
-            return { url, error: `An unexpected error occurred: ${e.message}` };
-        }
-    }
-);
-
+// Main function to fetch metrics from RapidAPI
 export async function getDaPa(input: GetDaPaInput): Promise<GetDaPaOutput> {
-  return getDaPaFlow(input);
-}
+  const apiKey = process.env.RAPIDAPI_KEY;
 
-const getDaPaFlow = ai.defineFlow(
-  {
-    name: 'getDaPaFlow',
-    inputSchema: GetDaPaInputSchema,
-    outputSchema: GetDaPaOutputSchema,
-  },
-  async ({ url }) => {
-    return await getRapidApiMetrics({ url });
+  if (!apiKey) {
+    return {
+      url: input.url,
+      error: 'RapidAPI key not found. Make sure RAPIDAPI_KEY is set in .env file.',
+    };
   }
-);
+
+  try {
+    // Extract the root domain (e.g., remove www.)
+    let domain = new URL(input.url).hostname;
+    if (domain.startsWith('www.')) {
+      domain = domain.slice(4);
+    }
+
+    const options = {
+      method: 'POST',
+      url: 'https://moz-da-pa1.p.rapidapi.com/v1/getDaPa',
+      headers: {
+        'x-rapidapi-key': apiKey,
+        'x-rapidapi-host': 'moz-da-pa1.p.rapidapi.com',
+        'Content-Type': 'application/json',
+      },
+      data: { q: domain },
+    };
+
+    const response = await axios.request(options);
+
+    if (response.data && response.data.da !== undefined) {
+      return {
+        url: input.url,
+        domainAuthority: response.data.da,
+        pageAuthority: response.data.pa,
+        spamScore: response.data.spam_score,
+      };
+    } else {
+      return {
+        url: input.url,
+        error: response.data.message || 'Unexpected response from the API.',
+      };
+    }
+  } catch (e: any) {
+    console.error('RapidAPI error:', e);
+    if (e.response) {
+      return {
+        url: input.url,
+        error: `RapidAPI error: ${e.response.data?.message || e.response.statusText}`,
+      };
+    }
+    return {
+      url: input.url,
+      error: `Unexpected error: ${e.message}`,
+    };
+  }
+}
