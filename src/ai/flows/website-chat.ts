@@ -128,26 +128,19 @@ const websiteChatFlow = ai.defineFlow(
     outputSchema: WebsiteChatOutputSchema,
   },
   async (input) => {
-    const {output} = await ai.generate({
+    const llmResponse = await ai.generate({
       prompt: prompt.compile({message: input.message}),
       model: ai.getModel(),
       tools: [saveContactInfo],
     });
 
-    if (output === undefined) {
-      return { response: "I'm sorry, I couldn't generate a response. Please try again." };
-    }
-    
-    // Handle tool call response
-    if (output.isToolCall()) {
-      const toolResponse = await output.toolResponse();
-      // If the tool call was to save contact info, we just return the text from the tool.
+    const choice = llmResponse.choices[0];
+
+    if (choice.toolRequest) {
+      const toolResponse = await choice.toolRequest.call();
       return { response: toolResponse.output as string };
     }
-
-    // Handle regular text response
-    return output.structured;
+    
+    return choice.message.structured!;
   }
 );
-
-    
