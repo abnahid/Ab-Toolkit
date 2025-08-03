@@ -66,9 +66,13 @@ export async function getDaPa(input: GetDaPaInput): Promise<GetDaPaOutput> {
         spamScore: response.data.spam_score,
       };
     } else {
-      return {
+      let errorMessage = 'Unexpected response from the API.';
+      if (response.data) {
+        errorMessage = `The API returned an unexpected response format. Details: ${JSON.stringify(response.data)}`;
+      }
+       return {
         url: input.url,
-        error: response.data.message || 'Unexpected response from the API.',
+        error: response.data?.message || errorMessage,
       };
     }
   } catch (e: any) {
