@@ -11,6 +11,7 @@ import { Bot, MessageSquare, Send, X, LoaderCircle, User, ArrowRight } from 'luc
 import { AnimatePresence, motion } from 'framer-motion';
 import { websiteChat } from '@/ai/flows/website-chat';
 import { useToast } from '@/hooks/use-toast';
+import useLocalStorage from '@/hooks/use-local-storage';
 
 interface Message {
     sender: 'user' | 'bot';
@@ -21,16 +22,32 @@ interface Message {
     };
 }
 
+interface UserInfo {
+    name?: string;
+}
+
 export default function Chatbot() {
     const [isOpen, setIsOpen] = useState(false);
-    const [messages, setMessages] = useState<Message[]>([
-        { sender: 'bot', text: "Hello! How can I help you with AB ToolKit today? Feel free to ask about our tools." }
-    ]);
+    const [messages, setMessages] = useLocalStorage<Message[]>('chat_messages', []);
+    const [userInfo, setUserInfo] = useLocalStorage<UserInfo>('chat_user_info', {});
     const [inputValue, setInputValue] = useState('');
     const [isPending, startTransition] = useTransition();
     const scrollAreaRef = useRef<HTMLDivElement>(null);
     const { toast } = useToast();
     const router = useRouter();
+    
+    // Add initial welcome message if chat is empty
+    useEffect(() => {
+        if (messages.length === 0) {
+            let welcomeText = "Hello! How can I help you with AB ToolKit today? Feel free to ask about our tools.";
+            if (userInfo.name) {
+                welcomeText = `Hey ${userInfo.name}! How can I help you with AB ToolKit today?`;
+            }
+            setMessages([{ sender: 'bot', text: welcomeText }]);
+        }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
+
 
     const handleSendMessage = () => {
         if (inputValue.trim() === '' || isPending) return;
@@ -42,6 +59,16 @@ export default function Chatbot() {
         startTransition(async () => {
             try {
                 const response = await websiteChat({ message: inputValue });
+                
+                // Check if the AI used the saveContactInfo tool
+                if (response.response.includes("I have your information")) {
+                   // A simple way to extract the name. In a real app, this would be more robust.
+                   const nameMatch = inputValue.match(/(?:my name is|I'm|I am)\s+(\w+)/i);
+                   if (nameMatch && nameMatch[1]) {
+                       setUserInfo({ name: nameMatch[1] });
+                   }
+                }
+                
                 const botMessage: Message = { 
                     sender: 'bot', 
                     text: response.response,
