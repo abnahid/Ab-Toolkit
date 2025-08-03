@@ -9,7 +9,6 @@ import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import Footer from '@/components/layout/footer';
 import Testimonial from '@/components/landing/testimonial';
 import Header from '@/components/layout/header';
-import { OrbitingCircles } from '@/components/ui/orbiting-circles';
 
 export default function HomePage() {
   return (
@@ -73,99 +72,6 @@ export default function HomePage() {
             </div>
         </section>
 
-         <section className="py-16 sm:py-24 overflow-hidden">
-          <div className="container mx-auto px-4 text-center">
-            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">
-              Integrations with your Favorite Tools
-            </h2>
-            <p className="mt-4 max-w-2xl mx-auto text-muted-foreground md:text-xl/relaxed">
-              Connect AB ToolKit with the tools you already use to streamline your workflow.
-            </p>
-          </div>
-          <div className="relative mt-12 flex h-[500px] w-full flex-col items-center justify-center overflow-hidden rounded-lg">
-            <div className="flex items-center justify-center size-24 bg-primary/10 rounded-full text-primary">
-              <Bot size={48} />
-            </div>
-            
-            <OrbitingCircles
-              className="size-12 border-none bg-secondary/80 text-secondary-foreground"
-              radius={190}
-              duration={20}
-            >
-              <Search />
-            </OrbitingCircles>
-            <OrbitingCircles
-              className="size-12 border-none bg-secondary/80 text-secondary-foreground"
-              radius={190}
-              duration={20}
-              delay={2}
-            >
-              <Twitter />
-            </OrbitingCircles>
-            <OrbitingCircles
-              className="size-12 border-none bg-secondary/80 text-secondary-foreground"
-              radius={190}
-              duration={20}
-              delay={4}
-            >
-              <Facebook />
-            </OrbitingCircles>
-             <OrbitingCircles
-              className="size-12 border-none bg-secondary/80 text-secondary-foreground"
-              radius={190}
-              duration={20}
-              delay={6}
-            >
-              <Instagram />
-            </OrbitingCircles>
-
-            <OrbitingCircles
-              className="size-16 border-none bg-secondary/80 text-secondary-foreground"
-              reverse
-              radius={300}
-              duration={30}
-            >
-              <Linkedin />
-            </OrbitingCircles>
-             <OrbitingCircles
-              className="size-16 border-none bg-secondary/80 text-secondary-foreground"
-              reverse
-              radius={300}
-              duration={30}
-              delay={5}
-            >
-              <Zap />
-            </OrbitingCircles>
-             <OrbitingCircles
-              className="size-16 border-none bg-secondary/80 text-secondary-foreground"
-              reverse
-              radius={300}
-              duration={30}
-              delay={10}
-            >
-              <MousePointerClick />
-            </OrbitingCircles>
-             <OrbitingCircles
-              className="size-16 border-none bg-secondary/80 text-secondary-foreground"
-              reverse
-              radius={300}
-              duration={30}
-              delay={15}
-            >
-              <Target />
-            </OrbitingCircles>
-             <OrbitingCircles
-              className="size-16 border-none bg-secondary/80 text-secondary-foreground"
-              reverse
-              radius={300}
-              duration={30}
-              delay={20}
-            >
-              <LineChart />
-            </OrbitingCircles>
-          </div>
-        </section>
-        
         <section className="w-full py-12 md:py-24 lg:py-32 bg-muted">
           <div className="container px-4 md:px-6">
             <div className="flex flex-col items-center justify-center space-y-4 text-center">
