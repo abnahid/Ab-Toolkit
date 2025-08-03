@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: '*',
       allow: '/',
     },
-    sitemap: 'https://abtoolkit.com/sitemap.xml',
+    sitemap: 'https://ab-toolkit.vercel.app/sitemap.xml',
   }
 }

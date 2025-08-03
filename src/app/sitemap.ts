@@ -18,7 +18,7 @@ const staticPages = [
 ]
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://abtoolkit.com';
+  const baseUrl = 'https://ab-toolkit.vercel.app';
 
   const postUrls = blogPosts.map((post) => ({
     url: `${baseUrl}/blog/${post.slug}`,
