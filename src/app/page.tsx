@@ -1,9 +1,11 @@
+
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Bot, Zap, BarChart2 } from 'lucide-react';
 import Link from 'next/link';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
+import Footer from '@/components/layout/footer';
 
 export default function HomePage() {
   return (
@@ -222,24 +224,8 @@ export default function HomePage() {
             </div>
           </div>
         </section>
-
-
       </main>
-      <footer className="flex flex-col gap-2 sm:flex-row py-6 w-full shrink-0 items-center px-4 md:px-6 border-t">
-        <p className="text-xs text-muted-foreground">&copy; 2024 AB ToolKit. All rights reserved.</p>
-        <nav className="sm:ml-auto flex gap-4 sm:gap-6">
-          <Link href="/about" className="text-xs hover:underline underline-offset-4" prefetch={false}>
-            About Us
-          </Link>
-           <Link href="/contact" className="text-xs hover:underline underline-offset-4" prefetch={false}>
-            Contact Us
-          </Link>
-          <Link href="/blog" className="text-xs hover:underline underline-offset-4" prefetch={false}>
-            Blog
-          </Link>
-        </nav>
-      </footer>
+      <Footer />
     </div>
   );
 }
-    
