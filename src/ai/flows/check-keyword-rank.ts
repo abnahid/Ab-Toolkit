@@ -73,7 +73,9 @@ const performRankCheck = ai.defineTool(
             
             const response = await axios.request(options);
             
-            if (response.data && response.data.message === 'Success') {
+            // The API response is inconsistent. We check for the presence of the search engine
+            // keys directly instead of relying on a success message.
+            if (response.data && (response.data.Google || response.data.Yahoo || response.data.Bing)) {
                  return {
                     domain,
                     keyword,
