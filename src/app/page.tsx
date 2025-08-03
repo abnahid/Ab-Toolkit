@@ -9,6 +9,7 @@ import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import Footer from '@/components/layout/footer';
 import Testimonial from '@/components/landing/testimonial';
 import Header from '@/components/layout/header';
+import { TweetCard } from '@/components/landing/tweet';
 
 export default function HomePage() {
   return (
@@ -116,6 +117,24 @@ export default function HomePage() {
         </section>
 
         <Testimonial />
+        
+        <section className="w-full py-12 md:py-24 lg:py-32">
+          <div className="container px-4 md:px-6">
+            <div className="flex flex-col items-center justify-center space-y-4 text-center mb-12">
+              <div className="space-y-2">
+                 <div className="inline-block rounded-lg bg-secondary px-3 py-1 text-sm">Testimonials</div>
+                <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">What people are saying</h2>
+                <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
+                  Real stories from real developers and marketers who use AB ToolKit.
+                </p>
+              </div>
+            </div>
+            <div className="mx-auto grid max-w-5xl items-start gap-8 sm:grid-cols-2">
+                <TweetCard id="1588663342157553664" />
+                <TweetCard id="1549792430999265281" />
+            </div>
+          </div>
+        </section>
 
         <section className="w-full py-12 md:py-24 lg:py-32 bg-muted">
           <div className="container px-4 md:px-6">
