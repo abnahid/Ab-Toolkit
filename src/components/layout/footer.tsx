@@ -91,6 +91,13 @@ export default function Footer() {
             <span className="text-sm">
               © {new Date().getFullYear()} AB ToolKit. All rights reserved.
             </span>
+
+            <span className="text-sm text-gray-500 dark:text-gray-400 mt-2 lg:mt-0">
+      Developed by 
+      <a href="https://abnahid.com" className="hover:text-indigo-600 dark:hover:text-indigo-400 font-medium ml-1">
+        AB Nahid Agency
+      </a>
+    </span>
           </div>
         </div>
       </div>

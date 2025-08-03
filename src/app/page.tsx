@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import Footer from '@/components/layout/footer';
+import Testimonial from '@/components/landing/testimonial';
 
 export default function HomePage() {
   return (
@@ -106,65 +107,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="w-full py-12 md:py-24 lg:py-32 bg-background">
-          <div className="container px-4 md:px-6">
-            <div className="flex flex-col items-center justify-center space-y-4 text-center">
-              <div className="space-y-2">
-                <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">Trusted by SEO Professionals</h2>
-                <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                  See what our users are saying about AB ToolKit.
-                </p>
-              </div>
-            </div>
-            <div className="mx-auto grid max-w-5xl items-start gap-8 sm:grid-cols-2 md:gap-12 lg:grid-cols-3 mt-12">
-              <Card>
-                <CardContent className="p-6">
-                  <div className="flex items-center gap-4">
-                    <Avatar>
-                      <AvatarImage src="https://placehold.co/40x40.png" data-ai-hint="female portrait" />
-                      <AvatarFallback>JD</AvatarFallback>
-                    </Avatar>
-                    <div>
-                      <CardTitle className="text-lg">Jane Doe</CardTitle>
-                      <CardDescription>Digital Marketer</CardDescription>
-                    </div>
-                  </div>
-                  <p className="text-sm text-muted-foreground mt-4">"The AI Blog Generator is a game-changer. I'm creating high-quality content in a fraction of the time. Highly recommended!"</p>
-                </CardContent>
-              </Card>
-              <Card>
-                 <CardContent className="p-6">
-                   <div className="flex items-center gap-4">
-                    <Avatar>
-                      <AvatarImage src="https://placehold.co/40x40.png" data-ai-hint="male portrait" />
-                      <AvatarFallback>JS</AvatarFallback>
-                    </Avatar>
-                    <div>
-                      <CardTitle className="text-lg">John Smith</CardTitle>
-                      <CardDescription>SEO Specialist</CardDescription>
-                    </div>
-                  </div>
-                  <p className="text-sm text-muted-foreground mt-4">"I use the Keyword Research tool daily. The difficulty scores and suggestions are incredibly accurate and have shaped our entire content strategy."</p>
-                 </CardContent>
-              </Card>
-              <Card>
-                <CardContent className="p-6">
-                    <div className="flex items-center gap-4">
-                    <Avatar>
-                      <AvatarImage src="https://placehold.co/40x40.png" data-ai-hint="female developer" />
-                      <AvatarFallback>SM</AvatarFallback>
-                    </Avatar>
-                    <div>
-                      <CardTitle className="text-lg">Sarah Miller</CardTitle>
-                      <CardDescription>Web Developer</CardDescription>
-                    </div>
-                  </div>
-                  <p className="text-sm text-muted-foreground mt-4">"The technical SEO tools like the Sitemap and Robots.txt generators are so easy to use and save me a ton of time on every project."</p>
-                </CardContent>
-              </Card>
-            </div>
-          </div>
-        </section>
+        <Testimonial />
 
         <section className="w-full py-12 md:py-24 lg:py-32 bg-muted">
           <div className="container px-4 md:px-6">
