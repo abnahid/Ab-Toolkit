@@ -48,10 +48,23 @@ const performRankCheck = ai.defineTool(
         }
 
         try {
+            // Clean the domain to ensure it's a root domain.
+            let domainToCheck = domain.trim();
+            if (domainToCheck.startsWith('http')) {
+                try {
+                    domainToCheck = new URL(domainToCheck).hostname;
+                } catch (e) {
+                    // Ignore if URL parsing fails, proceed with original value.
+                }
+            }
+            if (domainToCheck.startsWith('www.')) {
+                domainToCheck = domainToCheck.slice(4);
+            }
+
             const options = {
               method: 'GET',
               url: 'https://keyword-rank-checker-in-google-yahoo-bing.p.rapidapi.com/data',
-              params: { domain, keyword },
+              params: { domain: domainToCheck, keyword },
               headers: {
                 'x-rapidapi-key': apiKey,
                 'x-rapidapi-host': 'keyword-rank-checker-in-google-yahoo-bing.p.rapidapi.com'
