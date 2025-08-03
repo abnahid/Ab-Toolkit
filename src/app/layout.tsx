@@ -6,8 +6,8 @@ import { ThemeProvider } from "@/components/theme-provider";
 import Chatbot from "@/components/layout/chatbot";
 
 export const metadata: Metadata = {
-  title: "AB ToolKit - AI SEO Tools",
-  description: "A collection of AI-powered tools to boost your SEO.",
+  title: "Fridge Feast - AI Recipe Generator",
+  description: "Generate delicious recipes from the ingredients you have in your fridge.",
 };
 
 export default function RootLayout({
