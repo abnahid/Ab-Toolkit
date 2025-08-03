@@ -11,6 +11,7 @@ import { Bot, MessageSquare, Send, X, LoaderCircle, User, ArrowRight } from 'luc
 import { AnimatePresence, motion } from 'framer-motion';
 import { websiteChat } from '@/ai/flows/website-chat';
 import { useToast } from '@/hooks/use-toast';
+import useLocalStorage from '@/hooks/use-local-storage';
 
 interface Message {
     sender: 'user' | 'bot';
@@ -23,7 +24,8 @@ interface Message {
 
 export default function Chatbot() {
     const [isOpen, setIsOpen] = useState(false);
-    const [messages, setMessages] = useState<Message[]>([]);
+    const [messages, setMessages] = useLocalStorage<Message[]>('chatHistory', []);
+    const [userName, setUserName] = useLocalStorage<string | null>('chatUserName', null);
     const [inputValue, setInputValue] = useState('');
     const [isPending, startTransition] = useTransition();
     const scrollAreaRef = useRef<HTMLDivElement>(null);
@@ -32,7 +34,7 @@ export default function Chatbot() {
     
     useEffect(() => {
         if (messages.length === 0) {
-            setMessages([{ sender: 'bot', text: "Hello! How can I help you with AB ToolKit today? Feel free to ask about our tools." }]);
+            setMessages([{ sender: 'bot', text: "Hello! I'm the AB ToolKit assistant. What's your name?" }]);
         }
     // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
@@ -48,8 +50,22 @@ export default function Chatbot() {
 
         startTransition(async () => {
             try {
-                const response = await websiteChat({ message: currentInput });
+                // The AI flow doesn't need the full message objects, just text and role.
+                const historyForApi = messages.map(msg => ({
+                    role: msg.sender === 'bot' ? 'model' : 'user',
+                    content: [{text: msg.text}]
+                }));
                 
+                const response = await websiteChat({ 
+                    message: currentInput,
+                    userName: userName,
+                    history: historyForApi
+                });
+                
+                if (response.toolCalled?.name === 'saveUserName') {
+                    setUserName(response.toolCalled.args.name);
+                }
+
                 const botMessage: Message = { 
                     sender: 'bot', 
                     text: response.response,
@@ -115,7 +131,7 @@ export default function Chatbot() {
                                 <Bot className="w-8 h-8 text-primary" />
                                 <div>
                                     <h3 className="font-bold text-lg">AB ToolKit Assistant</h3>
-                                    <p className="text-sm text-muted-foreground">Ask me about our tools!</p>
+                                    <p className="text-sm text-muted-foreground">Your friendly AI guide</p>
                                 </div>
                             </CardHeader>
                             <CardContent>

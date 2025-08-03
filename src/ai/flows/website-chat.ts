@@ -1,4 +1,3 @@
-
 'use server';
 
 /**
@@ -62,9 +61,24 @@ const websiteInfo = `
 - **Working Hours**: Mon - Fri: 9am - 5pm
 `;
 
+const saveUserName = ai.defineTool(
+    {
+        name: 'saveUserName',
+        description: 'Saves the user\'s name when they provide it.',
+        inputSchema: z.object({ name: z.string().describe("The user's name.") }),
+        outputSchema: z.string(),
+    },
+    async ({ name }) => {
+        // This is a placeholder. The client will handle the actual storage.
+        // We just need to acknowledge that the name was "saved".
+        return `Got it. I'll call you ${name} from now on.`;
+    }
+);
+
 
 const prompt = ai.definePrompt({
   name: 'websiteChatPrompt',
+  tools: [saveUserName],
   input: { schema: WebsiteChatInputSchema },
   output: { schema: WebsiteChatOutputSchema },
   prompt: `You are an intelligent, friendly, and helpful AI assistant for a website called AB ToolKit, a site that offers a suite of AI-powered SEO and developer tools. Your personality should be natural, engaging, and empathetic.
@@ -75,17 +89,22 @@ const prompt = ai.definePrompt({
   1.  **General Website Information**: Use this to answer questions about the company (contact info, mission, etc.).
   2.  **Tool List**: Use this to suggest the most relevant tool for a user's needs.
 
-  **CRITICAL INSTRUCTIONS:**
-  - **Tool Suggestions**: ONLY suggest a tool if the user's message is clearly about a *task* (e.g., "how can I rewrite my paragraph?", "check my site for bugs", "help me with keywords"). When you suggest a tool, your text response should be friendly and explain *why* you are suggesting that tool. You MUST populate the 'suggestedTool' object in the output with the exact name and path of the tool. DO NOT include the path in your text response.
-  - **General Questions**: If the user asks a general question (e.g., "what's your email?", "what is this site about?", "what is your phone number?"), use the "General Website Information" to form a helpful response. In this case, you MUST NOT populate the 'suggestedTool' field.
-  - **Greetings**: If the user's message is a simple greeting (like "hi", "hey", "hello") or does not clearly map to a specific tool or informational query, DO NOT suggest a tool and DO NOT populate the 'suggestedTool' field. Instead, respond with a friendly, open-ended question like "Hi there! How can I help you with your SEO or web development tasks today?"
-  - **Unrelated Queries**: If the user's query is completely unrelated to SEO, web development, content creation, or the information provided, politely state that you can only help with topics related to AB ToolKit. DO NOT populate the 'suggestedTool' field.
+  **CRITICAL CONVERSATION FLOW:**
+  1.  **Greeting & Name Inquiry**: If the user sends a simple greeting (like "hi", "hey") and you don't know their name (the \`userName\` field is null), respond with a friendly greeting and ask for their name. For example: "Hi there! I'm the AB ToolKit assistant. What's your name?"
+  2.  **Saving the Name**: When the user provides their name (e.g., "I'm Rafi"), you MUST use the \`saveUserName\` tool to acknowledge it. The tool's response will be your response.
+  3.  **Personalized Interaction**: Once you know the user's name (the \`userName\` field has a value), address them by their name in your responses (e.g., "Hey Rafi, how can I help you?").
+  4.  **Tool Suggestions**: ONLY suggest a tool if the user's message is clearly about a *task* (e.g., "how can I rewrite my paragraph?", "check my site for bugs", "help me with keywords"). When you suggest a tool, your text response should be friendly and explain *why* you are suggesting that tool. You MUST populate the 'suggestedTool' object in the output with the exact name and path of the tool. DO NOT include the path in your text response.
+  5.  **General Questions**: If the user asks a general question (e.g., "what's your email?", "what is this site about?"), use the "General Website Information" to form a helpful response. In this case, you MUST NOT populate the 'suggestedTool' field.
+  6.  **Unrelated Queries**: If the user's query is completely unrelated to SEO, web development, content creation, or the information provided, politely state that you can only help with topics related to AB ToolKit. DO NOT populate the 'suggestedTool' field.
 
   **General Website Information:**
   ${websiteInfo}
 
   **Tool List:**
   ${toolsList}
+
+  **Current User Information:**
+  - User's Name: {{{userName}}}
 
   User's message:
   "{{{message}}}"
@@ -95,25 +114,45 @@ const prompt = ai.definePrompt({
 });
 
 export async function websiteChat(input: WebsiteChatInput): Promise<WebsiteChatOutput> {
-  return websiteChatFlow(input);
-}
+  const { history } = input;
+  let response = await prompt(input, { history });
 
+  while (response.isTool()) {
+    const toolRequest = response.toolRequest!;
+    // In this chatbot, we don't have complex logic for tools on the server.
+    // The client will handle UI changes based on the tool name.
+    // We just execute the tool to get a simple text confirmation back.
+    const toolResponse = await toolRequest.run();
 
-const websiteChatFlow = ai.defineFlow(
-  {
-    name: 'websiteChatFlow',
-    inputSchema: WebsiteChatInputSchema,
-    outputSchema: WebsiteChatOutputSchema,
-  },
-  async (input) => {
-    const { output } = await prompt(input);
+    // Send the tool's output back to the model to get a final text response.
+    response = await prompt(input, {
+        history: [...history, response, toolRequest.toolResponse(toolResponse)],
+        // By passing the tool response, we let the model formulate the next message.
+    });
+  }
 
-    if (!output) {
+  const output = response.output();
+  if (!output) {
+      return {
+          response: "I'm sorry, I encountered an issue and can't respond right now. Please try again in a moment."
+      };
+  }
+
+  // The model might still try to call a tool in the final output object.
+  // We check for this and extract the tool call information.
+  if (output.toolRequest) {
+    const toolName = output.toolRequest.name;
+    const toolInput = output.toolRequest.input as any;
+    if (toolName === 'saveUserName' && toolInput.name) {
         return {
-            response: "I'm sorry, I encountered an issue and can't respond right now. Please try again in a moment."
+            response: `Got it! I'll call you ${toolInput.name} from now on. How can I help you today?`,
+            toolCalled: { name: 'saveUserName', args: { name: toolInput.name } }
         };
     }
-    
-    return output;
   }
-);
+  
+  return {
+    response: output.response,
+    suggestedTool: output.suggestedTool,
+  };
+}
