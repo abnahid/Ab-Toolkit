@@ -64,7 +64,7 @@ const prompt = ai.definePrompt({
 
   When a user asks for a tool or describes a problem that a tool can solve, you should suggest the relevant tool. 
   - Your text response should mention the tool.
-  - You MUST populate the 'suggestedTool' object in the output with the exact name and path of the tool.
+  - You MUST populate the 'suggestedTool' object in the output with the exact name and path of the tool. DO NOT include the path in your text response.
 
   Here is a list of available tools and their paths:
   ${toolsList}
