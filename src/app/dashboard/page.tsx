@@ -3,7 +3,7 @@
 'use client';
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Bot, FileCode, FileText, BarChart2, CheckSquare, Globe, Clock, Lightbulb, SearchCheck, Puzzle, Milestone, Link2, Repeat, ShieldCheck, DraftingCompass, Code, Image, Server, Rss, HelpCircle, Palette, Monitor, FileJson, Binary, Minimize, Regex, Bell, Shield, BookUser, Search, ToyBrick, Ratio, Paintbrush, ShoppingBag, Group, Link as LinkIcon, Edit } from 'lucide-react';
+import { Bot, FileCode, FileText, BarChart2, CheckSquare, Globe, Clock, Lightbulb, SearchCheck, Puzzle, Milestone, Link2, Repeat, ShieldCheck, DraftingCompass, Code, Image, Server, Rss, HelpCircle, Palette, Monitor, FileJson, Binary, Minimize, Regex, Bell, Shield, BookUser, Search, ToyBrick, Ratio, Paintbrush, ShoppingBag, Group, Link as LinkIcon, Edit, BookOpen } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 
@@ -154,6 +154,13 @@ const toolCategories = [
                 description: 'Monitor your website\'s downtime.',
                 href: '#',
                 wip: true,
+            },
+             { 
+                icon: <BookOpen className="w-8 h-8 text-primary" />,
+                title: 'Readability Score Checker', 
+                description: 'Calculate Flesch-Kincaid reading score for your content.',
+                href: '/dashboard/readability-checker',
+                wip: false,
             },
         ]
     },

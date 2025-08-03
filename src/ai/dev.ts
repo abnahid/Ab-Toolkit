@@ -26,4 +26,5 @@ import '@/ai/flows/generate-product-description';
 import '@/ai/flows/generate-keyword-clusters';
 import '@/ai/flows/optimize-image';
 import '@/ai/flows/generate-content-outline';
+import '@/ai/flows/calculate-readability-score';
 
