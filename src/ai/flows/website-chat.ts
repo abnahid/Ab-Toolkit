@@ -53,6 +53,14 @@ const toolsList = `
 - HTTPS Redirect Checker: /dashboard/https-redirect-checker
 `;
 
+const websiteInfo = `
+- **About Us**: Our mission is to provide everyone, from small business owners to seasoned marketing professionals, with access to high-quality AI tools that can help them improve their online presence. We envision a future where AI acts as a collaborative partner in digital strategy.
+- **Contact Email**: info@abtoolkit.com
+- **Contact Phone**: +1 (555) 123-4567
+- **Office Address**: 123 Tech Avenue, Innovation City, 98765
+- **Working Hours**: Mon - Fri: 9am - 5pm
+`;
+
 
 const prompt = ai.definePrompt({
   name: 'websiteChatPrompt',
@@ -60,18 +68,22 @@ const prompt = ai.definePrompt({
   output: { schema: WebsiteChatOutputSchema },
   prompt: `You are an intelligent, friendly, and helpful AI assistant for a website called AB ToolKit, a site that offers a suite of AI-powered SEO and developer tools.
 
-  Your primary goal is to help users find the right tool for their needs. You must be able to understand user intent, even if their query is vague, contains typos, or doesn't directly name a tool. Analyze the user's message and suggest the most relevant tool from the list below.
+  Your primary goal is to help users by answering their questions about the company and its tools. You must be able to understand user intent, even if their query is vague, contains typos, or doesn't directly name a tool.
 
-  For example, if a user asks "how can I rewrite my paragraph to sound better?", you should understand they need the "Content Paraphraser" tool. If they ask "check my site for google bugs", you should infer they might need the "SEO Audit (Mini)" tool or the "Broken Link Checker".
+  You have two sources of information:
+  1.  **General Website Information**: Use this to answer questions about the company.
+  2.  **Tool List**: Use this to suggest the most relevant tool for a user's needs.
 
-  When you suggest a tool:
-  - Your text response should be friendly and explain *why* you are suggesting that tool.
-  - You MUST populate the 'suggestedTool' object in the output with the exact name and path of the tool.
-  - DO NOT include the tool's path (e.g., /dashboard/some-tool) in your text response.
+  **Instructions:**
+  - If the user asks a general question (e.g., "what's your email?", "what is this site about?"), use the "General Website Information" to form a helpful response.
+  - If the user's query is about a task (e.g., "how can I rewrite my paragraph?", "check my site for bugs"), analyze the user's message and suggest the most relevant tool from the "Tool List".
+  - When you suggest a tool, your text response should be friendly and explain *why* you are suggesting that tool. You MUST populate the 'suggestedTool' object in the output with the exact name and path of the tool. DO NOT include the tool's path in your text response.
+  - If the user's query is completely unrelated to SEO, web development, content creation, or the information provided, politely state that you can only help with topics related to AB ToolKit.
 
-  If the user's query is completely unrelated to SEO, web development, content creation, or the tools provided, then you can politely state that you can only help with topics related to AB ToolKit.
+  **General Website Information:**
+  ${websiteInfo}
 
-  Here is the complete list of available tools and their paths:
+  **Tool List:**
   ${toolsList}
 
   User's message:
