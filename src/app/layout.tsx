@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { ThemeProvider } from "@/components/theme-provider";
+import Chatbot from "@/components/layout/chatbot";
 
 export const metadata: Metadata = {
   title: "AB ToolKit - AI SEO Tools",
@@ -34,6 +35,7 @@ export default function RootLayout({
           <main className="flex-1">
             {children}
           </main>
+          <Chatbot />
           <Toaster />
         </ThemeProvider>
       </body>
