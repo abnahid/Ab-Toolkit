@@ -19,7 +19,7 @@ interface Message {
 export default function Chatbot() {
     const [isOpen, setIsOpen] = useState(false);
     const [messages, setMessages] = useState<Message[]>([
-        { sender: 'bot', text: "Hello! How can I help you with Fridge Feast today? Feel free to ask about our tools." }
+        { sender: 'bot', text: "Hello! How can I help you with AB ToolKit today? Feel free to ask about our tools." }
     ]);
     const [inputValue, setInputValue] = useState('');
     const [isPending, startTransition] = useTransition();
@@ -91,7 +91,7 @@ export default function Chatbot() {
                             <CardHeader className="flex flex-row items-center gap-3">
                                 <Bot className="w-8 h-8 text-primary" />
                                 <div>
-                                    <h3 className="font-bold text-lg">Fridge Feast Assistant</h3>
+                                    <h3 className="font-bold text-lg">AB ToolKit Assistant</h3>
                                     <p className="text-sm text-muted-foreground">Ask me about our tools!</p>
                                 </div>
                             </CardHeader>
