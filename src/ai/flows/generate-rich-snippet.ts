@@ -3,7 +3,7 @@
 /**
  * @fileOverview Generates Google Rich Snippet (structured data) JSON-LD scripts.
  *
- * This flow takes a specified schema type ('Article' or 'FAQ') and the
+ * This flow takes a specified schema type and the
  * relevant data to construct a valid JSON-LD script tag.
  *
  * - generateRichSnippet - The main function to generate the schema.
@@ -21,7 +21,7 @@ export async function generateRichSnippet(input: GenerateRichSnippetInput): Prom
 const prompt = ai.definePrompt({
   name: 'generateRichSnippetPrompt',
   input: {schema: z.object({
-    type: z.enum(['Article', 'FAQ']),
+    type: z.enum(['Article', 'FAQ', 'Review', 'Organization', 'Person']),
     data: z.string().describe('The stringified JSON of the input data for the specified type.'),
   })},
   output: {schema: GenerateRichSnippetOutputSchema},
@@ -37,9 +37,19 @@ const prompt = ai.definePrompt({
       - If \`imageUrl\` is provided, include it in an \`image\` property.
   5.  For **FAQ** type:
       - Set \`@type\` to "FAQPage".
-      - Create a \`mainEntity\` array. Each item in the array should be a Question object with \`@type\`: "Question", \`name\`: (the question), and \`acceptedAnswer\`: (an Answer object with \`@type\`: "Answer" and \`text\`: (the answer)).
-  6.  Wrap the final JSON-LD object in a \`<script type="application/ld+json">\` tag.
-  7.  Ensure the JSON is properly formatted and the final output is a single string containing the complete, valid HTML script tag.
+      - Create a \`mainEntity\` array. Each item should be a Question object with \`@type\`: "Question", \`name\`: (the question), and \`acceptedAnswer\`: (an Answer object with \`@type\`: "Answer" and \`text\`: (the answer)).
+  6.  For **Review** type:
+      - Set \`@type\` to "Review".
+      - Map the input fields: \`itemReviewed\` (as a Thing object with \`name\`), \`author\` (as a Person object with \`name\`), \`reviewRating\` (as a Rating object with \`ratingValue\`, \`bestRating\`, \`worstRating\`).
+  7.  For **Organization** type:
+      - Set \`@type\` to "Organization".
+      - Map the input fields: \`name\`, \`url\`, \`logo\`.
+      - If address details are provided, create an \`address\` object with \`@type\`: "PostalAddress" and map the fields: \`streetAddress\`, \`addressLocality\`, \`addressRegion\`, \`postalCode\`, \`addressCountry\`.
+  8. For **Person** type:
+      - Set \`@type\` to "Person".
+      - Map the input fields: \`name\`, \`url\`, \`jobTitle\`, \`image\`.
+  9.  Wrap the final JSON-LD object in a \`<script type="application/ld+json">\` tag.
+  10. Ensure the JSON is properly formatted and the final output is a single string containing the complete, valid HTML script tag.
 
   **Schema Type:** {{{type}}}
   **Data JSON:**

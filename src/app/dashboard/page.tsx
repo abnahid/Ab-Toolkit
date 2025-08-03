@@ -176,7 +176,7 @@ const toolCategories = [
             { 
                 icon: <DraftingCompass className="w-8 h-8 text-primary" />,
                 title: 'Google Rich Snippet Schema Generator', 
-                description: 'Generates structured data (JSON-LD) for articles, products, and more.',
+                description: 'Generates structured data (JSON-LD) for articles, FAQs, products, and more.',
                 href: '/dashboard/rich-snippet-generator',
                 wip: false,
             },
