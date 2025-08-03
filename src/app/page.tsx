@@ -1,11 +1,10 @@
 
 
 import { Button } from '@/components/ui/button';
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
-import { Bot, Zap, BarChart2, Briefcase, DraftingCompass, Building, Search, Twitter, Linkedin, Facebook, Instagram, MousePointerClick, Target, LineChart, FileCode, FileText, Clock, Globe, Lightbulb, Puzzle } from 'lucide-react';
+import { Card, CardContent } from '@/components/ui/card';
+import { Bot, Zap, BarChart2, DraftingCompass, FileText, Globe } from 'lucide-react';
 import Link from 'next/link';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import Footer from '@/components/layout/footer';
 import Testimonial from '@/components/landing/testimonial';
 import Header from '@/components/layout/header';
@@ -83,7 +82,7 @@ export default function HomePage() {
           <div className="mx-auto grid justify-center gap-4 sm:grid-cols-2 md:max-w-[64rem] md:grid-cols-3">
             <Card className="select-none transition-shadow hover:shadow-lg">
               <CardContent className="flex h-[180px] flex-col justify-between rounded-md p-6">
-                <Bot className="h-12 w-12" />
+                <Bot className="h-12 w-12 text-primary" />
                 <div className="space-y-2">
                   <h3 className="font-bold">AI Content Generation</h3>
                   <p className="text-sm text-muted-foreground">Generate blog posts, meta descriptions, and more with our powerful AI.</p>
@@ -92,7 +91,7 @@ export default function HomePage() {
             </Card>
             <Card className="select-none transition-shadow hover:shadow-lg">
               <CardContent className="flex h-[180px] flex-col justify-between rounded-md p-6">
-                <Zap className="h-12 w-12" />
+                <Zap className="h-12 w-12 text-primary" />
                 <div className="space-y-2">
                   <h3 className="font-bold">Technical SEO</h3>
                   <p className="text-sm text-muted-foreground">Create sitemaps, check for broken links, and analyze technical issues.</p>
@@ -101,7 +100,7 @@ export default function HomePage() {
             </Card>
             <Card className="select-none transition-shadow hover:shadow-lg">
               <CardContent className="flex h-[180px] flex-col justify-between rounded-md p-6">
-                <BarChart2 className="h-12 w-12" />
+                <BarChart2 className="h-12 w-12 text-primary" />
                 <div className="space-y-2">
                   <h3 className="font-bold">Keyword Research</h3>
                   <p className="text-sm text-muted-foreground">Discover new keywords, analyze difficulty, and cluster them by topic.</p>
@@ -110,7 +109,7 @@ export default function HomePage() {
             </Card>
             <Card className="select-none transition-shadow hover:shadow-lg">
               <CardContent className="flex h-[180px] flex-col justify-between rounded-md p-6">
-                <DraftingCompass className="h-12 w-12" />
+                <DraftingCompass className="h-12 w-12 text-primary" />
                 <div className="space-y-2">
                   <h3 className="font-bold">Developer Tools</h3>
                   <p className="text-sm text-muted-foreground">Generate structured data, code snippets, and optimize images for the web.</p>
@@ -119,7 +118,7 @@ export default function HomePage() {
             </Card>
             <Card className="select-none transition-shadow hover:shadow-lg">
               <CardContent className="flex h-[180px] flex-col justify-between rounded-md p-6">
-                <FileText className="h-12 w-12" />
+                <FileText className="h-12 w-12 text-primary" />
                 <div className="space-y-2">
                   <h3 className="font-bold">On-Page Analysis</h3>
                   <p className="text-sm text-muted-foreground">Get a mini SEO audit for any URL, checking titles, headers, and more.</p>
@@ -128,7 +127,7 @@ export default function HomePage() {
             </Card>
             <Card className="select-none transition-shadow hover:shadow-lg">
               <CardContent className="flex h-[180px] flex-col justify-between rounded-md p-6">
-                <Globe className="h-12 w-12" />
+                <Globe className="h-12 w-12 text-primary" />
                 <div className="space-y-2">
                   <h3 className="font-bold">Domain Authority</h3>
                   <p className="text-sm text-muted-foreground">Check the Domain and Page Authority of any website to gauge its strength.</p>
@@ -155,7 +154,6 @@ export default function HomePage() {
                 <TweetCard id="1750205428678713506" />
                 <TweetCard id="1718303985575285159" />
                 <TweetCard id="1818308534423228588" />
-                <TweetCard id="1549792430999265281" />
             </div>
           </div>
         </section>
