@@ -96,8 +96,8 @@ const toolCategories = [
                 icon: <Repeat className="w-8 h-8 text-primary" />,
                 title: 'Content Paraphraser', 
                 description: 'Rewrites paragraphs in various tones.',
-                href: '#',
-                wip: true,
+                href: '/dashboard/content-paraphraser',
+                wip: false,
             },
             { 
                 icon: <Link2 className="w-8 h-8 text-primary" />,
