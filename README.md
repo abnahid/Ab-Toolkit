@@ -126,7 +126,7 @@ Ensure the following environment files and configuration files are properly set 
 
 > *Update this section to credit team members or open-source contributors.*
 
-* **Your Name** – *Lead Developer / Maintainer*
+* **Abdul Jabbar Al Nahid** – *Lead Developer / Maintainer*
 
 ---
 
