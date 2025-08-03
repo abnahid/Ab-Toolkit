@@ -2,11 +2,12 @@
 "use client";
 
 import React, { useState, useRef, useEffect, useTransition } from 'react';
+import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardContent, CardFooter } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { Bot, MessageSquare, Send, X, LoaderCircle, User } from 'lucide-react';
+import { Bot, MessageSquare, Send, X, LoaderCircle, User, ArrowRight } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { websiteChat } from '@/ai/flows/website-chat';
 import { useToast } from '@/hooks/use-toast';
@@ -14,6 +15,10 @@ import { useToast } from '@/hooks/use-toast';
 interface Message {
     sender: 'user' | 'bot';
     text: string;
+    suggestedTool?: {
+        name: string;
+        path: string;
+    };
 }
 
 export default function Chatbot() {
@@ -25,6 +30,7 @@ export default function Chatbot() {
     const [isPending, startTransition] = useTransition();
     const scrollAreaRef = useRef<HTMLDivElement>(null);
     const { toast } = useToast();
+    const router = useRouter();
 
     const handleSendMessage = () => {
         if (inputValue.trim() === '' || isPending) return;
@@ -36,7 +42,11 @@ export default function Chatbot() {
         startTransition(async () => {
             try {
                 const response = await websiteChat({ message: inputValue });
-                const botMessage: Message = { sender: 'bot', text: response.response };
+                const botMessage: Message = { 
+                    sender: 'bot', 
+                    text: response.response,
+                    suggestedTool: response.suggestedTool
+                };
                 setMessages(prev => [...prev, botMessage]);
             } catch (error) {
                 console.error("Chatbot error:", error);
@@ -49,6 +59,11 @@ export default function Chatbot() {
                 });
             }
         });
+    };
+    
+    const handleToolRedirect = (path: string) => {
+        setIsOpen(false);
+        router.push(path);
     };
 
     useEffect(() => {
@@ -99,12 +114,20 @@ export default function Chatbot() {
                                 <ScrollArea className="h-80 pr-4" ref={scrollAreaRef}>
                                     <div className="space-y-4">
                                         {messages.map((message, index) => (
-                                            <div key={index} className={`flex gap-3 ${message.sender === 'user' ? 'justify-end' : ''}`}>
-                                                {message.sender === 'bot' && <Bot className="w-6 h-6 text-primary flex-shrink-0" />}
-                                                <div className={`rounded-lg px-4 py-2 max-w-xs ${message.sender === 'user' ? 'bg-primary text-primary-foreground' : 'bg-muted'}`}>
-                                                    <p className="text-sm">{message.text}</p>
+                                            <div key={index} className={`flex flex-col gap-2 ${message.sender === 'user' ? 'items-end' : 'items-start'}`}>
+                                                <div className={`flex gap-3 max-w-xs ${message.sender === 'user' ? 'flex-row-reverse' : 'flex-row'}`}>
+                                                    {message.sender === 'bot' && <Bot className="w-6 h-6 text-primary flex-shrink-0" />}
+                                                    <div className={`rounded-lg px-4 py-2 ${message.sender === 'user' ? 'bg-primary text-primary-foreground' : 'bg-muted'}`}>
+                                                        <p className="text-sm">{message.text}</p>
+                                                    </div>
+                                                    {message.sender === 'user' && <User className="w-6 h-6 text-muted-foreground flex-shrink-0" />}
                                                 </div>
-                                                 {message.sender === 'user' && <User className="w-6 h-6 text-muted-foreground flex-shrink-0" />}
+                                                {message.sender === 'bot' && message.suggestedTool && (
+                                                    <Button variant="outline" size="sm" className="ml-9" onClick={() => handleToolRedirect(message.suggestedTool!.path)}>
+                                                        Go to {message.suggestedTool.name}
+                                                        <ArrowRight className="ml-2 h-4 w-4"/>
+                                                    </Button>
+                                                )}
                                             </div>
                                         ))}
                                         {isPending && (

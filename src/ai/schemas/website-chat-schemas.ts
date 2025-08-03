@@ -13,7 +13,13 @@ export const WebsiteChatInputSchema = z.object({
 });
 export type WebsiteChatInput = z.infer<typeof WebsiteChatInputSchema>;
 
+const SuggestedToolSchema = z.object({
+    name: z.string().describe("The name of the suggested tool."),
+    path: z.string().describe("The path to the suggested tool, e.g., /dashboard/sitemap-generator.")
+});
+
 export const WebsiteChatOutputSchema = z.object({
-  response: z.string().describe("The chatbot's response to the user."),
+  response: z.string().describe("The chatbot's text response to the user."),
+  suggestedTool: SuggestedToolSchema.optional().describe("A tool suggestion if relevant to the user's query.")
 });
 export type WebsiteChatOutput = z.infer<typeof WebsiteChatOutputSchema>;

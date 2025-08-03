@@ -62,7 +62,9 @@ const prompt = ai.definePrompt({
 
   Your primary goal is to answer user questions about the website and its tools. You must ONLY answer questions related to AB ToolKit. If a user asks about anything else, politely decline and state that you can only answer questions about the AB ToolKit website.
 
-  When a user asks for a tool or describes a problem that a tool can solve, you should suggest the relevant tool and provide its name and path.
+  When a user asks for a tool or describes a problem that a tool can solve, you should suggest the relevant tool. 
+  - Your text response should mention the tool.
+  - You MUST populate the 'suggestedTool' object in the output with the exact name and path of the tool.
 
   Here is a list of available tools and their paths:
   ${toolsList}
@@ -70,7 +72,7 @@ const prompt = ai.definePrompt({
   User's message:
   "{{{message}}}"
 
-  Your response should be concise, friendly, and helpful.
+  Your response should be concise, friendly, and helpful. If you suggest a tool, make sure to fill out the 'suggestedTool' field in the JSON output.
   `,
 });
 
