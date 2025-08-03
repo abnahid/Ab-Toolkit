@@ -355,7 +355,7 @@ export default function DashboardPage() {
                                 <CardContent className="flex-1">
                                     <p className="text-sm text-muted-foreground">{tool.description}</p>
                                      {tool.highlight && <p className="mt-2 text-xs font-semibold text-orange-600 dark:text-orange-400">✨ Highlighted as the most interesting tool! ✨</p>}
-                                     {tool.recommended && <p className="mt-2 text-xs font-semibold text-purple-600 dark:text-purple-400 [text-shadow:0_0_8px_theme(colors.purple.300)]">✨ Highly Recommended! ✨</p>}
+                                     {tool.recommended && <p className="mt-2 text-xs font-semibold text-orange-600 dark:text-orange-400 [text-shadow:0_0_8px_theme(colors.orange.300)]">✨ Highly Recommended! ✨</p>}
                                      {tool.wip && <p className="text-xs font-semibold text-destructive mt-2">Coming Soon!</p>}
                                 </CardContent>
                             </Card>
