@@ -1,4 +1,5 @@
 
+
 'use client';
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -326,7 +327,7 @@ export default function DashboardPage() {
                         {category.tools.map(tool => (
                              <Card 
                                 key={tool.title} 
-                                className={`shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-col ${tool.wip ? 'cursor-not-allowed opacity-60' : 'cursor-pointer'}`}
+                                className={`flex flex-col transition-shadow hover:shadow-lg ${tool.wip ? 'cursor-not-allowed opacity-60' : 'cursor-pointer'}`}
                                 onClick={() => handleCardClick(tool.href, !!tool.wip)}
                             >
                                 <CardHeader className="flex flex-row items-center gap-4 space-y-0 pb-2">

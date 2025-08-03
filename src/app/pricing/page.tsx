@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { Sparkles, ArrowRight, Check, Star, Zap, Shield, Bot } from 'lucide-react';
@@ -116,8 +117,8 @@ const plans: Plan[] = [
     name: 'Pro',
     icon: Zap,
     price: {
-      monthly: 9,
-      yearly: 7,
+      monthly: 10,
+      yearly: 8,
     },
     description: 'Advanced AI capabilities for professionals and growing businesses.',
     features: [
@@ -251,12 +252,10 @@ export default function PricingPage() {
                     >
                       <Card
                         className={cn(
-                          'relative h-full w-full bg-card text-left transition-all duration-300 hover:shadow-lg',
+                          'relative h-full w-full bg-card text-left transition-shadow duration-300 hover:shadow-lg',
                           plan.popular
-                            ? 'shadow-md ring-2 ring-primary/50 dark:shadow-primary/10'
+                            ? 'ring-2 ring-primary/50'
                             : 'hover:border-primary/30',
-                          plan.popular &&
-                            'bg-gradient-to-b from-primary/[0.03] to-transparent',
                         )}
                       >
                         {plan.popular && (
@@ -364,15 +363,6 @@ export default function PricingPage() {
                             <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                           </Button>
                         </CardFooter>
-
-                        {plan.popular ? (
-                          <>
-                            <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-1/2 rounded-b-lg bg-gradient-to-t from-primary/[0.05] to-transparent" />
-                            <div className="pointer-events-none absolute inset-0 rounded-lg border border-primary/20" />
-                          </>
-                        ) : (
-                          <div className="pointer-events-none absolute inset-0 rounded-lg border border-transparent opacity-0 transition-opacity duration-300 hover:border-primary/10 hover:opacity-100" />
-                        )}
                       </Card>
                     </motion.div>
                   ))}

@@ -1,3 +1,4 @@
+
 "use client"
 import React from 'react';
 import { Card, CardContent } from '@/components/ui/card';
@@ -20,7 +21,7 @@ function Testimonial() {
       {/* Testimonial Cards Container */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 w-full max-w-6xl">
         {/* Large Left Card */}
-        <Card className="bg-card/80 dark:bg-card/50 p-8 rounded-xl flex flex-col justify-between backdrop-blur-sm shadow-md">
+        <Card className="bg-card/80 dark:bg-card/50 p-8 rounded-lg flex flex-col justify-between backdrop-blur-sm shadow-sm hover:shadow-lg transition-shadow">
           <div className="mb-8">
             {/* Logo Placeholder */}
             <div className="flex items-center mb-6">
@@ -45,7 +46,7 @@ function Testimonial() {
         {/* Right Column for Testimonials */}
         <div className="flex flex-col gap-4">
           {/* Large Right Card */}
-          <Card className="bg-card/80 dark:bg-card/50 p-8 rounded-xl flex flex-col justify-between backdrop-blur-sm shadow-md">
+          <Card className="bg-card/80 dark:bg-card/50 p-8 rounded-lg flex flex-col justify-between backdrop-blur-sm shadow-sm hover:shadow-lg transition-shadow">
             <p className="text-base sm:text-lg lg:text-xl text-card-foreground leading-relaxed mb-8">
               "This toolkit is incredibly powerful and user-friendly. The keyword research tool eliminated so many headaches in our workflow, allowing us to focus on strategy rather than tedious data collection. An invaluable asset for any SEO professional."
             </p>
@@ -64,7 +65,7 @@ function Testimonial() {
           {/* Small Cards Container */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {/* Small Card 1 */}
-            <Card className="bg-card/80 dark:bg-card/50 p-6 rounded-xl flex flex-col justify-between backdrop-blur-sm shadow-md">
+            <Card className="bg-card/80 dark:bg-card/50 p-6 rounded-lg flex flex-col justify-between backdrop-blur-sm shadow-sm hover:shadow-lg transition-shadow">
               <p className="text-sm sm:text-base text-card-foreground leading-relaxed mb-6">
                 "The AI Blog Generator is top-notch. It has saved me countless hours and the content quality is simply stunning. Highly recommend for any content team!"
               </p>
@@ -81,7 +82,7 @@ function Testimonial() {
             </Card>
 
             {/* Small Card 2 */}
-            <Card className="bg-card/80 dark:bg-card/50 p-6 rounded-xl flex flex-col justify-between backdrop-blur-sm shadow-md">
+            <Card className="bg-card/80 dark:bg-card/50 p-6 rounded-lg flex flex-col justify-between backdrop-blur-sm shadow-sm hover:shadow-lg transition-shadow">
               <p className="text-sm sm:text-base text-card-foreground leading-relaxed mb-6">
                 "Exceptional quality and incredible attention to detail. This platform has truly elevated my client's websites. The best technical SEO resource I've come across!"
               </p>

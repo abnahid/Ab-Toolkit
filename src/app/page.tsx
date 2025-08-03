@@ -81,7 +81,7 @@ export default function HomePage() {
             </p>
           </div>
           <div className="mx-auto grid justify-center gap-4 sm:grid-cols-2 md:max-w-[64rem] md:grid-cols-3">
-            <Card className="select-none hover:shadow-lg transition-shadow">
+            <Card className="select-none transition-shadow hover:shadow-lg">
               <CardContent className="flex h-[180px] flex-col justify-between rounded-md p-6">
                 <Bot className="h-12 w-12" />
                 <div className="space-y-2">
@@ -90,7 +90,7 @@ export default function HomePage() {
                 </div>
               </CardContent>
             </Card>
-            <Card className="select-none hover:shadow-lg transition-shadow">
+            <Card className="select-none transition-shadow hover:shadow-lg">
               <CardContent className="flex h-[180px] flex-col justify-between rounded-md p-6">
                 <Zap className="h-12 w-12" />
                 <div className="space-y-2">
@@ -99,7 +99,7 @@ export default function HomePage() {
                 </div>
               </CardContent>
             </Card>
-            <Card className="select-none hover:shadow-lg transition-shadow">
+            <Card className="select-none transition-shadow hover:shadow-lg">
               <CardContent className="flex h-[180px] flex-col justify-between rounded-md p-6">
                 <BarChart2 className="h-12 w-12" />
                 <div className="space-y-2">
@@ -108,7 +108,7 @@ export default function HomePage() {
                 </div>
               </CardContent>
             </Card>
-            <Card className="select-none hover:shadow-lg transition-shadow">
+            <Card className="select-none transition-shadow hover:shadow-lg">
               <CardContent className="flex h-[180px] flex-col justify-between rounded-md p-6">
                 <DraftingCompass className="h-12 w-12" />
                 <div className="space-y-2">
@@ -117,7 +117,7 @@ export default function HomePage() {
                 </div>
               </CardContent>
             </Card>
-            <Card className="select-none hover:shadow-lg transition-shadow">
+            <Card className="select-none transition-shadow hover:shadow-lg">
               <CardContent className="flex h-[180px] flex-col justify-between rounded-md p-6">
                 <FileText className="h-12 w-12" />
                 <div className="space-y-2">
@@ -126,7 +126,7 @@ export default function HomePage() {
                 </div>
               </CardContent>
             </Card>
-            <Card className="select-none hover:shadow-lg transition-shadow">
+            <Card className="select-none transition-shadow hover:shadow-lg">
               <CardContent className="flex h-[180px] flex-col justify-between rounded-md p-6">
                 <Globe className="h-12 w-12" />
                 <div className="space-y-2">
