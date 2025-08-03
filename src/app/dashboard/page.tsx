@@ -3,7 +3,7 @@
 'use client';
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Bot, FileCode, FileText, BarChart2, CheckSquare, Globe, Clock, Lightbulb, SearchCheck, Puzzle, Milestone, Link2, Repeat, ShieldCheck, DraftingCompass, Code, Image, Server, Rss, HelpCircle, Palette, Monitor, FileJson, Binary, Minimize, Regex, Bell, Shield, BookUser, Search, ToyBrick, Ratio, Paintbrush, ShoppingBag, Group, Link as LinkIcon } from 'lucide-react';
+import { Bot, FileCode, FileText, BarChart2, CheckSquare, Globe, Clock, Lightbulb, SearchCheck, Puzzle, Milestone, Link2, Repeat, ShieldCheck, DraftingCompass, Code, Image, Server, Rss, HelpCircle, Palette, Monitor, FileJson, Binary, Minimize, Regex, Bell, Shield, BookUser, Search, ToyBrick, Ratio, Paintbrush, ShoppingBag, Group, Link as LinkIcon, Edit } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 
@@ -18,6 +18,14 @@ const toolCategories = [
                 title: 'Blog Generator', 
                 description: 'Use AI to generate high-quality, SEO-optimized blog posts.',
                 href: '/dashboard/blog-generator',
+                wip: false,
+                highlight: true,
+            },
+            { 
+                icon: <Edit className="w-8 h-8 text-accent" />,
+                title: 'Content Outline Generator', 
+                description: 'Highly trained to give the best feedback for your content structure.',
+                href: '/dashboard/content-outline-generator',
                 wip: false,
                 highlight: true,
             },
