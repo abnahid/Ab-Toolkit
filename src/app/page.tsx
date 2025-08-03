@@ -158,40 +158,46 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="w-full py-12 md:py-24 lg:py-32 bg-muted">
+        <section className="w-full py-12 md:py-24 lg:py-32 bg-slate-50 dark:bg-slate-900/20">
           <div className="container px-4 md:px-6">
              <div className="flex flex-col items-center justify-center space-y-4 text-center mb-12">
               <div className="space-y-2">
                 <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">Frequently Asked Questions</h2>
                 <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                  Have questions? We have answers.
+                  Got questions? We've got answers. Here are some of the most common questions we get.
                 </p>
               </div>
             </div>
             <div className="max-w-3xl mx-auto">
-              <Accordion type="single" collapsible className="w-full">
-                <AccordionItem value="item-1">
-                  <AccordionTrigger>What is AB ToolKit?</AccordionTrigger>
-                  <AccordionContent>
+              <Accordion type="single" collapsible className="w-full space-y-4">
+                <AccordionItem value="item-1" className="bg-card border rounded-lg">
+                  <AccordionTrigger className="px-6 text-lg">What is AB ToolKit?</AccordionTrigger>
+                  <AccordionContent className="px-6 pb-4">
                     AB ToolKit is a comprehensive suite of AI-powered SEO tools designed to help digital marketers, content creators, and web developers improve their website's search engine performance.
                   </AccordionContent>
                 </AccordionItem>
-                <AccordionItem value="item-2">
-                  <AccordionTrigger>Are the tools free to use?</AccordionTrigger>
-                  <AccordionContent>
+                <AccordionItem value="item-2" className="bg-card border rounded-lg">
+                  <AccordionTrigger className="px-6 text-lg">Are the tools free to use?</AccordionTrigger>
+                  <AccordionContent className="px-6 pb-4">
                     Yes, our core tools are available for free. Some advanced features or higher usage limits might require a subscription in the future, but our goal is to provide powerful, accessible tools to everyone.
                   </AccordionContent>
                 </AccordionItem>
-                <AccordionItem value="item-3">
-                  <AccordionTrigger>How does the AI content generation work?</AccordionTrigger>
-                  <AccordionContent>
+                <AccordionItem value="item-3" className="bg-card border rounded-lg">
+                  <AccordionTrigger className="px-6 text-lg">How does the AI content generation work?</AccordionTrigger>
+                  <AccordionContent className="px-6 pb-4">
                     We use state-of-the-art generative AI models. You provide a topic, keywords, and a desired tone, and our AI crafts a well-structured, SEO-friendly blog post or other content based on your input.
                   </AccordionContent>
                 </AccordionItem>
-                <AccordionItem value="item-4">
-                  <AccordionTrigger>Can I trust the data from the keyword research tool?</AccordionTrigger>
-                  <AccordionContent>
+                <AccordionItem value="item-4" className="bg-card border rounded-lg">
+                  <AccordionTrigger className="px-6 text-lg">Can I trust the data from the keyword research tool?</AccordionTrigger>
+                  <AccordionContent className="px-6 pb-4">
                     Our AI analyzes multiple data points to estimate keyword difficulty and searcher intent, providing a strong directional guide for your SEO strategy. While it's a powerful research assistant, we always recommend combining its insights with your own market knowledge.
+                  </AccordionContent>
+                </AccordionItem>
+                 <AccordionItem value="item-5" className="bg-card border rounded-lg">
+                  <AccordionTrigger className="px-6 text-lg">How do I get started?</AccordionTrigger>
+                  <AccordionContent className="px-6 pb-4">
+                    It's simple! Just click the "Get Started" button on our homepage to head to the dashboard. No sign-up is required to start using our free tools.
                   </AccordionContent>
                 </AccordionItem>
               </Accordion>
