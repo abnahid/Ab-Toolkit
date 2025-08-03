@@ -2,7 +2,7 @@
 
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
-import { Bot, Zap, BarChart2, Briefcase, DraftingCompass, Building, Search, Twitter, Linkedin } from 'lucide-react';
+import { Bot, Zap, BarChart2, Briefcase, DraftingCompass, Building, Search, Twitter, Linkedin, Facebook, Instagram, MousePointerClick, Target, LineChart } from 'lucide-react';
 import Link from 'next/link';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
@@ -73,7 +73,7 @@ export default function HomePage() {
             </div>
         </section>
 
-         <section className="py-16 sm:py-24">
+         <section className="py-16 sm:py-24 overflow-hidden">
           <div className="container mx-auto px-4 text-center">
             <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">
               Integrations with your Favorite Tools
@@ -91,7 +91,6 @@ export default function HomePage() {
               className="size-12 border-none bg-secondary/80 text-secondary-foreground"
               radius={190}
               duration={20}
-              delay={10}
             >
               <Search />
             </OrbitingCircles>
@@ -99,9 +98,25 @@ export default function HomePage() {
               className="size-12 border-none bg-secondary/80 text-secondary-foreground"
               radius={190}
               duration={20}
-              delay={0}
+              delay={2}
             >
               <Twitter />
+            </OrbitingCircles>
+            <OrbitingCircles
+              className="size-12 border-none bg-secondary/80 text-secondary-foreground"
+              radius={190}
+              duration={20}
+              delay={4}
+            >
+              <Facebook />
+            </OrbitingCircles>
+             <OrbitingCircles
+              className="size-12 border-none bg-secondary/80 text-secondary-foreground"
+              radius={190}
+              duration={20}
+              delay={6}
+            >
+              <Instagram />
             </OrbitingCircles>
 
             <OrbitingCircles
@@ -117,9 +132,36 @@ export default function HomePage() {
               reverse
               radius={300}
               duration={30}
-               delay={15}
+              delay={5}
             >
               <Zap />
+            </OrbitingCircles>
+             <OrbitingCircles
+              className="size-16 border-none bg-secondary/80 text-secondary-foreground"
+              reverse
+              radius={300}
+              duration={30}
+              delay={10}
+            >
+              <MousePointerClick />
+            </OrbitingCircles>
+             <OrbitingCircles
+              className="size-16 border-none bg-secondary/80 text-secondary-foreground"
+              reverse
+              radius={300}
+              duration={30}
+              delay={15}
+            >
+              <Target />
+            </OrbitingCircles>
+             <OrbitingCircles
+              className="size-16 border-none bg-secondary/80 text-secondary-foreground"
+              reverse
+              radius={300}
+              duration={30}
+              delay={20}
+            >
+              <LineChart />
             </OrbitingCircles>
           </div>
         </section>
