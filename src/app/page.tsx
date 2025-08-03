@@ -2,7 +2,7 @@
 
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
-import { Bot, Zap, BarChart2 } from 'lucide-react';
+import { Bot, Zap, BarChart2, Briefcase, DraftingCompass, Building } from 'lucide-react';
 import Link from 'next/link';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
@@ -42,6 +42,33 @@ export default function HomePage() {
                   <Link href="/about">Discover AB ToolKit</Link>
                 </Button>
               </div>
+            </div>
+        </section>
+        
+        <section className="py-12 sm:py-16 lg:py-20">
+            <div className="container px-4 mx-auto">
+                <div className="text-center">
+                    <p className="text-sm font-semibold tracking-wider uppercase text-muted-foreground">
+                        Trusted by the world&apos;s best companies
+                    </p>
+                </div>
+                <div className="mt-8 grid grid-cols-2 gap-y-8 gap-x-4 sm:grid-cols-3 lg:grid-cols-5">
+                    <div className="flex items-center justify-center">
+                        <span className="text-muted-foreground/60 text-2xl font-bold">MAWL</span>
+                    </div>
+                     <div className="flex items-center justify-center">
+                        <span className="text-muted-foreground/60 text-xl font-semibold">SERENA</span>
+                    </div>
+                     <div className="flex items-center justify-center">
+                        <span className="text-muted-foreground/60 text-2xl font-bold">SAPROX</span>
+                    </div>
+                     <div className="flex items-center justify-center">
+                        <span className="text-muted-foreground/60 text-xl font-semibold">ANALOG</span>
+                    </div>
+                     <div className="flex items-center justify-center">
+                        <span className="text-muted-foreground/60 text-2xl font-bold">HELENA</span>
+                    </div>
+                </div>
             </div>
         </section>
         
