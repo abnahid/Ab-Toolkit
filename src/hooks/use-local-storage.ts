@@ -30,14 +30,17 @@ function useLocalStorage<T>(key: string, initialValue: T): [T, (value: T | ((val
   };
   
   useEffect(() => {
-    try {
-        const item = window.localStorage.getItem(key);
-        if (item) {
-            setStoredValue(JSON.parse(item));
+    if (typeof window !== 'undefined') {
+        try {
+            const item = window.localStorage.getItem(key);
+            if (item) {
+                setStoredValue(JSON.parse(item));
+            }
+        } catch (error) {
+            console.log(error);
         }
-    } catch (error) {
-        console.log(error);
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
 
 

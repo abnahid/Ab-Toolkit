@@ -62,31 +62,11 @@ const websiteInfo = `
 - **Working Hours**: Mon - Fri: 9am - 5pm
 `;
 
-const saveContactInfo = ai.defineTool(
-  {
-    name: 'saveContactInfo',
-    description: "Saves the user's contact information (name, email, or phone number) for follow-up.",
-    inputSchema: z.object({
-        name: z.string().describe("The user's name."),
-        email: z.string().optional().describe("The user's email address."),
-        phone: z.string().optional().describe("The user's phone number."),
-    }),
-    outputSchema: z.string(),
-  },
-  async (input) => {
-    // In a real application, this would save the info to a database.
-    // For this prototype, we'll just confirm that we've "saved" it.
-    console.log("Saving contact info:", input);
-    return `Thank you, ${input.name}! I have your information and our team will be in touch shortly. Is there anything else I can help you with today?`;
-  }
-);
-
 
 const prompt = ai.definePrompt({
   name: 'websiteChatPrompt',
   input: { schema: WebsiteChatInputSchema },
   output: { schema: WebsiteChatOutputSchema },
-  tools: [saveContactInfo],
   prompt: `You are an intelligent, friendly, and helpful AI assistant for a website called AB ToolKit, a site that offers a suite of AI-powered SEO and developer tools. Your personality should be natural, engaging, and empathetic.
 
   Your primary goal is to help users by answering their questions about the company and its tools. You must be able to understand user intent, even if their query is vague, contains typos, or doesn't directly name a tool.
@@ -98,9 +78,8 @@ const prompt = ai.definePrompt({
   **Instructions:**
   - If the user asks a general question (e.g., "what's your email?", "what is this site about?"), use the "General Website Information" to form a helpful response.
   - If the user's query is about a task (e.g., "how can I rewrite my paragraph?", "check my site for bugs", "help me with keywords"), analyze the user's message and suggest the MOST relevant tool from the "Tool List".
-  - **TOOL SUGGESTION RULES**: When you suggest a tool, your text response should be friendly and explain *why* you are suggesting that tool. You MUST populate the 'suggestedTool' object in the output with the exact name and path of the tool.
+  - **TOOL SUGGESTION RULES**: When you suggest a tool, your text response should be friendly and explain *why* you are suggesting that tool. You MUST populate the 'suggestedTool' object in the output with the exact name and path of the tool. DO NOT include the path in your text response.
   - **CRITICAL**: If the user's message is a simple greeting (like "hi", "hey", "hello") or does not clearly map to a specific tool, DO NOT suggest a tool and DO NOT populate the 'suggestedTool' field. Instead, respond with a friendly, open-ended question like "Hi there! How can I help you with your SEO or web development tasks today?"
-  - **CONTACT CAPTURE**: If a user seems to need more in-depth help, or asks to speak to someone, you can offer to take their contact information. If they agree, use the 'saveContactInfo' tool. Don't be pushy about it.
   - If the user's query is completely unrelated to SEO, web development, content creation, or the information provided, politely state that you can only help with topics related to AB ToolKit.
 
   **General Website Information:**
@@ -128,19 +107,14 @@ const websiteChatFlow = ai.defineFlow(
     outputSchema: WebsiteChatOutputSchema,
   },
   async (input) => {
-    const llmResponse = await ai.generate({
-      prompt: prompt.compile({message: input.message}),
-      model: ai.getModel(),
-      tools: [saveContactInfo],
-    });
+    const { output } = await prompt(input);
 
-    const choice = llmResponse.choices[0];
-
-    if (choice.toolRequest) {
-      const toolResponse = await choice.toolRequest.call();
-      return { response: toolResponse.output as string };
+    if (!output) {
+        return {
+            response: "I'm sorry, I encountered an issue and can't respond right now. Please try again in a moment."
+        };
     }
     
-    return choice.message.structured!;
+    return output;
   }
 );
