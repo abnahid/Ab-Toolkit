@@ -25,6 +25,9 @@ export default function ContactPage() {
           <Link href="/blog" className="text-sm font-medium hover:underline underline-offset-4" prefetch={false}>
             Blog
           </Link>
+          <Link href="/pricing" className="text-sm font-medium hover:underline underline-offset-4" prefetch={false}>
+            Pricing
+          </Link>
           <Button asChild>
             <Link href="/dashboard">Go to Dashboard</Link>
           </Button>

@@ -1,4 +1,5 @@
 
+
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Bot, Zap, BarChart2 } from 'lucide-react';
@@ -25,6 +26,9 @@ export default function HomePage() {
           </Link>
           <Link href="/blog" className="text-sm font-medium hover:underline underline-offset-4" prefetch={false}>
             Blog
+          </Link>
+          <Link href="/pricing" className="text-sm font-medium hover:underline underline-offset-4" prefetch={false}>
+            Pricing
           </Link>
           <Button asChild>
             <Link href="/dashboard">Go to Dashboard</Link>
