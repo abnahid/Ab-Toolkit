@@ -15,36 +15,34 @@ export default function HomePage() {
     <div className="flex flex-col min-h-screen">
       <Header />
       <main className="flex-1">
-        <section className="w-full py-12 md:py-24 lg:py-32 xl:py-48 bg-background">
-          <div className="container px-4 md:px-6">
-            <div className="grid gap-6 lg:grid-cols-[1fr_400px] lg:gap-12 xl:grid-cols-[1fr_600px]">
-              <div className="flex flex-col justify-center space-y-4">
-                <div className="space-y-2">
-                  <h1 className="text-3xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none text-primary font-headline">
-                    The Ultimate AI-Powered SEO Suite: AB ToolKit
-                  </h1>
-                  <p className="max-w-[600px] text-muted-foreground md:text-xl">
-                    Elevate your digital strategy with a full suite of AI tools for content generation, keyword research, technical SEO, and more.
-                  </p>
-                </div>
-                <div className="flex flex-col gap-2 min-[400px]:flex-row">
-                  <Button asChild size="lg">
-                    <Link href="/dashboard">
-                      Explore All Tools
-                    </Link>
-                  </Button>
-                </div>
-              </div>
-              <img
-                src="https://placehold.co/600x600.png"
-                width="600"
-                height="600"
-                alt="Hero"
-                data-ai-hint="seo analytics dashboard"
-                className="mx-auto aspect-video overflow-hidden rounded-xl object-cover sm:w-full lg:order-last lg:aspect-square"
-              />
+        <section className="relative z-10 text-center py-16 sm:py-24 px-4 overflow-hidden">
+            <div className="absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 pointer-events-none">
+                <div className="w-[40rem] h-[40rem] bg-gradient-to-tr from-primary/20 to-transparent opacity-20 dark:opacity-10 rounded-full blur-3xl" />
             </div>
-          </div>
+            <div className="absolute bottom-0 right-0 translate-x-1/2 translate-y-1/2 pointer-events-none">
+                <div className="w-[40rem] h-[40rem] bg-gradient-to-bl from-primary/20 to-transparent opacity-20 dark:opacity-10 rounded-full blur-3xl" />
+            </div>
+
+            <div className="max-w-4xl mx-auto relative z-20">
+              <span className="inline-block px-4 py-1.5 text-xs font-semibold tracking-wider text-primary uppercase bg-primary/10 rounded-full">
+                AB ToolKit
+              </span>
+              <h1 className="mt-6 text-4xl sm:text-5xl lg:text-7xl font-bold tracking-tight leading-tight">
+                You&apos;ve never seen SEO tools this{" "}
+                <span className="text-primary">fast before</span>
+              </h1>
+              <p className="mt-6 max-w-2xl mx-auto text-lg text-muted-foreground">
+                Gain a competitive edge using our expert AI tools and insights to efficiently manage your SEO and enhance your online presence.
+              </p>
+              <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <Button size="lg" asChild>
+                  <Link href="/dashboard">Get started - for free</Link>
+                </Button>
+                <Button size="lg" variant="secondary" asChild>
+                  <Link href="/about">Discover AB ToolKit</Link>
+                </Button>
+              </div>
+            </div>
         </section>
         
         <section className="w-full py-12 md:py-24 lg:py-32 bg-muted">
