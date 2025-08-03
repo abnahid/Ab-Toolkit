@@ -3,13 +3,13 @@
 
 import React, { useState, useTransition } from "react";
 import { generateContentOutline } from "@/ai/flows/generate-content-outline";
-import type { GenerateContentOutlineOutput } from "@/ai/flows/generate-content-outline";
+import type { GenerateContentOutlineOutput } from "@/ai/schemas/generate-content-outline-schemas";
 import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
-import { LoaderCircle, Wand2, Copy, ListTree, Edit } from "lucide-react";
+import { LoaderCircle, Wand2, Copy, ListTree, Edit, Download } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 export default function ContentOutlineGeneratorPage() {
@@ -45,11 +45,16 @@ export default function ContentOutlineGeneratorPage() {
     });
   };
 
-  const handleCopy = (textToCopy: string) => {
-    navigator.clipboard.writeText(textToCopy).then(() => {
+  const fullOutlineText = generatedResult?.outline.map(section => {
+    return `${section.title}\n${section.subheadings.map(sub => `  - ${sub}`).join('\n')}`;
+  }).join('\n\n');
+
+  const handleCopy = () => {
+    if (!fullOutlineText) return;
+    navigator.clipboard.writeText(fullOutlineText).then(() => {
       toast({
         title: "Copied to Clipboard",
-        description: `The outline has been copied.`
+        description: `The full outline has been copied.`
       })
     }).catch(err => {
        toast({
@@ -59,10 +64,18 @@ export default function ContentOutlineGeneratorPage() {
       })
     })
   }
-  
-  const fullOutlineText = generatedResult?.outline.map(section => {
-    return `${section.title}\n${section.subheadings.map(sub => `  - ${sub}`).join('\n')}`;
-  }).join('\n\n');
+
+  const handleDownload = () => {
+    if (!fullOutlineText) return;
+    const blob = new Blob([fullOutlineText], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `${topic.replace(/ /g, "_")}_outline.txt`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  }
 
 
   return (
@@ -123,9 +136,12 @@ export default function ContentOutlineGeneratorPage() {
             
             {generatedResult && (
                 <div className="animate-in fade-in-50 space-y-4">
-                    <div className="flex justify-end">
-                         <Button variant="ghost" onClick={() => handleCopy(fullOutlineText || '')} disabled={!fullOutlineText}>
+                    <div className="flex justify-end gap-2">
+                         <Button variant="outline" onClick={handleCopy} disabled={!fullOutlineText}>
                             <Copy className="mr-2"/> Copy Full Outline
+                        </Button>
+                         <Button variant="outline" onClick={handleDownload} disabled={!fullOutlineText}>
+                            <Download className="mr-2"/> Download Outline
                         </Button>
                     </div>
                     <Accordion type="multiple" defaultValue={generatedResult.outline.map((_, i) => `item-${i}`)} className="w-full space-y-2">
