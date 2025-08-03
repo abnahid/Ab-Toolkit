@@ -2,7 +2,7 @@
 
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
-import { Bot, Zap, BarChart2, Briefcase, DraftingCompass, Building, Search, Twitter, Linkedin, Facebook, Instagram, MousePointerClick, Target, LineChart } from 'lucide-react';
+import { Bot, Zap, BarChart2, Briefcase, DraftingCompass, Building, Search, Twitter, Linkedin, Facebook, Instagram, MousePointerClick, Target, LineChart, FileCode, FileText, Clock, Globe, Lightbulb, Puzzle } from 'lucide-react';
 import Link from 'next/link';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
@@ -73,46 +73,68 @@ export default function HomePage() {
             </div>
         </section>
 
-        <section className="w-full py-12 md:py-24 lg:py-32 bg-muted">
-          <div className="container px-4 md:px-6">
-            <div className="flex flex-col items-center justify-center space-y-4 text-center">
-              <div className="space-y-2">
-                <div className="inline-block rounded-lg bg-secondary px-3 py-1 text-sm">Our Features</div>
-                <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">A Suite of Powerful SEO Tools</h2>
-                <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                  Leverage the power of AI to streamline your SEO workflow, conduct in-depth research, and create content that ranks.
-                </p>
-              </div>
-            </div>
-            <div className="mx-auto grid max-w-5xl items-start gap-8 sm:grid-cols-2 md:gap-12 lg:grid-cols-3 lg:gap-16 mt-12">
-              <div className="grid gap-1">
-                <div className="flex items-center gap-2">
-                    <Bot className="w-6 h-6 text-primary" />
-                    <h3 className="text-lg font-bold">Content Generation</h3>
+        <section className="container mx-auto px-4 space-y-6 bg-slate-50 dark:bg-slate-900/20 py-8 md:py-12 lg:py-20 rounded-lg">
+          <div className="mx-auto flex max-w-[58rem] flex-col items-center space-y-4 text-center">
+            <h2 className="font-bold text-3xl leading-[1.1] sm:text-3xl md:text-6xl">Features</h2>
+            <p className="max-w-[85%] leading-normal text-muted-foreground sm:text-lg sm:leading-7">
+              Our toolkit is packed with features to help you analyze, optimize, and create content that performs. Personalize your workflow and gain an edge with AI-powered insights.
+            </p>
+          </div>
+          <div className="mx-auto grid justify-center gap-4 sm:grid-cols-2 md:max-w-[64rem] md:grid-cols-3">
+            <Card className="select-none hover:shadow-lg transition-shadow">
+              <CardContent className="flex h-[180px] flex-col justify-between rounded-md p-6">
+                <Bot className="h-12 w-12" />
+                <div className="space-y-2">
+                  <h3 className="font-bold">AI Content Generation</h3>
+                  <p className="text-sm text-muted-foreground">Generate blog posts, meta descriptions, and more with our powerful AI.</p>
                 </div>
-                <p className="text-sm text-muted-foreground">
-                  Create high-quality, SEO-optimized blog posts, titles, and meta descriptions in minutes.
-                </p>
-              </div>
-              <div className="grid gap-1">
-                <div className="flex items-center gap-2">
-                    <Zap className="w-6 h-6 text-primary" />
-                    <h3 className="text-lg font-bold">Technical SEO</h3>
+              </CardContent>
+            </Card>
+            <Card className="select-none hover:shadow-lg transition-shadow">
+              <CardContent className="flex h-[180px] flex-col justify-between rounded-md p-6">
+                <Zap className="h-12 w-12" />
+                <div className="space-y-2">
+                  <h3 className="font-bold">Technical SEO</h3>
+                  <p className="text-sm text-muted-foreground">Create sitemaps, check for broken links, and analyze technical issues.</p>
                 </div>
-                 <p className="text-sm text-muted-foreground">
-                  Generate sitemaps, robots.txt files, and perform other technical checks.
-                </p>
-              </div>
-              <div className="grid gap-1">
-                 <div className="flex items-center gap-2">
-                    <BarChart2 className="w-6 h-6 text-primary" />
-                    <h3 className="text-lg font-bold">AI Keyword Research</h3>
+              </CardContent>
+            </Card>
+            <Card className="select-none hover:shadow-lg transition-shadow">
+              <CardContent className="flex h-[180px] flex-col justify-between rounded-md p-6">
+                <BarChart2 className="h-12 w-12" />
+                <div className="space-y-2">
+                  <h3 className="font-bold">Keyword Research</h3>
+                  <p className="text-sm text-muted-foreground">Discover new keywords, analyze difficulty, and cluster them by topic.</p>
                 </div>
-                <p className="text-sm text-muted-foreground">
-                  Discover high-potential keywords and analyze their difficulty to inform your content strategy.
-                </p>
-              </div>
-            </div>
+              </CardContent>
+            </Card>
+            <Card className="select-none hover:shadow-lg transition-shadow">
+              <CardContent className="flex h-[180px] flex-col justify-between rounded-md p-6">
+                <DraftingCompass className="h-12 w-12" />
+                <div className="space-y-2">
+                  <h3 className="font-bold">Developer Tools</h3>
+                  <p className="text-sm text-muted-foreground">Generate structured data, code snippets, and optimize images for the web.</p>
+                </div>
+              </CardContent>
+            </Card>
+            <Card className="select-none hover:shadow-lg transition-shadow">
+              <CardContent className="flex h-[180px] flex-col justify-between rounded-md p-6">
+                <FileText className="h-12 w-12" />
+                <div className="space-y-2">
+                  <h3 className="font-bold">On-Page Analysis</h3>
+                  <p className="text-sm text-muted-foreground">Get a mini SEO audit for any URL, checking titles, headers, and more.</p>
+                </div>
+              </CardContent>
+            </Card>
+            <Card className="select-none hover:shadow-lg transition-shadow">
+              <CardContent className="flex h-[180px] flex-col justify-between rounded-md p-6">
+                <Globe className="h-12 w-12" />
+                <div className="space-y-2">
+                  <h3 className="font-bold">Domain Authority</h3>
+                  <p className="text-sm text-muted-foreground">Check the Domain and Page Authority of any website to gauge its strength.</p>
+                </div>
+              </CardContent>
+            </Card>
           </div>
         </section>
 
