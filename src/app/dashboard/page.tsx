@@ -3,7 +3,7 @@
 'use client';
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Bot, FileCode, FileText, BarChart2, CheckSquare, Globe, Clock, Lightbulb, SearchCheck, Puzzle, Milestone, Link2, Repeat, ShieldCheck, DraftingCompass, Code, Image, Server, Rss, HelpCircle, Palette, Monitor, FileJson, Binary, Minimize, Regex, Bell, Shield, BookUser, Search, ToyBrick, Ratio, Paintbrush, ShoppingBag, Group, Link as LinkIcon, Edit, BookOpen } from 'lucide-react';
+import { Bot, FileCode, FileText, BarChart2, CheckSquare, Globe, Clock, Lightbulb, SearchCheck, Puzzle, Milestone, Link2, Repeat, ShieldCheck, DraftingCompass, Code, Image, Server, Rss, HelpCircle, Palette, Monitor, FileJson, Binary, Minimize, Regex, Bell, Shield, BookUser, Search, ToyBrick, Ratio, Paintbrush, ShoppingBag, Group, Link as LinkIcon, Edit, BookOpen, Crown } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 
@@ -57,6 +57,13 @@ const toolCategories = [
                 href: '/dashboard/keyword-research',
                 wip: false,
                 recommended: true,
+            },
+            { 
+                icon: <Crown className="w-8 h-8 text-primary" />,
+                title: 'Keyword Rank Checker',
+                description: 'Check SERP position for a keyword in Google, Yahoo & Bing.',
+                href: '/dashboard/keyword-rank-checker',
+                wip: false,
             },
             { 
                 icon: <Globe className="w-8 h-8 text-primary" />,
