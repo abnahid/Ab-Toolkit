@@ -130,7 +130,7 @@ export default function HomePage() {
               </div>
             </div>
             <div className="mx-auto grid max-w-5xl items-start gap-8 sm:grid-cols-2">
-                <TweetCard id="1588663342157553664" />
+                <TweetCard id="1668408059125702661" />
                 <TweetCard id="1549792430999265281" />
             </div>
           </div>
