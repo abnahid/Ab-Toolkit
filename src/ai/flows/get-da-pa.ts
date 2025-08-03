@@ -58,11 +58,11 @@ export async function getDaPa(input: GetDaPaInput): Promise<GetDaPaOutput> {
 
     const response = await axios.request(options);
 
-    if (response.data && response.data.da !== undefined) {
+    if (response.data && response.data.domain_authority !== undefined) {
       return {
         url: input.url,
-        domainAuthority: response.data.da,
-        pageAuthority: response.data.pa,
+        domainAuthority: response.data.domain_authority,
+        pageAuthority: response.data.page_authority,
         spamScore: response.data.spam_score,
       };
     } else {
