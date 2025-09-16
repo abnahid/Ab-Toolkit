@@ -225,8 +225,8 @@ const toolCategories = [
                 icon: <UserSquare2 className="w-8 h-8 text-primary" />,
                 title: 'AI Headshots',
                 description: 'Professional portraits.',
-                href: '#',
-                wip: true,
+                href: '/dashboard/ai-headshots',
+                wip: false,
             },
             { 
                 icon: <Shirt className="w-8 h-8 text-primary" />,
