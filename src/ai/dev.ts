@@ -33,5 +33,6 @@ import '@/ai/flows/website-chat';
 import '@/ai/flows/generate-linkedin-comment';
 import '@/ai/flows/generative-fill-flow';
 import '@/ai/flows/generate-headshot';
+import '@/ai/flows/generate-thumbnail';
 
 

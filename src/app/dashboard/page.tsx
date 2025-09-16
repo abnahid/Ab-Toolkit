@@ -204,8 +204,8 @@ const toolCategories = [
                 icon: <RectangleEllipsis className="w-8 h-8 text-primary" />,
                 title: 'Thumbnail Maker',
                 description: 'For viral videos.',
-                href: '#',
-                wip: true,
+                href: '/dashboard/thumbnail-maker',
+                wip: false,
             },
             { 
                 icon: <Camera className="w-8 h-8 text-primary" />,
