@@ -74,7 +74,7 @@ export default function GenerativeFillPage() {
         const link = document.createElement('a');
         link.href = generatedImage.generatedImageDataUri;
         const nameParts = originalImage!.name.split('.');
-        const extension = generatedImage.generatedImageDataUri.split(';')[0].split('/')[1];
+        const extension = generatedImage.generatedImageDataUri.split(';')[0].split('/')[1] || 'png';
         nameParts.pop(); // remove original extension
         link.download = `${nameParts.join('.')}_edited.${extension}`;
         document.body.appendChild(link);
@@ -170,7 +170,7 @@ export default function GenerativeFillPage() {
                             </CardContent>
                             <CardFooter>
                                 <Button onClick={handleDownload} className="w-full">
-                                    <Download />
+                                    <Download className="mr-2" />
                                     Download Generated Image
                                 </Button>
                             </CardFooter>
