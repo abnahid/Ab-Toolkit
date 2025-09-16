@@ -190,8 +190,8 @@ const toolCategories = [
                 icon: <Sparkles className="w-8 h-8 text-primary" />,
                 title: 'Generative Fill',
                 description: 'Erase or add to images.',
-                href: '#',
-                wip: true,
+                href: '/dashboard/generative-fill',
+                wip: false,
             },
             { 
                 icon: <AudioWaveform className="w-8 h-8 text-primary" />,
