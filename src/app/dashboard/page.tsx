@@ -3,7 +3,7 @@
 'use client';
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Bot, FileCode, FileText, BarChart2, CheckSquare, Globe, Clock, Lightbulb, SearchCheck, Puzzle, Milestone, Link2, Repeat, ShieldCheck, DraftingCompass, Code, Image, Server, Rss, HelpCircle, Palette, Monitor, FileJson, Binary, Minimize, Regex, Bell, Shield, BookUser, Search, ToyBrick, Ratio, Paintbrush, ShoppingBag, Group, Link as LinkIcon, Edit, BookOpen, Crown, Linkedin } from 'lucide-react';
+import { Bot, FileCode, FileText, BarChart2, CheckSquare, Globe, Clock, Lightbulb, SearchCheck, Puzzle, Milestone, Link2, Repeat, ShieldCheck, DraftingCompass, Code, Image, Server, Rss, HelpCircle, Palette, Monitor, FileJson, Binary, Minimize, Regex, Bell, Shield, BookUser, Search, ToyBrick, Ratio, Paintbrush, ShoppingBag, Group, Link as LinkIcon, Edit, BookOpen, Crown, Linkedin, Clapperboard, Sparkles, AudioWaveform, RectangleEllipsis, Camera, UserSquare2, Shirt } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 
@@ -179,6 +179,68 @@ const toolCategories = [
                 description: 'Calculate Flesch-Kincaid reading score for your content.',
                 href: '/dashboard/readability-checker',
                 wip: false,
+            },
+        ]
+    },
+    {
+        name: 'AI Image & Video Tools',
+        icon: <Clapperboard className="w-8 h-8 text-primary" />,
+        tools: [
+            { 
+                icon: <Sparkles className="w-8 h-8 text-primary" />,
+                title: 'Generative Fill',
+                description: 'Erase or add to images.',
+                href: '#',
+                wip: true,
+            },
+            { 
+                icon: <AudioWaveform className="w-8 h-8 text-primary" />,
+                title: 'Bangla TTS',
+                description: 'Natural-sounding voices.',
+                href: '#',
+                wip: true,
+            },
+            { 
+                icon: <RectangleEllipsis className="w-8 h-8 text-primary" />,
+                title: 'Thumbnail Maker',
+                description: 'For viral videos.',
+                href: '#',
+                wip: true,
+            },
+            { 
+                icon: <Camera className="w-8 h-8 text-primary" />,
+                title: 'Product Photos',
+                description: 'E-commerce images.',
+                href: '#',
+                wip: true,
+            },
+            { 
+                icon: <Image className="w-8 h-8 text-primary" />,
+                title: 'AI Image Gen',
+                description: 'From text prompts.',
+                href: '#',
+                wip: true,
+            },
+            { 
+                icon: <UserSquare2 className="w-8 h-8 text-primary" />,
+                title: 'AI Headshots',
+                description: 'Professional portraits.',
+                href: '#',
+                wip: true,
+            },
+            { 
+                icon: <Shirt className="w-8 h-8 text-primary" />,
+                title: 'AI Clothes Changer',
+                description: 'Virtual try-on.',
+                href: '#',
+                wip: true,
+            },
+            { 
+                icon: <Bot className="w-8 h-8 text-primary" />,
+                title: 'AI Clone',
+                description: 'Create digital actors.',
+                href: '#',
+                wip: true,
             },
         ]
     },
@@ -386,3 +448,5 @@ export default function DashboardPage() {
     </div>
   );
 }
+
+    
