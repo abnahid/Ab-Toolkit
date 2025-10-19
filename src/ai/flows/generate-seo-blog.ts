@@ -1,3 +1,4 @@
+
 'use server';
 
 /**
@@ -40,6 +41,7 @@ const prompt = ai.definePrompt({
   name: 'generateSeoBlogPostPrompt',
   input: {schema: GenerateSeoBlogInputSchema},
   output: {schema: GenerateSeoBlogOutputSchema},
+  model: 'gemini-1.5-flash-latest',
   prompt: `You are an expert SEO content strategist and copywriter. Your task is to generate a comprehensive, high-quality blog post based on the provided inputs.
 
   **Instructions:**

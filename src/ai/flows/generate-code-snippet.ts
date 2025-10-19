@@ -34,6 +34,7 @@ const prompt = ai.definePrompt({
   name: 'generateCodeSnippetPrompt',
   input: {schema: GenerateCodeSnippetInputSchema},
   output: {schema: GenerateCodeSnippetOutputSchema},
+  model: 'gemini-1.5-flash-latest',
   prompt: `You are an expert web developer specializing in React, Next.js, Tailwind CSS, and shadcn/ui components. Your task is to generate a single, self-contained React component file based on the user's prompt.
 
   **User Prompt:**
