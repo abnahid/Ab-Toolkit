@@ -69,6 +69,7 @@ const optimizeImageFlow = ai.defineFlow(
   async (input) => {
     try {
         const { media, usage } = await ai.generate({
+            model: 'googleai/gemini-2.5-flash-image-preview',
              prompt: `
                 You are an expert image processing engine.
                 Your task is to take the provided image, convert it to the specified format, and apply the given quality setting.
