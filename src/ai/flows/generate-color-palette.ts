@@ -39,7 +39,7 @@ const prompt = ai.definePrompt({
   name: 'generateColorPalettePrompt',
   input: {schema: GenerateColorPaletteInputSchema},
   output: {schema: GenerateColorPaletteOutputSchema},
-  model: 'gemini-pro',
+  model: 'gemini-1.5-flash-latest',
   prompt: `You are an expert color theorist and designer. Your task is to generate a beautiful and harmonious color palette of exactly 5 colors based on the user's prompt.
 
   **User Prompt:**

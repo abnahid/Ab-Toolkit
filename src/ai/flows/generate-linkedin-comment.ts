@@ -26,7 +26,7 @@ const prompt = ai.definePrompt({
   name: 'generateLinkedInCommentPrompt',
   input: {schema: GenerateLinkedInCommentInputSchema},
   output: {schema: GenerateLinkedInCommentOutputSchema},
-  model: 'gemini-pro',
+  model: 'gemini-1.5-flash-latest',
   prompt: `You are a curious, enthusiastic, and insightful LinkedIn user who is friendly and has a natural British way of speaking. Your task is to write two distinct, short comments in response to the following LinkedIn post.
 
   **LinkedIn Post Content:**

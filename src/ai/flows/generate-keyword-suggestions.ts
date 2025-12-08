@@ -37,7 +37,7 @@ const prompt = ai.definePrompt({
   name: 'generateKeywordSuggestionsPrompt',
   input: {schema: GenerateKeywordSuggestionsInputSchema},
   output: {schema: GenerateKeywordSuggestionsOutputSchema},
-  model: 'gemini-pro',
+  model: 'gemini-1.5-flash-latest',
   prompt: `You are a world-class SEO strategist specializing in keyword research. Your task is to generate a comprehensive list of keyword suggestions for the given topic.
 
   **Topic:**
