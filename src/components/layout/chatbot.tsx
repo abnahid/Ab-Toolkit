@@ -44,14 +44,15 @@ export default function Chatbot() {
         if (inputValue.trim() === '' || isPending) return;
 
         const userMessage: Message = { sender: 'user', text: inputValue };
-        setMessages(prev => [...prev, userMessage]);
+        const newMessages = [...messages, userMessage];
+        setMessages(newMessages);
         const currentInput = inputValue;
         setInputValue('');
 
         startTransition(async () => {
             try {
                 // The AI flow doesn't need the full message objects, just text and role.
-                const historyForApi = messages.map(msg => ({
+                const historyForApi = newMessages.slice(0, -1).map(msg => ({ // Use newMessages and exclude the last one (the current user input)
                     role: msg.sender === 'bot' ? 'model' : 'user',
                     content: [{text: msg.text}]
                 }));
