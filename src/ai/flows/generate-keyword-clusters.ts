@@ -12,6 +12,7 @@
  */
 
 import {ai} from '@/ai/genkit';
+import { googleAI } from '@genkit-ai/googleai';
 import {z} from 'genkit';
 
 const GenerateKeywordClustersInputSchema = z.object({
@@ -33,6 +34,7 @@ const prompt = ai.definePrompt({
   name: 'generateKeywordClustersPrompt',
   input: {schema: GenerateKeywordClustersInputSchema},
   output: {schema: GenerateKeywordClustersOutputSchema},
+  model: googleAI.model('gemini-1.5-flash'),
   prompt: `You are an expert SEO strategist specializing in keyword clustering. Your task is to group the provided list of keywords into thematic clusters based on semantic relevance and user search intent.
 
   **Keywords List:**

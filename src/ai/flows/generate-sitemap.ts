@@ -12,6 +12,7 @@
  */
 
 import {ai} from '@/ai/genkit';
+import { googleAI } from '@genkit-ai/googleai';
 import {z} from 'genkit';
 
 const SitemapUrlSchema = z.object({
@@ -42,6 +43,7 @@ const prompt = ai.definePrompt({
     urls: z.string().describe('The stringified JSON of the URLs to include in the sitemap.'),
   })},
   output: {schema: GenerateSitemapOutputSchema},
+  model: googleAI.model('gemini-1.5-flash'),
   prompt: `You are an expert in technical SEO. Your task is to generate a valid XML sitemap based on the provided list of URLs and their metadata.
 
   **Instructions:**

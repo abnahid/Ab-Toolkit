@@ -12,6 +12,7 @@
  */
 
 import {ai} from '@/ai/genkit';
+import { googleAI } from '@genkit-ai/googleai';
 import {z} from 'genkit';
 
 const GenerateSeoBlogInputSchema = z.object({
@@ -40,6 +41,7 @@ const prompt = ai.definePrompt({
   name: 'generateSeoBlogPostPrompt',
   input: {schema: GenerateSeoBlogInputSchema},
   output: {schema: GenerateSeoBlogOutputSchema},
+  model: googleAI.model('gemini-1.5-flash'),
   prompt: `You are an expert SEO content strategist and copywriter. Your task is to generate a comprehensive, high-quality blog post based on the provided inputs.
 
   **Instructions:**

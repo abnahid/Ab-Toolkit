@@ -12,6 +12,7 @@
  */
 
 import {ai} from '@/ai/genkit';
+import { googleAI } from '@genkit-ai/googleai';
 import {
     GenerateContentOutlineInputSchema,
     GenerateContentOutlineOutputSchema,
@@ -28,6 +29,7 @@ const prompt = ai.definePrompt({
   name: 'generateContentOutlinePrompt',
   input: {schema: GenerateContentOutlineInputSchema},
   output: {schema: GenerateContentOutlineOutputSchema},
+  model: googleAI.model('gemini-1.5-flash'),
   prompt: `You are an expert content strategist and editor. Your task is to create a well-structured and comprehensive outline for an article or blog post based on the given topic.
 
   **Topic:**

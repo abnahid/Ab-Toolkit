@@ -12,6 +12,7 @@
  */
 
 import {ai} from '@/ai/genkit';
+import { googleAI } from '@genkit-ai/googleai';
 import {z} from 'genkit';
 
 const GenerateCodeSnippetInputSchema = z.object({
@@ -33,6 +34,7 @@ const prompt = ai.definePrompt({
   name: 'generateCodeSnippetPrompt',
   input: {schema: GenerateCodeSnippetInputSchema},
   output: {schema: GenerateCodeSnippetOutputSchema},
+  model: googleAI.model('gemini-1.5-flash'),
   prompt: `You are an expert web developer specializing in React, Next.js, Tailwind CSS, and shadcn/ui components. Your task is to generate a single, self-contained React component file based on the user's prompt.
 
   **User Prompt:**

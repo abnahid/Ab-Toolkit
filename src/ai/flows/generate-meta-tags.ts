@@ -11,6 +11,7 @@
  */
 
 import {ai} from '@/ai/genkit';
+import { googleAI } from '@genkit-ai/googleai';
 import {z} from 'genkit';
 
 const GenerateMetaTagsInputSchema = z.object({
@@ -34,6 +35,7 @@ const prompt = ai.definePrompt({
   name: 'generateMetaTagsPrompt',
   input: {schema: GenerateMetaTagsInputSchema},
   output: {schema: GenerateMetaTagsOutputSchema},
+  model: googleAI.model('gemini-1.5-flash'),
   prompt: `You are a technical SEO expert specializing in meta tag optimization. Your task is to generate a set of SEO-friendly meta tags for the given topic.
 
   **Topic/URL:**

@@ -6,12 +6,13 @@
  * This flow takes a core topic and generates a list of semantically related
  * keywords that help search engines understand the context of the content.
  *
- * - generateLsiKeywords - The main function to generate LSI keywords.
+ ' * - generateLsiKeywords - The main function to generate LSI keywords.
  * - GenerateLsiKeywordsInput - The input type for the flow.
  * - GenerateLsiKeywordsOutput - The return type for the flow.
  */
 
 import {ai} from '@/ai/genkit';
+import { googleAI } from '@genkit-ai/googleai';
 import {z} from 'genkit';
 
 const GenerateLsiKeywordsInputSchema = z.object({
@@ -33,6 +34,7 @@ const prompt = ai.definePrompt({
   name: 'generateLsiKeywordsPrompt',
   input: {schema: GenerateLsiKeywordsInputSchema},
   output: {schema: GenerateLsiKeywordsOutputSchema},
+  model: googleAI.model('gemini-1.5-flash'),
   prompt: `You are an SEO expert specializing in content strategy and Latent Semantic Indexing (LSI). Your task is to generate a list of LSI keywords for a given topic.
 
   LSI keywords are not just synonyms; they are terms and phrases that are semantically and contextually related to the main topic. For example, for the topic "apple," LSI keywords might include "iPhone," "pie," "tree," "cider," "Mac," and "healthy."

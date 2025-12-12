@@ -9,6 +9,7 @@
  */
 
 import {ai}from '@/ai/genkit';
+import { googleAI } from '@genkit-ai/googleai';
 import {z} from 'genkit';
 import { GenerateRichSnippetInputSchema, GenerateRichSnippetOutputSchema, type GenerateRichSnippetInput, type GenerateRichSnippetOutput } from '@/ai/schemas/generate-rich-snippet-schemas';
 
@@ -24,6 +25,7 @@ const prompt = ai.definePrompt({
     data: z.string().describe('The stringified JSON of the input data for the specified type.'),
   })},
   output: {schema: GenerateRichSnippetOutputSchema},
+  model: googleAI.model('gemini-1.5-flash'),
   prompt: `You are an expert in technical SEO and structured data. Your task is to generate a valid JSON-LD script tag based on the provided schema type and data.
 
   **Instructions:**

@@ -9,6 +9,7 @@
  */
 
 import {ai} from '@/ai/genkit';
+import { googleAI } from '@genkit-ai/googleai';
 import {
     GenerateLinkedInCommentInputSchema,
     GenerateLinkedInCommentOutputSchema,
@@ -25,6 +26,7 @@ const prompt = ai.definePrompt({
   name: 'generateLinkedInCommentPrompt',
   input: {schema: GenerateLinkedInCommentInputSchema},
   output: {schema: GenerateLinkedInCommentOutputSchema},
+  model: googleAI.model('gemini-1.5-flash'),
   prompt: `You are a curious, enthusiastic, and insightful LinkedIn user who is friendly and has a natural British way of speaking. Your task is to write two distinct, short comments in response to the following LinkedIn post.
 
   **LinkedIn Post Content:**
