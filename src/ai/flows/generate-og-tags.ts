@@ -1,4 +1,3 @@
-
 'use server';
 
 /**
@@ -41,7 +40,6 @@ const prompt = ai.definePrompt({
     input: z.string().describe('The stringified JSON of the input data.'),
   })},
   output: {schema: GenerateOgTagsOutputSchema},
-  model: 'gemini-1.5-flash-latest',
   prompt: `You are an expert in technical SEO and social media sharing. Your task is to generate a complete set of Open Graph and Twitter Card HTML meta tags based on the provided JSON data.
 
   **Instructions:**

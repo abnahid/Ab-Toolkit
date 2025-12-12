@@ -1,4 +1,3 @@
-
 'use server';
 
 /**
@@ -46,7 +45,6 @@ const prompt = ai.definePrompt({
   name: 'generateKeywordResearchPrompt',
   input: {schema: GenerateKeywordResearchInputSchema},
   output: {schema: GenerateKeywordResearchOutputSchema},
-  model: 'gemini-1.5-flash-latest',
   prompt: `You are an expert SEO analyst with deep knowledge of keyword research and search intent. Your task is to provide a comprehensive analysis of the given keyword.
 
   **Keyword to Analyze:**

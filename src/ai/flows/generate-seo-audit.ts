@@ -1,4 +1,3 @@
-
 'use server';
 /**
  * @fileOverview A flow to perform a basic on-page SEO audit.
@@ -51,7 +50,6 @@ const prompt = ai.definePrompt({
     name: 'seoAuditPrompt',
     input: { schema: z.object({ htmlContent: z.string(), url: z.string().url() }) },
     output: { schema: GenerateSeoAuditOutputSchema },
-    model: 'gemini-1.5-flash-latest',
     prompt: `You are a world-class SEO expert. Your task is to perform a mini on-page SEO audit based on the provided HTML content.
 
     **Instructions:**

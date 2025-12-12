@@ -1,4 +1,3 @@
-
 'use server';
 
 /**
@@ -35,7 +34,6 @@ const prompt = ai.definePrompt({
   name: 'generateMetaTagsPrompt',
   input: {schema: GenerateMetaTagsInputSchema},
   output: {schema: GenerateMetaTagsOutputSchema},
-  model: 'gemini-1.5-flash-latest',
   prompt: `You are a technical SEO expert specializing in meta tag optimization. Your task is to generate a set of SEO-friendly meta tags for the given topic.
 
   **Topic/URL:**

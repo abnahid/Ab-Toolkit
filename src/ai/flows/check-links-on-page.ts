@@ -1,4 +1,3 @@
-
 'use server';
 /**
  * @fileOverview A flow to check for broken links on a single web page.
@@ -92,7 +91,6 @@ const prompt = ai.definePrompt({
     name: 'linkExtractorPrompt',
     input: { schema: z.object({ htmlContent: z.string(), baseUrl: z.string().url() }) },
     output: { schema: z.object({ links: z.array(z.string().url()) }) },
-    model: 'gemini-1.5-flash-latest',
     prompt: `You are an expert at parsing HTML. Your task is to extract all unique hyperlink URLs (href attributes from <a> tags) from the provided HTML content.
 
     **Instructions:**

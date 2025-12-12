@@ -1,4 +1,3 @@
-
 'use server';
 
 /**
@@ -44,7 +43,6 @@ const prompt = ai.definePrompt({
     sitemapUrl: z.string().optional().describe('The full URL of the sitemap.'),
   })},
   output: {schema: GenerateRobotsTxtOutputSchema},
-  model: 'gemini-1.5-flash-latest',
   prompt: `You are a technical SEO expert. Your task is to generate a valid robots.txt file based on the provided rules.
 
   **Instructions:**
