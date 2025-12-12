@@ -51,7 +51,6 @@ const prompt = ai.definePrompt({
     name: 'accessibilityCheckPrompt',
     input: { schema: z.object({ htmlContent: z.string() }) },
     output: { schema: CheckAccessibilityOutputSchema },
-    model: googleAI.model('gemini-1.5-flash'),
     prompt: `You are an expert in web accessibility (WCAG). Your task is to analyze the provided HTML content and identify accessibility issues.
 
     **Instructions:**
@@ -97,7 +96,14 @@ const checkAccessibilityFlow = ai.defineFlow(
     }
 
     // 2. Use the LLM to find accessibility issues.
-    const { output } = await prompt({ htmlContent: html });
+    const { output } = await ai.generate({
+      prompt: prompt.template,
+      input: { htmlContent: html },
+      model: googleAI.model('gemini-1.5-flash'),
+      output: {
+        schema: prompt.output.schema,
+      },
+    });
     if (!output) {
         return {
             scannedUrl: url,

@@ -44,7 +44,6 @@ const prompt = ai.definePrompt({
     sitemapUrl: z.string().optional().describe('The full URL of the sitemap.'),
   })},
   output: {schema: GenerateRobotsTxtOutputSchema},
-  model: googleAI.model('gemini-1.5-flash'),
   prompt: `You are a technical SEO expert. Your task is to generate a valid robots.txt file based on the provided rules.
 
   **Instructions:**
@@ -72,9 +71,16 @@ const generateRobotsTxtFlow = ai.defineFlow(
     outputSchema: GenerateRobotsTxtOutputSchema,
   },
   async input => {
-    const {output} = await prompt({
-        rules: JSON.stringify(input.rules),
-        sitemapUrl: input.sitemapUrl,
+    const {output} = await ai.generate({
+        prompt: prompt.template,
+        input: {
+            rules: JSON.stringify(input.rules),
+            sitemapUrl: input.sitemapUrl,
+        },
+        model: googleAI.model('gemini-1.5-flash'),
+        output: {
+            schema: prompt.output.schema,
+        },
     });
     return output!;
   }

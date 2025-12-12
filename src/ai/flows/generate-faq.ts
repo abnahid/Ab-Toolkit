@@ -39,7 +39,6 @@ const prompt = ai.definePrompt({
   name: 'generateFaqPrompt',
   input: {schema: GenerateFaqInputSchema},
   output: {schema: GenerateFaqOutputSchema},
-  model: googleAI.model('gemini-1.5-flash'),
   prompt: `You are a helpful content strategist who specializes in creating clear and concise Frequently Asked Questions (FAQs). Your task is to generate a list of 8 relevant FAQs based on the provided topic.
 
   **Topic:**
@@ -62,7 +61,14 @@ const generateFaqFlow = ai.defineFlow(
     outputSchema: GenerateFaqOutputSchema,
   },
   async input => {
-    const {output} = await prompt(input);
+    const {output} = await ai.generate({
+      prompt: prompt.template,
+      input,
+      model: googleAI.model('gemini-1.5-flash'),
+      output: {
+        schema: prompt.output.schema,
+      },
+    });
     return output!;
   }
 );

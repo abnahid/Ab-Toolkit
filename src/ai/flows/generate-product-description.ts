@@ -37,7 +37,6 @@ const prompt = ai.definePrompt({
   name: 'generateProductDescriptionPrompt',
   input: {schema: GenerateProductDescriptionInputSchema},
   output: {schema: GenerateProductDescriptionOutputSchema},
-  model: googleAI.model('gemini-1.5-flash'),
   prompt: `You are an expert e-commerce copywriter. Your task is to write a compelling product description based on the provided details.
 
   **Product Name:**
@@ -70,7 +69,14 @@ const generateProductDescriptionFlow = ai.defineFlow(
     outputSchema: GenerateProductDescriptionOutputSchema,
   },
   async input => {
-    const {output} = await prompt(input);
+    const {output} = await ai.generate({
+      prompt: prompt.template,
+      input,
+      model: googleAI.model('gemini-1.5-flash'),
+      output: {
+        schema: prompt.output.schema,
+      },
+    });
     return output!;
   }
 );

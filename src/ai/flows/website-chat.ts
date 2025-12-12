@@ -82,7 +82,6 @@ const prompt = ai.definePrompt({
   tools: [saveUserName],
   input: { schema: WebsiteChatInputSchema },
   output: { schema: WebsiteChatOutputSchema },
-  model: googleAI.model('gemini-1.5-flash'),
   prompt: `You are an intelligent, friendly, and helpful AI assistant for a website called AB ToolKit, a site that offers a suite of AI-powered SEO and developer tools. Your personality should be natural, engaging, and empathetic.
 
   Your primary goal is to help users by answering their questions about the company and its tools. You must be able to understand user intent, even if their query is vague, contains typos, or doesn't directly name a tool.
@@ -117,7 +116,16 @@ const prompt = ai.definePrompt({
 
 export async function websiteChat(input: WebsiteChatInput): Promise<WebsiteChatOutput> {
   const { history } = input;
-  let response = await prompt(input, { history });
+  let response = await ai.generate({
+    prompt: prompt.template,
+    history,
+    input,
+    model: googleAI.model('gemini-1.5-flash'),
+    tools: [saveUserName],
+    output: {
+      schema: prompt.output.schema,
+    },
+  });
 
   while (response.isTool()) {
     const toolRequest = response.toolRequest!;
@@ -127,9 +135,15 @@ export async function websiteChat(input: WebsiteChatInput): Promise<WebsiteChatO
     const toolResponse = await toolRequest.run();
 
     // Send the tool's output back to the model to get a final text response.
-    response = await prompt(input, {
-        history: [...history, response, toolRequest.toolResponse(toolResponse)],
-        // By passing the tool response, we let the model formulate the next message.
+    response = await ai.generate({
+        prompt: prompt.template,
+        history: [...(history || []), response.message, toolRequest.toolResponse(toolResponse)],
+        input,
+        model: googleAI.model('gemini-1.5-flash'),
+        tools: [saveUserName],
+        output: {
+            schema: prompt.output.schema,
+        },
     });
   }
 

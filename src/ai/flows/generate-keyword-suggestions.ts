@@ -37,7 +37,6 @@ const prompt = ai.definePrompt({
   name: 'generateKeywordSuggestionsPrompt',
   input: {schema: GenerateKeywordSuggestionsInputSchema},
   output: {schema: GenerateKeywordSuggestionsOutputSchema},
-  model: googleAI.model('gemini-1.5-flash'),
   prompt: `You are a world-class SEO strategist specializing in keyword research. Your task is to generate a comprehensive list of keyword suggestions for the given topic.
 
   **Topic:**
@@ -62,7 +61,14 @@ const generateKeywordSuggestionsFlow = ai.defineFlow(
     outputSchema: GenerateKeywordSuggestionsOutputSchema,
   },
   async input => {
-    const {output} = await prompt(input);
+    const {output} = await ai.generate({
+      prompt: prompt.template,
+      input,
+      model: googleAI.model('gemini-1.5-flash'),
+      output: {
+        schema: prompt.output.schema,
+      },
+    });
     return output!;
   }
 );

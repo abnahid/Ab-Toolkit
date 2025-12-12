@@ -43,7 +43,6 @@ const prompt = ai.definePrompt({
     urls: z.string().describe('The stringified JSON of the URLs to include in the sitemap.'),
   })},
   output: {schema: GenerateSitemapOutputSchema},
-  model: googleAI.model('gemini-1.5-flash'),
   prompt: `You are an expert in technical SEO. Your task is to generate a valid XML sitemap based on the provided list of URLs and their metadata.
 
   **Instructions:**
@@ -72,8 +71,15 @@ const generateSitemapFlow = ai.defineFlow(
     outputSchema: GenerateSitemapOutputSchema,
   },
   async input => {
-    const {output} = await prompt({
-        urls: JSON.stringify(input.urls),
+    const {output} = await ai.generate({
+        prompt: prompt.template,
+        input: {
+            urls: JSON.stringify(input.urls),
+        },
+        model: googleAI.model('gemini-1.5-flash'),
+        output: {
+            schema: prompt.output.schema,
+        },
     });
     return output!;
   }

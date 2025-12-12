@@ -46,7 +46,6 @@ const prompt = ai.definePrompt({
   name: 'generateKeywordResearchPrompt',
   input: {schema: GenerateKeywordResearchInputSchema},
   output: {schema: GenerateKeywordResearchOutputSchema},
-  model: googleAI.model('gemini-1.5-flash'),
   prompt: `You are an expert SEO analyst with deep knowledge of keyword research and search intent. Your task is to provide a comprehensive analysis of the given keyword.
 
   **Keyword to Analyze:**
@@ -79,7 +78,14 @@ const generateKeywordResearchFlow = ai.defineFlow(
     outputSchema: GenerateKeywordResearchOutputSchema,
   },
   async input => {
-    const {output} = await prompt(input);
+    const {output} = await ai.generate({
+      prompt: prompt.template,
+      input,
+      model: googleAI.model('gemini-1.5-flash'),
+      output: {
+        schema: prompt.output.schema,
+      },
+    });
     return output!;
   }
 );

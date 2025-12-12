@@ -92,7 +92,6 @@ const prompt = ai.definePrompt({
     name: 'linkExtractorPrompt',
     input: { schema: z.object({ htmlContent: z.string(), baseUrl: z.string().url() }) },
     output: { schema: z.object({ links: z.array(z.string().url()) }) },
-    model: googleAI.model('gemini-1.5-flash'),
     prompt: `You are an expert at parsing HTML. Your task is to extract all unique hyperlink URLs (href attributes from <a> tags) from the provided HTML content.
 
     **Instructions:**
@@ -133,7 +132,15 @@ const checkLinksOnPageFlow = ai.defineFlow(
     }
 
     // 2. Use the LLM to extract all links from the HTML.
-    const { output } = await prompt({ htmlContent: html, baseUrl: url });
+    const { output } = await ai.generate({
+        prompt: prompt.template,
+        input: { htmlContent: html, baseUrl: url },
+        model: googleAI.model('gemini-1.5-flash'),
+        output: {
+            schema: prompt.output.schema
+        }
+    });
+
     if (!output?.links) {
         return {
             scannedUrl: url,

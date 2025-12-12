@@ -41,7 +41,6 @@ const prompt = ai.definePrompt({
   name: 'generateSeoBlogPostPrompt',
   input: {schema: GenerateSeoBlogInputSchema},
   output: {schema: GenerateSeoBlogOutputSchema},
-  model: googleAI.model('gemini-1.5-flash'),
   prompt: `You are an expert SEO content strategist and copywriter. Your task is to generate a comprehensive, high-quality blog post based on the provided inputs.
 
   **Instructions:**
@@ -77,7 +76,14 @@ const generateSeoBlogFlow = ai.defineFlow(
     outputSchema: GenerateSeoBlogOutputSchema,
   },
   async input => {
-    const {output} = await prompt(input);
+    const {output} = await ai.generate({
+      prompt: prompt.template,
+      input,
+      model: googleAI.model('gemini-1.5-flash'),
+      output: {
+        schema: prompt.output.schema,
+      },
+    });
     return output!;
   }
 );

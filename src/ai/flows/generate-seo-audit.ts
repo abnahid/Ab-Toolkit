@@ -51,7 +51,6 @@ const prompt = ai.definePrompt({
     name: 'seoAuditPrompt',
     input: { schema: z.object({ htmlContent: z.string(), url: z.string().url() }) },
     output: { schema: GenerateSeoAuditOutputSchema },
-    model: googleAI.model('gemini-1.5-flash'),
     prompt: `You are a world-class SEO expert. Your task is to perform a mini on-page SEO audit based on the provided HTML content.
 
     **Instructions:**
@@ -103,7 +102,14 @@ const generateSeoAuditFlow = ai.defineFlow(
     }
 
     // 2. Use the LLM to perform the audit.
-    const { output } = await prompt({ htmlContent: html, url });
+    const { output } = await ai.generate({
+      prompt: prompt.template,
+      input: { htmlContent: html, url },
+      model: googleAI.model('gemini-1.5-flash'),
+      output: {
+        schema: prompt.output.schema,
+      },
+    });
     if (!output) {
         return {
             error: "The AI failed to analyze the page for the SEO audit.",

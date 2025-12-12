@@ -25,7 +25,6 @@ const prompt = ai.definePrompt({
     data: z.string().describe('The stringified JSON of the input data for the specified type.'),
   })},
   output: {schema: GenerateRichSnippetOutputSchema},
-  model: googleAI.model('gemini-1.5-flash'),
   prompt: `You are an expert in technical SEO and structured data. Your task is to generate a valid JSON-LD script tag based on the provided schema type and data.
 
   **Instructions:**
@@ -70,9 +69,16 @@ const generateRichSnippetFlow = ai.defineFlow(
     outputSchema: GenerateRichSnippetOutputSchema,
   },
   async input => {
-    const {output} = await prompt({
-        type: input.type,
-        data: JSON.stringify(input.data),
+    const {output} = await ai.generate({
+        prompt: prompt.template,
+        input: {
+            type: input.type,
+            data: JSON.stringify(input.data),
+        },
+        model: googleAI.model('gemini-1.5-flash'),
+        output: {
+            schema: prompt.output.schema,
+        },
     });
     return output!;
   }

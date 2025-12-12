@@ -91,7 +91,6 @@ const prompt = ai.definePrompt({
     input: { schema: z.object({ whoisData: z.string(), domain: z.string() }) },
     output: { schema: GetDomainAgeOutputSchema },
     tools: [getWhoisData],
-    model: googleAI.model('gemini-1.5-flash'),
     prompt: `You are a domain information specialist. Your task is to analyze the provided domain lookup JSON data for the domain '{{{domain}}}' and determine its age.
 
     **Domain Lookup JSON Data:**
@@ -156,7 +155,14 @@ const getDomainAgeFlow = ai.defineFlow(
     }
     
     // 2. Pass the data to the LLM to parse and calculate the age
-    const { output } = await prompt({ whoisData, domain });
+    const { output } = await ai.generate({
+      prompt: prompt.template,
+      input: { whoisData, domain },
+      model: googleAI.model('gemini-1.5-flash'),
+      output: {
+        schema: prompt.output.schema,
+      },
+    });
 
     if (!output) {
       return {

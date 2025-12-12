@@ -41,7 +41,6 @@ const prompt = ai.definePrompt({
     input: z.string().describe('The stringified JSON of the input data.'),
   })},
   output: {schema: GenerateOgTagsOutputSchema},
-  model: googleAI.model('gemini-1.5-flash'),
   prompt: `You are an expert in technical SEO and social media sharing. Your task is to generate a complete set of Open Graph and Twitter Card HTML meta tags based on the provided JSON data.
 
   **Instructions:**
@@ -76,8 +75,15 @@ const generateOgTagsFlow = ai.defineFlow(
     outputSchema: GenerateOgTagsOutputSchema,
   },
   async input => {
-    const {output} = await prompt({
-        input: JSON.stringify(input)
+    const {output} = await ai.generate({
+        prompt: prompt.template,
+        input: {
+            input: JSON.stringify(input),
+        },
+        model: googleAI.model('gemini-1.5-flash'),
+        output: {
+            schema: prompt.output.schema,
+        },
     });
     return output!;
   }

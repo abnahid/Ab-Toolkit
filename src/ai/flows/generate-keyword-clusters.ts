@@ -34,7 +34,6 @@ const prompt = ai.definePrompt({
   name: 'generateKeywordClustersPrompt',
   input: {schema: GenerateKeywordClustersInputSchema},
   output: {schema: GenerateKeywordClustersOutputSchema},
-  model: googleAI.model('gemini-1.5-flash'),
   prompt: `You are an expert SEO strategist specializing in keyword clustering. Your task is to group the provided list of keywords into thematic clusters based on semantic relevance and user search intent.
 
   **Keywords List:**
@@ -57,7 +56,14 @@ const generateKeywordClustersFlow = ai.defineFlow(
     outputSchema: GenerateKeywordClustersOutputSchema,
   },
   async input => {
-    const {output} = await prompt(input);
+    const {output} = await ai.generate({
+      prompt: prompt.template,
+      input,
+      model: googleAI.model('gemini-1.5-flash'),
+      output: {
+        schema: prompt.output.schema,
+      },
+    });
     return output!;
   }
 );

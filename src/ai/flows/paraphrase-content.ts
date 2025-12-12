@@ -26,7 +26,6 @@ const prompt = ai.definePrompt({
   name: 'paraphraseContentPrompt',
   input: {schema: ParaphraseContentInputSchema},
   output: {schema: ParaphraseContentOutputSchema},
-  model: googleAI.model('gemini-1.5-flash'),
   prompt: `You are an expert copywriter and editor. Your task is to rewrite the following text in a more "{{{tone}}}" style.
 
   **Instructions:**
@@ -54,7 +53,14 @@ const paraphraseContentFlow = ai.defineFlow(
     outputSchema: ParaphraseContentOutputSchema,
   },
   async input => {
-    const {output} = await prompt(input);
+    const {output} = await ai.generate({
+      prompt: prompt.template,
+      input,
+      model: googleAI.model('gemini-1.5-flash'),
+      output: {
+        schema: prompt.output.schema,
+      },
+    });
     return output!;
   }
 );
