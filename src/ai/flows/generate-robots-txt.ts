@@ -43,6 +43,7 @@ const prompt = ai.definePrompt({
     sitemapUrl: z.string().optional().describe('The full URL of the sitemap.'),
   })},
   output: {schema: GenerateRobotsTxtOutputSchema},
+  model: 'googleai/gemini-1.5-flash',
   prompt: `You are a technical SEO expert. Your task is to generate a valid robots.txt file based on the provided rules.
 
   **Instructions:**

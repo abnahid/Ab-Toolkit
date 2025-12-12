@@ -25,6 +25,7 @@ const prompt = ai.definePrompt({
   name: 'paraphraseContentPrompt',
   input: {schema: ParaphraseContentInputSchema},
   output: {schema: ParaphraseContentOutputSchema},
+  model: 'googleai/gemini-1.5-flash',
   prompt: `You are an expert copywriter and editor. Your task is to rewrite the following text in a more "{{{tone}}}" style.
 
   **Instructions:**

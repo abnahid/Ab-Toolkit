@@ -33,6 +33,7 @@ const prompt = ai.definePrompt({
   name: 'generateKeywordClustersPrompt',
   input: {schema: GenerateKeywordClustersInputSchema},
   output: {schema: GenerateKeywordClustersOutputSchema},
+  model: 'googleai/gemini-1.5-flash',
   prompt: `You are an expert SEO strategist specializing in keyword clustering. Your task is to group the provided list of keywords into thematic clusters based on semantic relevance and user search intent.
 
   **Keywords List:**

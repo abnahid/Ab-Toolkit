@@ -28,6 +28,7 @@ const prompt = ai.definePrompt({
   name: 'generateContentOutlinePrompt',
   input: {schema: GenerateContentOutlineInputSchema},
   output: {schema: GenerateContentOutlineOutputSchema},
+  model: 'googleai/gemini-1.5-flash',
   prompt: `You are an expert content strategist and editor. Your task is to create a well-structured and comprehensive outline for an article or blog post based on the given topic.
 
   **Topic:**

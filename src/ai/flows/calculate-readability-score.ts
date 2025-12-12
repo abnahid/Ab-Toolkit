@@ -25,6 +25,7 @@ const prompt = ai.definePrompt({
   name: 'calculateReadabilityScorePrompt',
   input: {schema: CalculateReadabilityScoreInputSchema},
   output: {schema: CalculateReadabilityScoreOutputSchema},
+  model: 'googleai/gemini-1.5-flash',
   prompt: `You are an expert in content analysis and linguistics, specializing in readability metrics. Your task is to analyze the provided text and calculate its Flesch-Kincaid readability scores.
 
   **Text to Analyze:**

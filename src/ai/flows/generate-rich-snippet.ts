@@ -24,6 +24,7 @@ const prompt = ai.definePrompt({
     data: z.string().describe('The stringified JSON of the input data for the specified type.'),
   })},
   output: {schema: GenerateRichSnippetOutputSchema},
+  model: 'googleai/gemini-1.5-flash',
   prompt: `You are an expert in technical SEO and structured data. Your task is to generate a valid JSON-LD script tag based on the provided schema type and data.
 
   **Instructions:**

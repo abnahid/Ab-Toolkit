@@ -38,6 +38,7 @@ const prompt = ai.definePrompt({
   name: 'generateFaqPrompt',
   input: {schema: GenerateFaqInputSchema},
   output: {schema: GenerateFaqOutputSchema},
+  model: 'googleai/gemini-1.5-flash',
   prompt: `You are a helpful content strategist who specializes in creating clear and concise Frequently Asked Questions (FAQs). Your task is to generate a list of 8 relevant FAQs based on the provided topic.
 
   **Topic:**

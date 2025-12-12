@@ -33,6 +33,7 @@ const prompt = ai.definePrompt({
   name: 'generateBlogTopicsPrompt',
   input: {schema: GenerateBlogTopicsInputSchema},
   output: {schema: GenerateBlogTopicsOutputSchema},
+  model: 'googleai/gemini-1.5-flash',
   prompt: `You are an expert content strategist and a creative blog title writer. Your task is to generate a list of 10 engaging and SEO-friendly blog post ideas based on a given keyword.
 
   **Keyword:**

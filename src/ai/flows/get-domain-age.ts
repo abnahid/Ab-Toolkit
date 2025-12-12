@@ -90,6 +90,7 @@ const prompt = ai.definePrompt({
     input: { schema: z.object({ whoisData: z.string(), domain: z.string() }) },
     output: { schema: GetDomainAgeOutputSchema },
     tools: [getWhoisData],
+    model: 'googleai/gemini-1.5-flash',
     prompt: `You are a domain information specialist. Your task is to analyze the provided domain lookup JSON data for the domain '{{{domain}}}' and determine its age.
 
     **Domain Lookup JSON Data:**
