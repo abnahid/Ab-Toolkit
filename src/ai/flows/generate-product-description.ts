@@ -36,7 +36,6 @@ const prompt = ai.definePrompt({
   name: 'generateProductDescriptionPrompt',
   input: {schema: GenerateProductDescriptionInputSchema},
   output: {schema: GenerateProductDescriptionOutputSchema},
-  model: 'googleai/gemini-1.5-flash',
   prompt: `You are an expert e-commerce copywriter. Your task is to write a compelling product description based on the provided details.
 
   **Product Name:**

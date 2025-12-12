@@ -50,7 +50,6 @@ const prompt = ai.definePrompt({
     name: 'accessibilityCheckPrompt',
     input: { schema: z.object({ htmlContent: z.string() }) },
     output: { schema: CheckAccessibilityOutputSchema },
-    model: 'googleai/gemini-1.5-flash',
     prompt: `You are an expert in web accessibility (WCAG). Your task is to analyze the provided HTML content and identify accessibility issues.
 
     **Instructions:**
