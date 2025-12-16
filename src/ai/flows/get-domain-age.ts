@@ -149,7 +149,7 @@ const getDomainAgeFlow = ai.defineFlow(
     // 2. Pass the data to the LLM to parse and calculate the age
     const { output } = await ai.generate({
       prompt,
-      model: googleAI.model('gemini-1.5-flash'),
+      model: googleAI.model('gemini-1.5-pro'),
       output: {
         schema: GetDomainAgeOutputSchema,
       },

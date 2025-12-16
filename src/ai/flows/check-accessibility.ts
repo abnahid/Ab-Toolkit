@@ -91,7 +91,7 @@ const checkAccessibilityFlow = ai.defineFlow(
     // 2. Use the LLM to find accessibility issues.
     const { output } = await ai.generate({
       prompt,
-      model: googleAI.model('gemini-1.5-flash'),
+      model: googleAI.model('gemini-1.5-pro'),
       output: {
         schema: CheckAccessibilityOutputSchema,
       },

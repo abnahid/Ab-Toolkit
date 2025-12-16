@@ -97,7 +97,7 @@ const generateSeoAuditFlow = ai.defineFlow(
     // 2. Use the LLM to perform the audit.
     const { output } = await ai.generate({
       prompt,
-      model: googleAI.model('gemini-1.5-flash'),
+      model: googleAI.model('gemini-1.5-pro'),
       output: {
         schema: GenerateSeoAuditOutputSchema,
       },

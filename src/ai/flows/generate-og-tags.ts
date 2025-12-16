@@ -68,7 +68,7 @@ const generateOgTagsFlow = ai.defineFlow(
   `;
     const {output} = await ai.generate({
         prompt,
-        model: googleAI.model('gemini-1.5-flash'),
+        model: googleAI.model('gemini-1.5-pro'),
         output: {
             schema: GenerateOgTagsOutputSchema,
         },
