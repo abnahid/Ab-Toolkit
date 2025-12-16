@@ -1,4 +1,3 @@
-
 'use server';
 /**
  * @fileOverview An AI flow to generate a video thumbnail.
@@ -49,7 +48,7 @@ const generateThumbnailFlow = ai.defineFlow(
         
 
         const { media } = await ai.generate({
-          model: googleAI.model('gemini-1.5-flash-image-preview'),
+          model: googleAI.model('gemini-1.0-pro'),
           prompt: promptItems,
           config: {
             // This model requires both TEXT and IMAGE modalities if an image is provided.

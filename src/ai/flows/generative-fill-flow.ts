@@ -1,4 +1,3 @@
-
 'use server';
 /**
  * @fileOverview An AI flow to perform generative fill on an image.
@@ -35,7 +34,7 @@ const generativeFillFlow = ai.defineFlow(
   async ({ imageDataUri, prompt }) => {
     try {
         const { media } = await ai.generate({
-          model: googleAI.model('gemini-1.5-flash-image-preview'),
+          model: googleAI.model('gemini-1.0-pro'),
           prompt: [
             {media: {url: imageDataUri}},
             {text: prompt},

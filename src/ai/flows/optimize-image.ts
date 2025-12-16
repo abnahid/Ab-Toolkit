@@ -1,4 +1,3 @@
-
 'use server';
 /**
  * @fileOverview An AI flow to optimize images.
@@ -46,7 +45,7 @@ const optimizeImageFlow = ai.defineFlow(
   async (input) => {
     try {
         const { media, usage } = await ai.generate({
-            model: googleAI.model('gemini-1.5-flash-image-preview'),
+            model: googleAI.model('gemini-1.0-pro'),
              prompt: [
                 {text: `
                 You are an expert image processing engine.

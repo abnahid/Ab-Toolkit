@@ -114,7 +114,7 @@ export async function websiteChat(input: WebsiteChatInput): Promise<WebsiteChatO
   let response = await ai.generate({
     prompt,
     history,
-    model: googleAI.model('gemini-1.5-pro'),
+    model: googleAI.model('gemini-1.0-pro'),
     tools: [saveUserName],
     output: {
       schema: WebsiteChatOutputSchema,
@@ -132,7 +132,7 @@ export async function websiteChat(input: WebsiteChatInput): Promise<WebsiteChatO
     response = await ai.generate({
         prompt,
         history: [...(history || []), response.message, toolRequest.toolResponse(toolResponse)],
-        model: googleAI.model('gemini-1.5-pro'),
+        model: googleAI.model('gemini-1.0-pro'),
         tools: [saveUserName],
         output: {
             schema: WebsiteChatOutputSchema,
