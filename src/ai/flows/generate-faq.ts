@@ -35,25 +35,6 @@ export async function generateFaq(input: GenerateFaqInput): Promise<GenerateFaqO
   return generateFaqFlow(input);
 }
 
-const prompt = ai.definePrompt({
-  name: 'generateFaqPrompt',
-  input: {schema: GenerateFaqInputSchema},
-  output: {schema: GenerateFaqOutputSchema},
-  prompt: `You are a helpful content strategist who specializes in creating clear and concise Frequently Asked Questions (FAQs). Your task is to generate a list of 8 relevant FAQs based on the provided topic.
-
-  **Topic:**
-  {{{topic}}}
-
-  **Instructions:**
-  1.  Think about what a potential customer or user would want to know about this topic.
-  2.  Generate a list of 8 unique and relevant questions.
-  3.  For each question, provide a clear, helpful, and concise answer.
-  4.  The tone should be helpful and straightforward.
-  5.  Format the output as a valid JSON object with a single key "faqs" containing an array of question/answer objects.
-  `,
-});
-
-
 const generateFaqFlow = ai.defineFlow(
   {
     name: 'generateFaqFlow',
@@ -61,12 +42,23 @@ const generateFaqFlow = ai.defineFlow(
     outputSchema: GenerateFaqOutputSchema,
   },
   async input => {
+    const prompt = `You are a helpful content strategist who specializes in creating clear and concise Frequently Asked Questions (FAQs). Your task is to generate a list of 8 relevant FAQs based on the provided topic.
+
+  **Topic:**
+  ${input.topic}
+
+  **Instructions:**
+  1.  Think about what a potential customer or user would want to know about this topic.
+  2.  Generate a list of 8 unique and relevant questions.
+  3.  For each question, provide a clear, helpful, and concise answer.
+  4.  The tone should be helpful and straightforward.
+  5.  Format the output as a valid JSON object with a single key "faqs" containing an array of question/answer objects.
+  `;
     const {output} = await ai.generate({
-      prompt: prompt.template,
-      input,
+      prompt,
       model: googleAI.model('gemini-1.5-flash'),
       output: {
-        schema: prompt.output.schema,
+        schema: GenerateFaqOutputSchema,
       },
     });
     return output!;

@@ -12,6 +12,7 @@
  */
 
 import { ai } from '@/ai/genkit';
+import { googleAI } from '@genkit-ai/googleai';
 import {
     GenerateHeadshotInputSchema,
     GenerateHeadshotOutputSchema,
@@ -34,7 +35,7 @@ const generateHeadshotFlow = ai.defineFlow(
   async ({ imageDataUri, backgroundColor }) => {
     try {
         const { media } = await ai.generate({
-          model: 'googleai/gemini-2.5-flash-image-preview',
+          model: googleAI.model('gemini-1.5-flash-image-preview'),
           prompt: [
             { media: { url: imageDataUri } },
             { text: `Carefully cut out the person from the background. Place the person on a new, clean, solid background with the color ${backgroundColor}. The final image should look like a professional studio headshot. Ensure the output image has a 1:1 square aspect ratio.` },

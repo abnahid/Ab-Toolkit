@@ -30,14 +30,17 @@ export async function generateCodeSnippet(input: GenerateCodeSnippetInput): Prom
   return generateCodeSnippetFlow(input);
 }
 
-const prompt = ai.definePrompt({
-  name: 'generateCodeSnippetPrompt',
-  input: {schema: GenerateCodeSnippetInputSchema},
-  output: {schema: GenerateCodeSnippetOutputSchema},
-  prompt: `You are an expert web developer specializing in React, Next.js, Tailwind CSS, and shadcn/ui components. Your task is to generate a single, self-contained React component file based on the user's prompt.
+const generateCodeSnippetFlow = ai.defineFlow(
+  {
+    name: 'generateCodeSnippetFlow',
+    inputSchema: GenerateCodeSnippetInputSchema,
+    outputSchema: GenerateCodeSnippetOutputSchema,
+  },
+  async input => {
+    const prompt = `You are an expert web developer specializing in React, Next.js, Tailwind CSS, and shadcn/ui components. Your task is to generate a single, self-contained React component file based on the user's prompt.
 
   **User Prompt:**
-  {{{prompt}}}
+  ${input.prompt}
 
   **Instructions:**
   1.  Generate a complete React component within a single file. Include necessary imports from 'react', 'lucide-react', and '@/components/ui/...'.
@@ -50,23 +53,13 @@ const prompt = ai.definePrompt({
   8.  Use placeholder images from https://placehold.co if images are needed. For example: https://placehold.co/600x400.png
 
   Format the output as a valid JSON object with a single key "code" containing the generated code string.
-  `,
-});
+  `;
 
-
-const generateCodeSnippetFlow = ai.defineFlow(
-  {
-    name: 'generateCodeSnippetFlow',
-    inputSchema: GenerateCodeSnippetInputSchema,
-    outputSchema: GenerateCodeSnippetOutputSchema,
-  },
-  async input => {
     const {output} = await ai.generate({
-      prompt: prompt.template,
-      input,
+      prompt,
       model: googleAI.model('gemini-1.5-flash'),
       output: {
-        schema: prompt.output.schema,
+        schema: GenerateCodeSnippetOutputSchema,
       },
     });
     return output!;

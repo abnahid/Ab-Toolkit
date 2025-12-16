@@ -37,13 +37,14 @@ export async function generateSitemap(input: GenerateSitemapInput): Promise<Gene
   return generateSitemapFlow(input);
 }
 
-const prompt = ai.definePrompt({
-  name: 'generateSitemapPrompt',
-  input: {schema: z.object({
-    urls: z.string().describe('The stringified JSON of the URLs to include in the sitemap.'),
-  })},
-  output: {schema: GenerateSitemapOutputSchema},
-  prompt: `You are an expert in technical SEO. Your task is to generate a valid XML sitemap based on the provided list of URLs and their metadata.
+const generateSitemapFlow = ai.defineFlow(
+  {
+    name: 'generateSitemapFlow',
+    inputSchema: GenerateSitemapInputSchema,
+    outputSchema: GenerateSitemapOutputSchema,
+  },
+  async input => {
+    const prompt = `You are an expert in technical SEO. Your task is to generate a valid XML sitemap based on the provided list of URLs and their metadata.
 
   **Instructions:**
 
@@ -57,28 +58,15 @@ const prompt = ai.definePrompt({
   8.  The final output should be only the raw XML content. Do not include any commentary, explanations, or markdown formatting.
 
   **Input (JSON String of URLs):**
-  {{{urls}}}
+  ${JSON.stringify(input.urls)}
 
   Generate the XML sitemap content now.
-  `,
-});
-
-
-const generateSitemapFlow = ai.defineFlow(
-  {
-    name: 'generateSitemapFlow',
-    inputSchema: GenerateSitemapInputSchema,
-    outputSchema: GenerateSitemapOutputSchema,
-  },
-  async input => {
+  `;
     const {output} = await ai.generate({
-        prompt: prompt.template,
-        input: {
-            urls: JSON.stringify(input.urls),
-        },
+        prompt,
         model: googleAI.model('gemini-1.5-flash'),
         output: {
-            schema: prompt.output.schema,
+            schema: GenerateSitemapOutputSchema,
         },
     });
     return output!;

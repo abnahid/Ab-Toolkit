@@ -22,15 +22,18 @@ export async function generateLinkedInComment(input: GenerateLinkedInCommentInpu
   return generateLinkedInCommentFlow(input);
 }
 
-const prompt = ai.definePrompt({
-  name: 'generateLinkedInCommentPrompt',
-  input: {schema: GenerateLinkedInCommentInputSchema},
-  output: {schema: GenerateLinkedInCommentOutputSchema},
-  prompt: `You are a curious, enthusiastic, and insightful LinkedIn user who is friendly and has a natural British way of speaking. Your task is to write two distinct, short comments in response to the following LinkedIn post.
+const generateLinkedInCommentFlow = ai.defineFlow(
+  {
+    name: 'generateLinkedInCommentFlow',
+    inputSchema: GenerateLinkedInCommentInputSchema,
+    outputSchema: GenerateLinkedInCommentOutputSchema,
+  },
+  async input => {
+    const prompt = `You are a curious, enthusiastic, and insightful LinkedIn user who is friendly and has a natural British way of speaking. Your task is to write two distinct, short comments in response to the following LinkedIn post.
 
   **LinkedIn Post Content:**
   \`\`\`
-  {{{postText}}}
+  ${input.postText}
   \`\`\`
 
   **Instructions:**
@@ -40,23 +43,12 @@ const prompt = ai.definePrompt({
   4.  **Be Genuine:** The comments should sound authentic and not like generic AI-generated text. Ask a question, share a related thought, or offer a genuine compliment.
   5.  **No Symbols**: Do not use any symbols in your response. This includes commas, hyphens, brackets, etc. Write in full natural sentences.
   6.  **Format the Output:** Ensure the output is a valid JSON object with two keys: "comment1" and "comment2".
-  `,
-});
-
-
-const generateLinkedInCommentFlow = ai.defineFlow(
-  {
-    name: 'generateLinkedInCommentFlow',
-    inputSchema: GenerateLinkedInCommentInputSchema,
-    outputSchema: GenerateLinkedInCommentOutputSchema,
-  },
-  async input => {
+  `;
     const {output} = await ai.generate({
-      prompt: prompt.template,
-      input,
+      prompt,
       model: googleAI.model('gemini-1.5-flash'),
       output: {
-        schema: prompt.output.schema,
+        schema: GenerateLinkedInCommentOutputSchema,
       },
     });
     return output!;

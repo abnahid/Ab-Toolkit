@@ -18,17 +18,17 @@ export async function generateRichSnippet(input: GenerateRichSnippetInput): Prom
   return generateRichSnippetFlow(input);
 }
 
-const prompt = ai.definePrompt({
-  name: 'generateRichSnippetPrompt',
-  input: {schema: z.object({
-    type: z.enum(['Article', 'FAQ', 'Review', 'Organization', 'Person']),
-    data: z.string().describe('The stringified JSON of the input data for the specified type.'),
-  })},
-  output: {schema: GenerateRichSnippetOutputSchema},
-  prompt: `You are an expert in technical SEO and structured data. Your task is to generate a valid JSON-LD script tag based on the provided schema type and data.
+const generateRichSnippetFlow = ai.defineFlow(
+  {
+    name: 'generateRichSnippetFlow',
+    inputSchema: GenerateRichSnippetInputSchema,
+    outputSchema: GenerateRichSnippetOutputSchema,
+  },
+  async input => {
+    const prompt = `You are an expert in technical SEO and structured data. Your task is to generate a valid JSON-LD script tag based on the provided schema type and data.
 
   **Instructions:**
-  1.  Identify the schema type: {{{type}}}.
+  1.  Identify the schema type: ${input.type}.
   2.  Parse the provided data JSON string.
   3.  Construct the JSON-LD object with the correct \`@context\` and \`@type\`.
   4.  For **Article** type:
@@ -51,33 +51,19 @@ const prompt = ai.definePrompt({
   9.  Wrap the final JSON-LD object in a \`<script type="application/ld+json">\` tag.
   10. Ensure the JSON is properly formatted and the final output is a single string containing the complete, valid HTML script tag.
 
-  **Schema Type:** {{{type}}}
+  **Schema Type:** ${input.type}
   **Data JSON:**
   \`\`\`json
-  {{{data}}}
+  ${JSON.stringify(input.data)}
   \`\`\`
 
   Generate the JSON-LD script tag now.
-  `,
-});
-
-
-const generateRichSnippetFlow = ai.defineFlow(
-  {
-    name: 'generateRichSnippetFlow',
-    inputSchema: GenerateRichSnippetInputSchema,
-    outputSchema: GenerateRichSnippetOutputSchema,
-  },
-  async input => {
+  `;
     const {output} = await ai.generate({
-        prompt: prompt.template,
-        input: {
-            type: input.type,
-            data: JSON.stringify(input.data),
-        },
+        prompt,
         model: googleAI.model('gemini-1.5-flash'),
         output: {
-            schema: prompt.output.schema,
+            schema: GenerateRichSnippetOutputSchema,
         },
     });
     return output!;

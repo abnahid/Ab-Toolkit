@@ -35,25 +35,6 @@ export async function generateColorPalette(input: GenerateColorPaletteInput): Pr
   return generateColorPaletteFlow(input);
 }
 
-const prompt = ai.definePrompt({
-  name: 'generateColorPalettePrompt',
-  input: {schema: GenerateColorPaletteInputSchema},
-  output: {schema: GenerateColorPaletteOutputSchema},
-  prompt: `You are an expert color theorist and designer. Your task is to generate a beautiful and harmonious color palette of exactly 5 colors based on the user's prompt.
-
-  **User Prompt:**
-  {{{prompt}}}
-
-  **Instructions:**
-  1.  Analyze the user's prompt to understand the desired mood, theme, and context.
-  2.  Generate a palette of 5 colors that are complementary and work well together.
-  3.  For each color, provide a valid 6-digit hexadecimal code (e.g., "#ff6347").
-  4.  For each color, provide a simple, descriptive name (e.g., "Misty Rose", "Slate Gray").
-  5.  Ensure the final output is a valid JSON object matching the defined schema.
-  `,
-});
-
-
 const generateColorPaletteFlow = ai.defineFlow(
   {
     name: 'generateColorPaletteFlow',
@@ -61,12 +42,23 @@ const generateColorPaletteFlow = ai.defineFlow(
     outputSchema: GenerateColorPaletteOutputSchema,
   },
   async input => {
+    const prompt = `You are an expert color theorist and designer. Your task is to generate a beautiful and harmonious color palette of exactly 5 colors based on the user's prompt.
+
+  **User Prompt:**
+  ${input.prompt}
+
+  **Instructions:**
+  1.  Analyze the user's prompt to understand the desired mood, theme, and context.
+  2.  Generate a palette of 5 colors that are complementary and work well together.
+  3.  For each color, provide a valid 6-digit hexadecimal code (e.g., "#ff6347").
+  4.  For each color, provide a simple, descriptive name (e.g., "Misty Rose", "Slate Gray").
+  5.  Ensure the final output is a valid JSON object matching the defined schema.
+  `;
     const {output} = await ai.generate({
-      prompt: prompt.template,
-      input,
+      prompt,
       model: googleAI.model('gemini-1.5-flash'),
       output: {
-        schema: prompt.output.schema,
+        schema: GenerateColorPaletteOutputSchema,
       },
     });
     return output!;

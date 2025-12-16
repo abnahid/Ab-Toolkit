@@ -85,30 +85,6 @@ const getWhoisData = ai.defineTool(
     }
 );
 
-
-const prompt = ai.definePrompt({
-    name: 'calculateDomainAgePrompt',
-    input: { schema: z.object({ whoisData: z.string(), domain: z.string() }) },
-    output: { schema: GetDomainAgeOutputSchema },
-    tools: [getWhoisData],
-    prompt: `You are a domain information specialist. Your task is to analyze the provided domain lookup JSON data for the domain '{{{domain}}}' and determine its age.
-
-    **Domain Lookup JSON Data:**
-    \`\`\`json
-    {{{whoisData}}}
-    \`\`\`
-
-    **Instructions:**
-    1.  Carefully parse the JSON data to find the domain's creation date. Look for the "creation_date" or "Creation Date" key. The date might be a timestamp or a string.
-    2.  Extract the creation date.
-    3.  Calculate the age of the domain from the creation date to today's date.
-    4.  Format the age into a human-readable string (e.g., "X years, Y months, Z days").
-    5.  If the JSON data contains an error message, or you cannot find a creation date, set an appropriate error message in the output.
-    6.  Return the domain name, the found creation date, the calculated age, and any error if applicable.
-    `,
-});
-
-
 export async function getDomainAge(input: GetDomainAgeInput): Promise<GetDomainAgeOutput> {
   return getDomainAgeFlow(input);
 }
@@ -154,13 +130,28 @@ const getDomainAgeFlow = ai.defineFlow(
         }
     }
     
+    const prompt = `You are a domain information specialist. Your task is to analyze the provided domain lookup JSON data for the domain '${domain}' and determine its age.
+
+    **Domain Lookup JSON Data:**
+    \`\`\`json
+    ${whoisData}
+    \`\`\`
+
+    **Instructions:**
+    1.  Carefully parse the JSON data to find the domain's creation date. Look for the "creation_date" or "Creation Date" key. The date might be a timestamp or a string.
+    2.  Extract the creation date.
+    3.  Calculate the age of the domain from the creation date to today's date.
+    4.  Format the age into a human-readable string (e.g., "X years, Y months, Z days").
+    5.  If the JSON data contains an error message, or you cannot find a creation date, set an appropriate error message in the output.
+    6.  Return the domain name, the found creation date, the calculated age, and any error if applicable.
+    `;
+    
     // 2. Pass the data to the LLM to parse and calculate the age
     const { output } = await ai.generate({
-      prompt: prompt.template,
-      input: { whoisData, domain },
+      prompt,
       model: googleAI.model('gemini-1.5-flash'),
       output: {
-        schema: prompt.output.schema,
+        schema: GetDomainAgeOutputSchema,
       },
     });
 

@@ -46,33 +46,6 @@ const getPageHtml = ai.defineTool(
     }
 );
 
-
-const prompt = ai.definePrompt({
-    name: 'accessibilityCheckPrompt',
-    input: { schema: z.object({ htmlContent: z.string() }) },
-    output: { schema: CheckAccessibilityOutputSchema },
-    prompt: `You are an expert in web accessibility (WCAG). Your task is to analyze the provided HTML content and identify accessibility issues.
-
-    **Instructions:**
-    1.  Parse the HTML and check for the following common issues:
-        -   **Images:** \`<img>\` tags missing an \`alt\` attribute. Decorative images should have an empty \`alt=""\`.
-        -   **Form Labels:** \`<input>\`, \`<textarea>\`, and \`<select>\` elements without a corresponding \`<label>\` or an \`aria-label\`/\`aria-labelledby\` attribute.
-        -   **Link Text:** \`<a>\` tags with generic or uninformative text like "Click Here", "Learn More", or "Read More".
-        -   **Language:** The \`<html>\` tag is missing a \`lang\` attribute.
-        -   **Heading Structure:** Headings (h1-h6) that skip levels (e.g., an \`<h1>\` followed by an \`<h3>\`).
-        -   **Semantic HTML:** Misuse of \`<b>\` or \`<i>\` tags for emphasis instead of \`<strong>\` or \`<em>\`.
-    2.  For each issue found, provide its severity (Critical, Serious, Moderate, Minor), a clear description, the problematic HTML snippet, and a concise recommendation for fixing it.
-    3.  If no issues are found, return an empty array for "issues".
-    4.  Structure the entire output as a single JSON object.
-
-    **HTML Content:**
-    \`\`\`html
-    {{{htmlContent}}}
-    \`\`\`
-    `,
-});
-
-
 export async function checkAccessibility(input: CheckAccessibilityInput): Promise<CheckAccessibilityOutput> {
   return checkAccessibilityFlow(input);
 }
@@ -95,13 +68,32 @@ const checkAccessibilityFlow = ai.defineFlow(
       };
     }
 
+    const prompt = `You are an expert in web accessibility (WCAG). Your task is to analyze the provided HTML content and identify accessibility issues.
+
+    **Instructions:**
+    1.  Parse the HTML and check for the following common issues:
+        -   **Images:** \`<img>\` tags missing an \`alt\` attribute. Decorative images should have an empty \`alt=""\`.
+        -   **Form Labels:** \`<input>\`, \`<textarea>\`, and \`<select>\` elements without a corresponding \`<label>\` or an \`aria-label\`/\`aria-labelledby\` attribute.
+        -   **Link Text:** \`<a>\` tags with generic or uninformative text like "Click Here", "Learn More", or "Read More".
+        -   **Language:** The \`<html>\` tag is missing a \`lang\` attribute.
+        -   **Heading Structure:** Headings (h1-h6) that skip levels (e.g., an \`<h1>\` followed by an \`<h3>\`).
+        -   **Semantic HTML:** Misuse of \`<b>\` or \`<i>\` tags for emphasis instead of \`<strong>\` or \`<em>\`.
+    2.  For each issue found, provide its severity (Critical, Serious, Moderate, Minor), a clear description, the problematic HTML snippet, and a concise recommendation for fixing it.
+    3.  If no issues are found, return an empty array for "issues".
+    4.  Structure the entire output as a single JSON object.
+
+    **HTML Content:**
+    \`\`\`html
+    ${html}
+    \`\`\`
+    `;
+
     // 2. Use the LLM to find accessibility issues.
     const { output } = await ai.generate({
-      prompt: prompt.template,
-      input: { htmlContent: html },
+      prompt,
       model: googleAI.model('gemini-1.5-flash'),
       output: {
-        schema: prompt.output.schema,
+        schema: CheckAccessibilityOutputSchema,
       },
     });
     if (!output) {

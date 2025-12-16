@@ -31,25 +31,6 @@ export async function generateMetaTags(input: GenerateMetaTagsInput): Promise<Ge
   return generateMetaTagsFlow(input);
 }
 
-const prompt = ai.definePrompt({
-  name: 'generateMetaTagsPrompt',
-  input: {schema: GenerateMetaTagsInputSchema},
-  output: {schema: GenerateMetaTagsOutputSchema},
-  prompt: `You are a technical SEO expert specializing in meta tag optimization. Your task is to generate a set of SEO-friendly meta tags for the given topic.
-
-  **Topic/URL:**
-  {{{topic}}}
-
-  **Instructions:**
-  1.  **Analyze the Topic:** Understand the core subject matter. If it's a URL, infer the topic from it.
-  2.  **Generate Title Tag:** Create a compelling title tag. It must be concise and under 60 characters.
-  3.  **Generate Meta Description:** Write an engaging meta description that encourages clicks. It must be under 160 characters.
-  4.  **Generate Meta Keywords:** Create a list of 5 to 10 highly relevant keywords. While less important for Google now, they are still useful for some search engines and for internal tagging.
-  5.  **Format the Output:** Ensure the output is a valid JSON object matching the defined schema.
-  `,
-});
-
-
 const generateMetaTagsFlow = ai.defineFlow(
   {
     name: 'generateMetaTagsFlow',
@@ -57,12 +38,23 @@ const generateMetaTagsFlow = ai.defineFlow(
     outputSchema: GenerateMetaTagsOutputSchema,
   },
   async input => {
+    const prompt = `You are a technical SEO expert specializing in meta tag optimization. Your task is to generate a set of SEO-friendly meta tags for the given topic.
+
+  **Topic/URL:**
+  ${input.topic}
+
+  **Instructions:**
+  1.  **Analyze the Topic:** Understand the core subject matter. If it's a URL, infer the topic from it.
+  2.  **Generate Title Tag:** Create a compelling title tag. It must be concise and under 60 characters.
+  3.  **Generate Meta Description:** Write an engaging meta description that encourages clicks. It must be under 160 characters.
+  4.  **Generate Meta Keywords:** Create a list of 5 to 10 highly relevant keywords. While less important for Google now, they are still useful for some search engines and for internal tagging.
+  5.  **Format the Output:** Ensure the output is a valid JSON object matching the defined schema.
+  `;
     const {output} = await ai.generate({
-      prompt: prompt.template,
-      input,
+      prompt,
       model: googleAI.model('gemini-1.5-flash'),
       output: {
-        schema: prompt.output.schema,
+        schema: GenerateMetaTagsOutputSchema,
       },
     });
     return output!;

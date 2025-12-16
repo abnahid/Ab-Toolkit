@@ -13,6 +13,7 @@
 
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
+import { googleAI } from '@genkit-ai/googleai';
 
 const SupportedFormatSchema = z.enum(['webp', 'png', 'jpeg']);
 
@@ -31,30 +32,6 @@ export const OptimizeImageOutputSchema = z.object({
 export type OptimizeImageOutput = z.infer<typeof OptimizeImageOutputSchema>;
 
 
-const prompt = ai.definePrompt({
-    name: 'optimizeImagePrompt',
-    input: { schema: OptimizeImageInputSchema },
-    // We are not using a structured output here because the primary output is the image itself.
-    // The flow will construct the final JSON output.
-    prompt: `
-        You are an expert image processing engine.
-        Your task is to take the provided image, convert it to the specified format, and apply the given quality setting.
-
-        Instructions:
-        1. Do not respond with any text.
-        2. Your one and only output should be the processed image file.
-        3. Convert the following image to {{{targetFormat}}} with a quality of {{{quality}}}.
-
-        Image:
-        {{media url=imageDataUri}}
-    `,
-    config: {
-        // We expect an IMAGE response from the model.
-        responseModalities: ['IMAGE'],
-    }
-});
-
-
 export async function optimizeImage(input: OptimizeImageInput): Promise<OptimizeImageOutput> {
   return optimizeImageFlow(input);
 }
@@ -69,8 +46,9 @@ const optimizeImageFlow = ai.defineFlow(
   async (input) => {
     try {
         const { media, usage } = await ai.generate({
-            model: 'googleai/gemini-2.5-flash-image-preview',
-             prompt: `
+            model: googleAI.model('gemini-1.5-flash-image-preview'),
+             prompt: [
+                {text: `
                 You are an expert image processing engine.
                 Your task is to take the provided image, convert it to the specified format, and apply the given quality setting.
 
@@ -78,12 +56,9 @@ const optimizeImageFlow = ai.defineFlow(
                 1. Do not respond with any text.
                 2. Your one and only output should be the processed image file.
                 3. Convert the following image to ${input.targetFormat} with a quality of ${input.quality}.
-
-                Image:
-                `,
-            input: {
-                media: { url: input.imageDataUri }
-            },
+                `},
+                {media: { url: input.imageDataUri }}
+            ],
             config: {
                 responseModalities: ['IMAGE'],
             }

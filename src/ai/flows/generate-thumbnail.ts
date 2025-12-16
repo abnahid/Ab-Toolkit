@@ -12,6 +12,7 @@
  */
 
 import { ai } from '@/ai/genkit';
+import { googleAI } from '@genkit-ai/googleai';
 import {
     GenerateThumbnailInputSchema,
     GenerateThumbnailOutputSchema,
@@ -48,7 +49,7 @@ const generateThumbnailFlow = ai.defineFlow(
         
 
         const { media } = await ai.generate({
-          model: 'googleai/gemini-2.5-flash-image-preview',
+          model: googleAI.model('gemini-1.5-flash-image-preview'),
           prompt: promptItems,
           config: {
             // This model requires both TEXT and IMAGE modalities if an image is provided.

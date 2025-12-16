@@ -30,25 +30,6 @@ export async function generateBlogTopics(input: GenerateBlogTopicsInput): Promis
   return generateBlogTopicsFlow(input);
 }
 
-const prompt = ai.definePrompt({
-  name: 'generateBlogTopicsPrompt',
-  input: {schema: GenerateBlogTopicsInputSchema},
-  output: {schema: GenerateBlogTopicsOutputSchema},
-  prompt: `You are an expert content strategist and a creative blog title writer. Your task is to generate a list of 10 engaging and SEO-friendly blog post ideas based on a given keyword.
-
-  **Keyword:**
-  {{{keyword}}}
-
-  **Instructions:**
-  1.  Generate a diverse list of 10 topic ideas.
-  2.  The topics should be catchy and make a user want to click.
-  3.  Include different types of titles, such as "how-to" guides, listicles (e.g., "7 Ways to..."), question-based titles, and controversial or intriguing takes on the topic.
-  4.  Ensure the topics are relevant to the provided keyword.
-  5.  Format the output as a valid JSON object with a single key "topics" containing an array of the generated topic strings.
-  `,
-});
-
-
 const generateBlogTopicsFlow = ai.defineFlow(
   {
     name: 'generateBlogTopicsFlow',
@@ -56,12 +37,24 @@ const generateBlogTopicsFlow = ai.defineFlow(
     outputSchema: GenerateBlogTopicsOutputSchema,
   },
   async input => {
+    const prompt = `You are an expert content strategist and a creative blog title writer. Your task is to generate a list of 10 engaging and SEO-friendly blog post ideas based on a given keyword.
+
+  **Keyword:**
+  ${input.keyword}
+
+  **Instructions:**
+  1.  Generate a diverse list of 10 topic ideas.
+  2.  The topics should be catchy and make a user want to click.
+  3.  Include different types of titles, such as "how-to" guides, listicles (e.g., "7 Ways to..."), question-based titles, and controversial or intriguing takes on the topic.
+  4.  Ensure the topics are relevant to the provided keyword.
+  5.  Format the output as a valid JSON object with a single key "topics" containing an array of the generated topic strings.
+  `;
+
     const {output} = await ai.generate({
-      prompt: prompt.template,
-      input,
+      prompt,
       model: googleAI.model('gemini-1.5-flash'),
       output: {
-        schema: prompt.output.schema,
+        schema: GenerateBlogTopicsOutputSchema,
       },
     });
     return output!;

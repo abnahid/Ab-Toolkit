@@ -33,23 +33,26 @@ export async function generateProductDescription(input: GenerateProductDescripti
   return generateProductDescriptionFlow(input);
 }
 
-const prompt = ai.definePrompt({
-  name: 'generateProductDescriptionPrompt',
-  input: {schema: GenerateProductDescriptionInputSchema},
-  output: {schema: GenerateProductDescriptionOutputSchema},
-  prompt: `You are an expert e-commerce copywriter. Your task is to write a compelling product description based on the provided details.
+const generateProductDescriptionFlow = ai.defineFlow(
+  {
+    name: 'generateProductDescriptionFlow',
+    inputSchema: GenerateProductDescriptionInputSchema,
+    outputSchema: GenerateProductDescriptionOutputSchema,
+  },
+  async input => {
+    const prompt = `You are an expert e-commerce copywriter. Your task is to write a compelling product description based on the provided details.
 
   **Product Name:**
-  {{{productName}}}
+  ${input.productName}
 
   **Key Features:**
-  {{{features}}}
+  ${input.features}
 
   **Target Audience:**
-  {{{targetAudience}}}
+  ${input.targetAudience}
 
   **Tone:**
-  {{{tone}}}
+  ${input.tone}
 
   **Instructions:**
   1.  Start with a catchy opening sentence that grabs the reader's attention.
@@ -58,23 +61,12 @@ const prompt = ai.definePrompt({
   4.  The description should be concise but persuasive, aiming for 2-4 paragraphs.
   5.  End with a strong call to action or a concluding sentence that reinforces the product's value.
   6.  Format the output as a valid JSON object with a single key "description" containing the generated text.
-  `,
-});
-
-
-const generateProductDescriptionFlow = ai.defineFlow(
-  {
-    name: 'generateProductDescriptionFlow',
-    inputSchema: GenerateProductDescriptionInputSchema,
-    outputSchema: GenerateProductDescriptionOutputSchema,
-  },
-  async input => {
+  `;
     const {output} = await ai.generate({
-      prompt: prompt.template,
-      input,
+      prompt,
       model: googleAI.model('gemini-1.5-flash'),
       output: {
-        schema: prompt.output.schema,
+        schema: GenerateProductDescriptionOutputSchema,
       },
     });
     return output!;

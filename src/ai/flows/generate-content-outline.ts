@@ -25,14 +25,17 @@ export async function generateContentOutline(input: GenerateContentOutlineInput)
   return generateContentOutlineFlow(input);
 }
 
-const prompt = ai.definePrompt({
-  name: 'generateContentOutlinePrompt',
-  input: {schema: GenerateContentOutlineInputSchema},
-  output: {schema: GenerateContentOutlineOutputSchema},
-  prompt: `You are an expert content strategist and editor. Your task is to create a well-structured and comprehensive outline for an article or blog post based on the given topic.
+const generateContentOutlineFlow = ai.defineFlow(
+  {
+    name: 'generateContentOutlineFlow',
+    inputSchema: GenerateContentOutlineInputSchema,
+    outputSchema: GenerateContentOutlineOutputSchema,
+  },
+  async input => {
+    const prompt = `You are an expert content strategist and editor. Your task is to create a well-structured and comprehensive outline for an article or blog post based on the given topic.
 
   **Topic:**
-  {{{topic}}}
+  ${input.topic}
 
   **Instructions:**
   1.  Create a logical flow for the content, starting with an introduction, followed by several main body sections, and ending with a conclusion.
@@ -42,23 +45,12 @@ const prompt = ai.definePrompt({
   5.  The conclusion should have subheadings like "Summary of Key Points" and "Call to Action".
   6.  Ensure the outline is thorough and provides a clear roadmap for a writer.
   7.  Format the output as a valid JSON object matching the defined schema.
-  `,
-});
-
-
-const generateContentOutlineFlow = ai.defineFlow(
-  {
-    name: 'generateContentOutlineFlow',
-    inputSchema: GenerateContentOutlineInputSchema,
-    outputSchema: GenerateContentOutlineOutputSchema,
-  },
-  async input => {
+  `;
     const {output} = await ai.generate({
-      prompt: prompt.template,
-      input,
+      prompt,
       model: googleAI.model('gemini-1.5-flash'),
       output: {
-        schema: prompt.output.schema,
+        schema: GenerateContentOutlineOutputSchema,
       },
     });
     return output!;

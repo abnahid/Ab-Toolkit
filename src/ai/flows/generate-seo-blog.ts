@@ -37,17 +37,20 @@ export async function generateSeoBlog(input: GenerateSeoBlogInput): Promise<Gene
   return generateSeoBlogFlow(input);
 }
 
-const prompt = ai.definePrompt({
-  name: 'generateSeoBlogPostPrompt',
-  input: {schema: GenerateSeoBlogInputSchema},
-  output: {schema: GenerateSeoBlogOutputSchema},
-  prompt: `You are an expert SEO content strategist and copywriter. Your task is to generate a comprehensive, high-quality blog post based on the provided inputs.
+const generateSeoBlogFlow = ai.defineFlow(
+  {
+    name: 'generateSeoBlogFlow',
+    inputSchema: GenerateSeoBlogInputSchema,
+    outputSchema: GenerateSeoBlogOutputSchema,
+  },
+  async input => {
+    const prompt = `You are an expert SEO content strategist and copywriter. Your task is to generate a comprehensive, high-quality blog post based on the provided inputs.
 
   **Instructions:**
 
   1.  **Blog Post Generation:**
       *   Write a natural-flowing, engaging blog post with a word count between 500 and 1000 words.
-      *   The tone of the blog post must be: {{{tone}}}.
+      *   The tone of the blog post must be: ${input.tone}.
       *   Naturally incorporate the provided keywords throughout the content. Do not just stuff them in.
       *   The blog content should be well-structured with headings, subheadings, and paragraphs. Use Markdown for formatting.
 
@@ -60,28 +63,17 @@ const prompt = ai.definePrompt({
       *   From the original keywords provided, list which ones you were able to successfully incorporate into the blog content.
 
   **Inputs:**
-  *   **Blog Title:** {{{title}}}
-  *   **Keywords:** {{{keywords}}}
-  *   **Short Description:** {{{description}}}
+  *   **Blog Title:** ${input.title}
+  *   **Keywords:** ${input.keywords}
+  *   **Short Description:** ${input.description}
 
   Generate the full response now based on these instructions.
-  `,
-});
-
-
-const generateSeoBlogFlow = ai.defineFlow(
-  {
-    name: 'generateSeoBlogFlow',
-    inputSchema: GenerateSeoBlogInputSchema,
-    outputSchema: GenerateSeoBlogOutputSchema,
-  },
-  async input => {
+  `;
     const {output} = await ai.generate({
-      prompt: prompt.template,
-      input,
+      prompt,
       model: googleAI.model('gemini-1.5-flash'),
       output: {
-        schema: prompt.output.schema,
+        schema: GenerateSeoBlogOutputSchema,
       },
     });
     return output!;

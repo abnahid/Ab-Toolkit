@@ -87,28 +87,6 @@ const checkLinkStatus = ai.defineTool(
     }
 );
 
-
-const prompt = ai.definePrompt({
-    name: 'linkExtractorPrompt',
-    input: { schema: z.object({ htmlContent: z.string(), baseUrl: z.string().url() }) },
-    output: { schema: z.object({ links: z.array(z.string().url()) }) },
-    prompt: `You are an expert at parsing HTML. Your task is to extract all unique hyperlink URLs (href attributes from <a> tags) from the provided HTML content.
-
-    **Instructions:**
-    1.  Parse the HTML content.
-    2.  Find every \`<a>\` tag and get its \`href\` attribute.
-    3.  Convert all relative URLs to absolute URLs using the provided base URL: {{{baseUrl}}}. For example, if the base URL is 'https://example.com' and you find an href='/about', the absolute URL is 'https://example.com/about'.
-    4.  Ignore anchor links (e.g., '#section'), mailto links, and tel links.
-    5.  Return a unique list of absolute URLs. Do not include duplicates.
-
-    **HTML Content:**
-    \`\`\`html
-    {{{htmlContent}}}
-    \`\`\`
-    `,
-});
-
-
 export async function checkLinksOnPage(input: CheckLinksOnPageInput): Promise<CheckLinksOnPageOutput> {
   return checkLinksOnPageFlow(input);
 }
@@ -130,14 +108,29 @@ const checkLinksOnPageFlow = ai.defineFlow(
         error: error || 'Could not retrieve HTML from the URL.',
       };
     }
+    
+    const prompt = `You are an expert at parsing HTML. Your task is to extract all unique hyperlink URLs (href attributes from <a> tags) from the provided HTML content.
+
+    **Instructions:**
+    1.  Parse the HTML content.
+    2.  Find every \`<a>\` tag and get its \`href\` attribute.
+    3.  Convert all relative URLs to absolute URLs using the provided base URL: ${url}. For example, if the base URL is 'https://example.com' and you find an href='/about', the absolute URL is 'https://example.com/about'.
+    4.  Ignore anchor links (e.g., '#section'), mailto links, and tel links.
+    5.  Return a unique list of absolute URLs. Do not include duplicates.
+
+    **HTML Content:**
+    \`\`\`html
+    ${html}
+    \`\`\`
+    `;
+
 
     // 2. Use the LLM to extract all links from the HTML.
     const { output } = await ai.generate({
-        prompt: prompt.template,
-        input: { htmlContent: html, baseUrl: url },
+        prompt,
         model: googleAI.model('gemini-1.5-flash'),
         output: {
-            schema: prompt.output.schema
+            schema: z.object({ links: z.array(z.string().url()) })
         }
     });
 

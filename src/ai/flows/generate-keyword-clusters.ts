@@ -30,25 +30,6 @@ export async function generateKeywordClusters(input: GenerateKeywordClustersInpu
   return generateKeywordClustersFlow(input);
 }
 
-const prompt = ai.definePrompt({
-  name: 'generateKeywordClustersPrompt',
-  input: {schema: GenerateKeywordClustersInputSchema},
-  output: {schema: GenerateKeywordClustersOutputSchema},
-  prompt: `You are an expert SEO strategist specializing in keyword clustering. Your task is to group the provided list of keywords into thematic clusters based on semantic relevance and user search intent.
-
-  **Keywords List:**
-  {{{keywords}}}
-
-  **Instructions:**
-  1.  Analyze the provided list of keywords.
-  2.  Identify the main themes or topics within the list. These will become your cluster names.
-  3.  Group the keywords into the identified clusters. Each keyword should belong to only one cluster.
-  4.  The cluster name should be a short, descriptive title that represents the main topic of the keywords within it (e.g., "Informational Queries", "Commercial Intent", "Local SEO").
-  5.  Format the output as a single JSON object with a key "clusters". The value of "clusters" should be another object where each key is a cluster name, and its value is an array of the keywords in that cluster.
-  `,
-});
-
-
 const generateKeywordClustersFlow = ai.defineFlow(
   {
     name: 'generateKeywordClustersFlow',
@@ -56,12 +37,23 @@ const generateKeywordClustersFlow = ai.defineFlow(
     outputSchema: GenerateKeywordClustersOutputSchema,
   },
   async input => {
+    const prompt = `You are an expert SEO strategist specializing in keyword clustering. Your task is to group the provided list of keywords into thematic clusters based on semantic relevance and user search intent.
+
+  **Keywords List:**
+  ${input.keywords}
+
+  **Instructions:**
+  1.  Analyze the provided list of keywords.
+  2.  Identify the main themes or topics within the list. These will become your cluster names.
+  3.  Group the keywords into the identified clusters. Each keyword should belong to only one cluster.
+  4.  The cluster name should be a short, descriptive title that represents the main topic of the keywords within it (e.g., "Informational Queries", "Commercial Intent", "Local SEO").
+  5.  Format the output as a single JSON object with a key "clusters". The value of "clusters" should be another object where each key is a cluster name, and its value is an array of the keywords in that cluster.
+  `;
     const {output} = await ai.generate({
-      prompt: prompt.template,
-      input,
+      prompt,
       model: googleAI.model('gemini-1.5-flash'),
       output: {
-        schema: prompt.output.schema,
+        schema: GenerateKeywordClustersOutputSchema,
       },
     });
     return output!;

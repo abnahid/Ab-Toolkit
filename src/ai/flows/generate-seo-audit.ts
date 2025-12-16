@@ -46,41 +46,6 @@ const getPageHtmlForAudit = ai.defineTool(
     }
 );
 
-
-const prompt = ai.definePrompt({
-    name: 'seoAuditPrompt',
-    input: { schema: z.object({ htmlContent: z.string(), url: z.string().url() }) },
-    output: { schema: GenerateSeoAuditOutputSchema },
-    prompt: `You are a world-class SEO expert. Your task is to perform a mini on-page SEO audit based on the provided HTML content.
-
-    **Instructions:**
-    1.  **On-Page Basics:**
-        -   **Title Tag:** Find the \`<title>\` tag. Get its content and character length. Status is 'good' if length is 15-60, 'average' if 1-14 or 61-70, 'bad' otherwise or if missing.
-        -   **Meta Description:** Find \`<meta name="description">\`. Get its content and character length. Status is 'good' if length is 50-160, 'average' if 1-49 or 161-170, 'bad' otherwise or if missing.
-
-    2.  **Content Analysis:**
-        -   **H1 Tag:** Count the number of \`<h1>\` tags. Status is 'good' if there is exactly 1, 'bad' otherwise. Extract the content of all H1 tags.
-        -   **H2 Tags:** Count the number of \`<h2>\` tags. Status is 'good' if there are 1 or more, 'bad' if 0.
-        -   **Word Count:** Estimate the total word count of the visible text in the \`<body>\`.
-
-    3.  **Image Analysis:**
-        -   **Missing Alt Tags:** Count the total number of \`<img>\` tags and how many are missing an \`alt\` attribute. Status is 'good' if 0 are missing, 'average' if 1-5 are missing, 'bad' if more than 5 are missing.
-
-    4.  **Link Analysis:**
-        -   **Internal/External Links:** Count the number of internal links (links to the same domain as {{{url}}}) and external links (links to other domains).
-
-    5.  **Final Output:**
-        -   Compile all this information into a single, valid JSON object matching the defined output schema. Do not include an 'error' field if the analysis is successful.
-
-    **URL being analyzed:** {{{url}}}
-    **HTML Content:**
-    \`\`\`html
-    {{{htmlContent}}}
-    \`\`\`
-    `,
-});
-
-
 export async function generateSeoAudit(input: GenerateSeoAuditInput): Promise<GenerateSeoAuditOutput> {
   return generateSeoAuditFlow(input);
 }
@@ -101,13 +66,40 @@ const generateSeoAuditFlow = ai.defineFlow(
       };
     }
 
+    const prompt = `You are a world-class SEO expert. Your task is to perform a mini on-page SEO audit based on the provided HTML content.
+
+    **Instructions:**
+    1.  **On-Page Basics:**
+        -   **Title Tag:** Find the \`<title>\` tag. Get its content and character length. Status is 'good' if length is 15-60, 'average' if 1-14 or 61-70, 'bad' otherwise or if missing.
+        -   **Meta Description:** Find \`<meta name="description">\`. Get its content and character length. Status is 'good' if length is 50-160, 'average' if 1-49 or 161-170, 'bad' otherwise or if missing.
+
+    2.  **Content Analysis:**
+        -   **H1 Tag:** Count the number of \`<h1>\` tags. Status is 'good' if there is exactly 1, 'bad' otherwise. Extract the content of all H1 tags.
+        -   **H2 Tags:** Count the number of \`<h2>\` tags. Status is 'good' if there are 1 or more, 'bad' if 0.
+        -   **Word Count:** Estimate the total word count of the visible text in the \`<body>\`.
+
+    3.  **Image Analysis:**
+        -   **Missing Alt Tags:** Count the total number of \`<img>\` tags and how many are missing an \`alt\` attribute. Status is 'good' if 0 are missing, 'average' if 1-5 are missing, 'bad' if more than 5 are missing.
+
+    4.  **Link Analysis:**
+        -   **Internal/External Links:** Count the number of internal links (links to the same domain as ${url}) and external links (links to other domains).
+
+    5.  **Final Output:**
+        -   Compile all this information into a single, valid JSON object matching the defined output schema. Do not include an 'error' field if the analysis is successful.
+
+    **URL being analyzed:** ${url}
+    **HTML Content:**
+    \`\`\`html
+    ${html}
+    \`\`\`
+    `;
+
     // 2. Use the LLM to perform the audit.
     const { output } = await ai.generate({
-      prompt: prompt.template,
-      input: { htmlContent: html, url },
+      prompt,
       model: googleAI.model('gemini-1.5-flash'),
       output: {
-        schema: prompt.output.schema,
+        schema: GenerateSeoAuditOutputSchema,
       },
     });
     if (!output) {
