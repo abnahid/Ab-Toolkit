@@ -133,7 +133,7 @@ const toolCategories = [
             },
              { 
                 icon: <Server className="w-8 h-8 text-primary" />,
-                title: 'SEO Audit Tool (Mini)', 
+                title: 'SEO Audit (Mini)', 
                 description: 'Get a basic SEO audit for any page.',
                 href: '/dashboard/seo-audit',
                 wip: false,
@@ -455,6 +455,3 @@ export default function DashboardPage() {
     </div>
   );
 }
-
-    
-
