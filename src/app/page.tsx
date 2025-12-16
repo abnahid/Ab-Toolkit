@@ -8,7 +8,6 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import Footer from '@/components/layout/footer';
 import Testimonial from '@/components/landing/testimonial';
 import Header from '@/components/layout/header';
-import { TweetCard } from '@/components/landing/tweet';
 
 export default function HomePage() {
   return (
@@ -150,11 +149,7 @@ export default function HomePage() {
                 </p>
               </div>
             </div>
-            <div className="mx-auto grid max-w-5xl items-start gap-8 sm:grid-cols-2">
-                <TweetCard id="1750205428678713506" />
-                <TweetCard id="1718303985575285159" />
-                <TweetCard id="1818308534423228588" />
-            </div>
+            {/* The TweetCard components that were here have been removed */}
           </div>
         </section>
 

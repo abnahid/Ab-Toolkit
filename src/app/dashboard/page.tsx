@@ -119,8 +119,8 @@ const toolCategories = [
             },
             { 
                 icon: <Link2 className="w-8 h-8 text-primary" />,
-                title: 'Broken Link Checker', 
-                description: 'Find all 404 errors or broken links on your site.',
+                title: 'Broken Link Checker (Single Page)', 
+                description: 'Find all 404 errors or broken links on a specific page.',
                 href: '/dashboard/broken-link-checker',
                 wip: false,
             },
@@ -248,6 +248,13 @@ const toolCategories = [
         name: 'Developer Toolkit',
         icon: <ToyBrick className="w-8 h-8 text-primary" />,
         tools: [
+            { 
+                icon: <Link2 className="w-8 h-8 text-primary" />,
+                title: '404 Checker', 
+                description: 'Crawl an entire website to find all 404 errors.',
+                href: '/dashboard/404-checker',
+                wip: false,
+            },
              { 
                 icon: <Paintbrush className="w-8 h-8 text-primary" />,
                 title: 'Gradient Generator', 
@@ -450,3 +457,4 @@ export default function DashboardPage() {
 }
 
     
+

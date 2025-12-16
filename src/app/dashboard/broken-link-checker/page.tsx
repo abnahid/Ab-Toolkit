@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
-import { LoaderCircle, Link2, Wand2, ServerCrash, AlertTriangle, CheckCircle2, Link } from 'lucide-react';
+import { LoaderCircle, Link2, Wand2, ServerCrash, AlertTriangle, CheckCircle2, Link as LinkIcon } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
@@ -71,7 +71,7 @@ export default function BrokenLinkCheckerPage() {
 
     const getStatusIcon = (status: number) => {
         if (status >= 200 && status < 300) return <CheckCircle2 className="h-5 w-5 text-green-500" />;
-        if (status >= 400) return <AlertTriangle className="h-5 w-5 text-destructive" />;
+        if (status >= 400 || status === 0) return <AlertTriangle className="h-5 w-5 text-destructive" />;
         return <AlertTriangle className="h-5 w-5 text-yellow-500" />;
     };
 
@@ -80,9 +80,9 @@ export default function BrokenLinkCheckerPage() {
             <div className="max-w-6xl mx-auto grid gap-8">
                 <Card className="shadow-lg">
                     <CardHeader>
-                        <CardTitle>Broken Link Checker</CardTitle>
+                        <CardTitle>Broken Link Checker (Single Page)</CardTitle>
                         <CardDescription>
-                            Enter a URL to scan the page for broken links (404 errors) and other issues. This tool checks a single page, not the entire site.
+                            Enter a URL to scan a single page for broken links (404 errors) and other issues.
                         </CardDescription>
                     </CardHeader>
                     <CardContent>
@@ -156,10 +156,10 @@ export default function BrokenLinkCheckerPage() {
                                                 <TableCell className="max-w-[400px] truncate">
                                                     <a href={link.url} target="_blank" rel="noopener noreferrer" className="hover:underline flex items-center gap-2">
                                                         {link.url}
-                                                        <Link className="h-4 w-4" />
+                                                        <LinkIcon className="h-4 w-4" />
                                                     </a>
                                                 </TableCell>
-                                                <TableCell className="text-center font-medium">{link.status}</TableCell>
+                                                <TableCell className="text-center font-medium">{link.status === 0 ? "N/A" : link.status}</TableCell>
                                                 <TableCell className="flex items-center gap-2">
                                                     {getStatusIcon(link.status)}
                                                     <span>{link.statusText}</span>
