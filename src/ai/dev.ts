@@ -7,7 +7,7 @@ import '@/ai/flows/generate-robots-txt';
 import '@/ai/flows/generate-sitemap';
 import '@/ai/flows/get-domain-age';
 import '@/ai/flows/generate-keyword-suggestions';
-import '@/ai-flows/generate-keyword-research';
+import '@/ai/flows/generate-keyword-research';
 import '@/ai/flows/generate-meta-tags';
 import '@/ai/flows/generate-lsi-keywords';
 import '@/ai/flows/generate-og-tags';
@@ -35,5 +35,3 @@ import '@/ai/flows/generative-fill-flow';
 import '@/ai/flows/generate-headshot';
 import '@/ai/flows/generate-thumbnail';
 import '@/ai/flows/find-broken-links';
-
-
