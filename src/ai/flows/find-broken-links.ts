@@ -20,7 +20,6 @@ import {
     type FindBrokenLinksOutput,
     type LinkCheckResult,
 } from '@/ai/schemas/find-broken-links-schemas';
-import { googleAI } from '@genkit-ai/googleai';
 
 const MAX_PAGES_TO_CRAWL = 25; // Limit the crawl to prevent long runs
 const MAX_CONCURRENT_REQUESTS = 5;
@@ -64,7 +63,6 @@ const getAndExtractLinks = ai.defineTool(
 
             const { output } = await ai.generate({
                 prompt,
-                model: googleAI.model('gemini-1.5-flash-latest'),
                 output: { schema: z.object({ links: z.array(z.string().url()) }) },
             });
 

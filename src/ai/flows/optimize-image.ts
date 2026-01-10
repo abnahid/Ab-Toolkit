@@ -12,7 +12,6 @@
 
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
-import { googleAI } from '@genkit-ai/googleai';
 
 const SupportedFormatSchema = z.enum(['webp', 'png', 'jpeg']);
 
@@ -45,7 +44,6 @@ const optimizeImageFlow = ai.defineFlow(
   async (input) => {
     try {
         const { media, usage } = await ai.generate({
-            model: googleAI.model('gemini-1.5-flash-latest'),
              prompt: [
                 {text: `
                 You are an expert image processing engine.

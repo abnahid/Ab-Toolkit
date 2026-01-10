@@ -8,7 +8,6 @@
  */
 
 import { ai } from '@/ai/genkit';
-import { googleAI } from '@genkit-ai/googleai';
 import { z } from 'genkit';
 import {
     WebsiteChatInputSchema,
@@ -114,7 +113,6 @@ export async function websiteChat(input: WebsiteChatInput): Promise<WebsiteChatO
   let response = await ai.generate({
     prompt,
     history,
-    model: googleAI.model('gemini-1.5-flash-latest'),
     tools: [saveUserName],
     output: {
       schema: WebsiteChatOutputSchema,
@@ -132,7 +130,6 @@ export async function websiteChat(input: WebsiteChatInput): Promise<WebsiteChatO
     response = await ai.generate({
         prompt,
         history: [...(history || []), response.message, toolRequest.toolResponse(toolResponse)],
-        model: googleAI.model('gemini-1.5-flash-latest'),
         tools: [saveUserName],
         output: {
             schema: WebsiteChatOutputSchema,

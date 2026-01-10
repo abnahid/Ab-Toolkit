@@ -9,7 +9,6 @@
  */
 
 import {ai}from '@/ai/genkit';
-import { googleAI } from '@genkit-ai/googleai';
 import {z} from 'genkit';
 import { GenerateRichSnippetInputSchema, GenerateRichSnippetOutputSchema, type GenerateRichSnippetInput, type GenerateRichSnippetOutput } from '@/ai/schemas/generate-rich-snippet-schemas';
 
@@ -61,7 +60,6 @@ const generateRichSnippetFlow = ai.defineFlow(
   `;
     const {output} = await ai.generate({
         prompt,
-        model: googleAI.model('gemini-1.5-flash-latest'),
         output: {
             schema: GenerateRichSnippetOutputSchema,
         },

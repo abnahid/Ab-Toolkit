@@ -11,7 +11,6 @@
  */
 
 import { ai } from '@/ai/genkit';
-import { googleAI } from '@genkit-ai/googleai';
 import {
     GenerativeFillInputSchema,
     GenerativeFillOutputSchema,
@@ -34,7 +33,6 @@ const generativeFillFlow = ai.defineFlow(
   async ({ imageDataUri, prompt }) => {
     try {
         const { media } = await ai.generate({
-          model: googleAI.model('gemini-1.5-flash-latest'),
           prompt: [
             {media: {url: imageDataUri}},
             {text: prompt},

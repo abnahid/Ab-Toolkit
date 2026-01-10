@@ -11,7 +11,6 @@
  */
 
 import { ai } from '@/ai/genkit';
-import { googleAI } from '@genkit-ai/googleai';
 import { z } from 'genkit';
 import fetch from 'node-fetch';
 import {
@@ -97,7 +96,6 @@ const generateSeoAuditFlow = ai.defineFlow(
     // 2. Use the LLM to perform the audit.
     const { output } = await ai.generate({
       prompt,
-      model: googleAI.model('gemini-1.5-flash-latest'),
       output: {
         schema: GenerateSeoAuditOutputSchema,
       },

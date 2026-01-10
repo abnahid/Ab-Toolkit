@@ -12,7 +12,6 @@
  */
 
 import {ai} from '@/ai/genkit';
-import { googleAI } from '@genkit-ai/googleai';
 import {z} from 'genkit';
 
 const GenerateBlogTopicsInputSchema = z.object({
@@ -52,7 +51,6 @@ const generateBlogTopicsFlow = ai.defineFlow(
 
     const {output} = await ai.generate({
       prompt,
-      model: googleAI.model('gemini-1.5-flash-latest'),
       output: {
         schema: GenerateBlogTopicsOutputSchema,
       },

@@ -11,7 +11,6 @@
  */
 
 import { ai } from '@/ai/genkit';
-import { googleAI } from '@genkit-ai/googleai';
 import { z } from 'genkit';
 import fetch from 'node-fetch';
 import {
@@ -91,7 +90,6 @@ const checkAccessibilityFlow = ai.defineFlow(
     // 2. Use the LLM to find accessibility issues.
     const { output } = await ai.generate({
       prompt,
-      model: googleAI.model('gemini-1.5-flash-latest'),
       output: {
         schema: CheckAccessibilityOutputSchema,
       },

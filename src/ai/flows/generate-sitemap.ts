@@ -12,7 +12,6 @@
  */
 
 import {ai} from '@/ai/genkit';
-import { googleAI } from '@genkit-ai/googleai';
 import {z} from 'genkit';
 
 const SitemapUrlSchema = z.object({
@@ -64,7 +63,6 @@ const generateSitemapFlow = ai.defineFlow(
   `;
     const {output} = await ai.generate({
         prompt,
-        model: googleAI.model('gemini-1.5-flash-latest'),
         output: {
             schema: GenerateSitemapOutputSchema,
         },
