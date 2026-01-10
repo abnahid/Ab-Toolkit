@@ -1,4 +1,3 @@
-
 'use server';
 /**
  * @fileOverview A flow to perform a basic on-page SEO audit.
@@ -98,7 +97,7 @@ const generateSeoAuditFlow = ai.defineFlow(
     // 2. Use the LLM to perform the audit.
     const { output } = await ai.generate({
       prompt,
-      model: googleAI.model('gemini-1.0-pro'),
+      model: googleAI.model('gemini-1.5-flash-latest'),
       output: {
         schema: GenerateSeoAuditOutputSchema,
       },

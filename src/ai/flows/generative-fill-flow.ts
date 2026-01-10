@@ -34,7 +34,7 @@ const generativeFillFlow = ai.defineFlow(
   async ({ imageDataUri, prompt }) => {
     try {
         const { media } = await ai.generate({
-          model: googleAI.model('gemini-1.0-pro'),
+          model: googleAI.model('gemini-1.5-flash-latest'),
           prompt: [
             {media: {url: imageDataUri}},
             {text: prompt},

@@ -116,7 +116,7 @@ const checkLinksOnPageFlow = ai.defineFlow(
     // 2. Use the LLM to extract all links from the HTML.
     const { output } = await ai.generate({
         prompt,
-        model: googleAI.model('gemini-1.0-pro'),
+        model: googleAI.model('gemini-1.5-flash-latest'),
         output: {
             schema: z.object({ links: z.array(z.string().url()) })
         }

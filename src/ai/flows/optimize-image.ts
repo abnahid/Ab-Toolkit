@@ -45,7 +45,7 @@ const optimizeImageFlow = ai.defineFlow(
   async (input) => {
     try {
         const { media, usage } = await ai.generate({
-            model: googleAI.model('gemini-1.0-pro'),
+            model: googleAI.model('gemini-1.5-flash-latest'),
              prompt: [
                 {text: `
                 You are an expert image processing engine.

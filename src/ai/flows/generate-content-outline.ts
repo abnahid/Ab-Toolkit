@@ -48,7 +48,7 @@ const generateContentOutlineFlow = ai.defineFlow(
   `;
     const {output} = await ai.generate({
       prompt,
-      model: googleAI.model('gemini-1.0-pro'),
+      model: googleAI.model('gemini-1.5-flash-latest'),
       output: {
         schema: GenerateContentOutlineOutputSchema,
       },
